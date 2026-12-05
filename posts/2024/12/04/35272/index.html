@@ -178,7 +178,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#subprocess"><span class="nav-text">subprocess</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#stdin-stdout-stderr"><span class="nav-text">stdin stdout stderr</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#subprocess-run-and-subprocess-Popen"><span class="nav-text">subprocess.run and subprocess.Popen</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#stdin-stdout-stderr"><span class="nav-text">stdin stdout stderr</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#subprocess-run-and-subprocess-Popen"><span class="nav-text">subprocess.run and subprocess.Popen</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%98%BE%E5%BC%8F%E4%BD%BF%E7%94%A8-stdin-subprocess-DEVNULL"><span class="nav-text">显式使用 stdin&#x3D;subprocess.DEVNULL</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -255,13 +255,6 @@
         <time class="popular-posts-time">2020-03-07</time>
         <br>
       流畅的Python 上下文管理器
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/posts/2019/02/16/36785/" rel="bookmark">
-        <time class="popular-posts-time">2019-02-16</time>
-        <br>
-      python多进程原理及其实现
       </a>
     </li>
   </ul>
@@ -344,14 +337,14 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.6k</span>
+      <span>4.3k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>6 分钟</span>
+      <span>7 分钟</span>
     </span>
 </div>
 
@@ -362,7 +355,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="subprocess"><a href="#subprocess" class="headerlink" title="subprocess"></a>subprocess</h2><h3 id="stdin-stdout-stderr"><a href="#stdin-stdout-stderr" class="headerlink" title="stdin stdout stderr"></a>stdin stdout stderr</h3><p><code>subprocess.run(command, check=True, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,  stderr=subprocess.PIPE)</code> 与 <code>subprocess.run(command, check=True, text=True)</code> 区别在哪？</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="stdin-stdout-stderr"><a href="#stdin-stdout-stderr" class="headerlink" title="stdin stdout stderr"></a>stdin stdout stderr</h2><p><code>subprocess.run(command, check=True, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,  stderr=subprocess.PIPE)</code> 与 <code>subprocess.run(command, check=True, text=True)</code> 区别在哪？</p>
 <p>主要区别如下：</p>
 <ol>
 <li><p><strong>输入输出重定向</strong></p>
@@ -401,7 +394,7 @@
 <li>只是执行命令，不关心输出时，使用默认方式</li>
 </ul>
 <hr>
-<h3 id="subprocess-run-and-subprocess-Popen"><a href="#subprocess-run-and-subprocess-Popen" class="headerlink" title="subprocess.run and subprocess.Popen"></a>subprocess.run and subprocess.Popen</h3><p><strong><code>subprocess</code> 的作用</strong>：</p>
+<h2 id="subprocess-run-and-subprocess-Popen"><a href="#subprocess-run-and-subprocess-Popen" class="headerlink" title="subprocess.run and subprocess.Popen"></a>subprocess.run and subprocess.Popen</h2><p><strong><code>subprocess</code> 的作用</strong>：</p>
 <ul>
 <li>允许 Python 程序调用和控制外部系统命令或其他程序</li>
 <li>创建的是子进程，不是并行的 Python 进程</li>
@@ -459,6 +452,29 @@
 </li>
 </ol>
 <p>总结：<code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装，提供了更简单、更直接的命令执行方式，同时在底层仍然使用 <code>Popen</code> 来创建和管理进程。</p>
+<hr>
+<h2 id="显式使用-stdin-subprocess-DEVNULL"><a href="#显式使用-stdin-subprocess-DEVNULL" class="headerlink" title="显式使用 stdin=subprocess.DEVNULL"></a>显式使用 <code>stdin=subprocess.DEVNULL</code></h2><p>不指定 <code>stdin</code> 时，子进程会继承父进程的标准输入。在自动化、服务、Agent 调度这类非交互场景里，这个继承可能带来问题。</p>
+<p>显式传 <code>stdin=subprocess.DEVNULL</code>，就是让子进程的输入固定指向空设备（读取立即得到 EOF），不再依赖父进程的 stdin。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line">Popen(cmd, stdin=DEVNULL, stdout=PIPE, stderr=PIPE, shell=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>好处</strong></p>
+<ul>
+<li><strong>避免挂起</strong>：子进程如果意外等待输入（确认提示、<code>cat</code> 这类命令），读到 EOF 后直接退出，不会卡住 <code>communicate()</code>。</li>
+<li><strong>行为稳定</strong>：不管父进程是从终端、CI、服务还是打包后的程序启动，子进程的输入环境都一致。</li>
+<li><strong>规避 Windows 句柄问题</strong>：父进程的 stdin 句柄无效时（无控制台、被其他程序拉起等），默认继承会在创建子进程时报 <code>WinError 6</code>。显式指定后不再使用父进程的 stdin，这个问题就不会出现。</li>
+</ul>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>CI&#x2F;CD、定时任务、后台服务</li>
+<li>被 Agent 或其他程序拉起的 Python 进程</li>
+<li>PyInstaller 等打包后的程序</li>
+<li>调用 <code>adb</code>、<code>fastboot</code>、<code>git</code> 等不需要输入的命令行工具</li>
+</ul>
+<p><strong>需要注意</strong></p>
+<ul>
+<li>只要不需要给子进程传输入，就应该加；需要传输入时用 <code>input=</code> 或 <code>stdin=PIPE</code>。</li>
+<li>第三方库内部的 <code>Popen</code> 无法通过传参修改。我们的做法是复制一份源码，统一加上 <code>stdin=DEVNULL</code> 后发布到内部 PyPI（如 mobly）。</li>
+</ul>
 
     </div>
 
@@ -528,13 +544,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">786k</span>
+    <span title="站点总字数">787k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">21:50</span>
+    <span title="站点阅读时长">21:51</span>
   </span>
 </div>
 <div class="busuanzi-count">

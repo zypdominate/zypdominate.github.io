@@ -156,9 +156,9 @@
     <category term="Android" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/Android/"/>
     
     
-    <category term="mobile" scheme="https://zypdominate.github.io/tags/mobile/"/>
-    
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
+    
+    <category term="mobile" scheme="https://zypdominate.github.io/tags/mobile/"/>
     
     <category term="PyPI" scheme="https://zypdominate.github.io/tags/PyPI/"/>
     
@@ -289,11 +289,11 @@
     
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
     
-    <category term="Jenkins" scheme="https://zypdominate.github.io/tags/Jenkins/"/>
-    
     <category term="systemd" scheme="https://zypdominate.github.io/tags/systemd/"/>
     
     <category term="ops" scheme="https://zypdominate.github.io/tags/ops/"/>
+    
+    <category term="Jenkins" scheme="https://zypdominate.github.io/tags/Jenkins/"/>
     
   </entry>
   
@@ -493,9 +493,9 @@
     <category term="工具" scheme="https://zypdominate.github.io/categories/%E7%94%9F%E4%BA%A7%E5%8A%9B/%E5%B7%A5%E5%85%B7/"/>
     
     
-    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
     
@@ -528,9 +528,9 @@
     
     <category term="database" scheme="https://zypdominate.github.io/tags/database/"/>
     
-    <category term="MySQL" scheme="https://zypdominate.github.io/tags/MySQL/"/>
-    
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
+    
+    <category term="MySQL" scheme="https://zypdominate.github.io/tags/MySQL/"/>
     
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
     
@@ -657,11 +657,11 @@
     
     <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
     
+    <category term="Flask" scheme="https://zypdominate.github.io/tags/Flask/"/>
+    
     <category term="systemd" scheme="https://zypdominate.github.io/tags/systemd/"/>
     
     <category term="ops" scheme="https://zypdominate.github.io/tags/ops/"/>
-    
-    <category term="Flask" scheme="https://zypdominate.github.io/tags/Flask/"/>
     
   </entry>
   
@@ -821,9 +821,9 @@
     
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
-    <category term="Docker" scheme="https://zypdominate.github.io/tags/Docker/"/>
-    
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
+    
+    <category term="Docker" scheme="https://zypdominate.github.io/tags/Docker/"/>
     
     <category term="Linux" scheme="https://zypdominate.github.io/tags/Linux/"/>
     
@@ -854,9 +854,9 @@
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
-    <category term="diagram" scheme="https://zypdominate.github.io/tags/diagram/"/>
-    
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
+    
+    <category term="diagram" scheme="https://zypdominate.github.io/tags/diagram/"/>
     
   </entry>
   
@@ -904,11 +904,11 @@
     <category term="pytest" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/pytest/"/>
     
     
-    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
+    <category term="OOP" scheme="https://zypdominate.github.io/tags/OOP/"/>
     
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
     
-    <category term="OOP" scheme="https://zypdominate.github.io/tags/OOP/"/>
+    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
     
   </entry>
   
@@ -1112,9 +1112,9 @@
     
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
-    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
-    
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
+    
+    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
     
   </entry>
   
@@ -1141,9 +1141,9 @@
     
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
-    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
-    
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
+    
+    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
     
     <category term="Linux" scheme="https://zypdominate.github.io/tags/Linux/"/>
     
@@ -1170,17 +1170,17 @@
     <category term="工具" scheme="https://zypdominate.github.io/categories/%E7%94%9F%E4%BA%A7%E5%8A%9B/%E5%B7%A5%E5%85%B7/"/>
     
     
-    <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
-    
     <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
     
-    <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
+    <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
-    <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
+    <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
     <category term="GitLab" scheme="https://zypdominate.github.io/tags/GitLab/"/>
     
     <category term="static-site" scheme="https://zypdominate.github.io/tags/static-site/"/>
+    
+    <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
     
   </entry>
   
@@ -1251,9 +1251,9 @@
     
     <category term="tips" scheme="https://zypdominate.github.io/tags/tips/"/>
     
-    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
-    
     <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
+    
+    <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
     
     <category term="backup" scheme="https://zypdominate.github.io/tags/backup/"/>
     
@@ -1278,9 +1278,9 @@
     <category term="pytest" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/pytest/"/>
     
     
-    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
     
   </entry>
   
@@ -1339,7 +1339,7 @@
     <published>2024-12-04T14:06:18.000Z</published>
     <updated>2024-12-04T14:06:18.000Z</updated>
     
-    <content type="html"><![CDATA[<h2 id="subprocess"><a href="#subprocess" class="headerlink" title="subprocess"></a>subprocess</h2><h3 id="stdin-stdout-stderr"><a href="#stdin-stdout-stderr" class="headerlink" title="stdin stdout stderr"></a>stdin stdout stderr</h3><p><code>subprocess.run(command, check=True, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,  stderr=subprocess.PIPE)</code> 与 <code>subprocess.run(command, check=True, text=True)</code> 区别在哪？</p><p>主要区别如下：</p><ol><li><p><strong>输入输出重定向</strong></p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式（不指定）</span></span><br><span class="line"><span class="comment"># 继承父进程的标准输入、输出、错误流</span></span><br><span class="line">subprocess.run(command, check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 stdin/stdout/stderr</span></span><br><span class="line">subprocess.run(</span><br><span class="line">    command, </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdin=subprocess.PIPE,   <span class="comment"># 重定向标准输入</span></span><br><span class="line">    stdout=subprocess.PIPE,  <span class="comment"># 重定向标准输出</span></span><br><span class="line">    stderr=subprocess.PIPE   <span class="comment"># 重定向标准错误</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li><li><p><strong>主要不同点</strong>：</p><ul><li><code>stdin=subprocess.PIPE</code>：子进程的标准输入被重定向到一个管道</li><li><code>stdout=subprocess.PIPE</code>：子进程的标准输出被捕获到一个管道</li><li><code>stderr=subprocess.PIPE</code>：子进程的标准错误输出被捕获到一个管道</li></ul></li><li><p><strong>使用场景</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式：命令直接输出到控制台</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获输出方式：将输出存储在变量中</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    capture_output=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span></span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure></li><li><p><strong>详细对比</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 不指定 PIPE 的情况</span></span><br><span class="line">result1 = subprocess.run([<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"><span class="comment"># 输出会直接打印到控制台</span></span><br><span class="line"><span class="comment"># result1.stdout 为 None</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 PIPE 的情况</span></span><br><span class="line">result2 = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="comment"># result2.stdout 会包含 &quot;hello\n&quot;</span></span><br><span class="line"><span class="comment"># 输出不会直接打印到控制台</span></span><br></pre></td></tr></table></figure></li><li><p><strong>完整示例</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 不捕获输出</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获并处理输出</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE, </span><br><span class="line">    stderr=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;标准输出:&quot;</span>, result.stdout)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;错误输出:&quot;</span>, result.stderr)</span><br></pre></td></tr></table></figure></li></ol><p>关键区别：</p><ul><li>默认方式：输出直接到控制台</li><li>使用 PIPE：<ol><li>输出被捕获到内存</li><li>不直接显示在控制台</li><li>可以通过 <code>result.stdout/stderr</code> 获取输出</li><li>适合需要处理命令输出的场景</li></ol></li></ul><p>通常建议：</p><ul><li>需要捕获或处理输出时，使用 PIPE</li><li>只是执行命令，不关心输出时，使用默认方式</li></ul><hr><h3 id="subprocess-run-and-subprocess-Popen"><a href="#subprocess-run-and-subprocess-Popen" class="headerlink" title="subprocess.run and subprocess.Popen"></a>subprocess.run and subprocess.Popen</h3><p><strong><code>subprocess</code> 的作用</strong>：</p><ul><li>允许 Python 程序调用和控制外部系统命令或其他程序</li><li>创建的是子进程，不是并行的 Python 进程</li><li>主要用于系统交互，执行外部命令</li></ul><p><code>subprocess.run()</code> 和 <code>subprocess.Popen()</code> 都是用于在 Python 中执行外部命令的方法，但它们有一些关键区别：</p><ol><li><p><strong>抽象层次</strong>：<br> <code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装。我们可以通过查看 Python 的源码来验证这一点。让我们看看 <code>run()</code> 函数的实现：</p> <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run</span>(<span class="params">*popenargs, <span class="built_in">input</span>=<span class="literal">None</span>, capture_output=<span class="literal">False</span>, timeout=<span class="literal">None</span>, check=<span class="literal">False</span>, **kwargs</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">input</span> <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdin&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdin and input arguments may not both be used.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdin&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> capture_output:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdout&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">or</span> kwargs.get(<span class="string">&#x27;stderr&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdout and stderr arguments may not be used &#x27;</span></span><br><span class="line">                             <span class="string">&#x27;with capture_output.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdout&#x27;</span>] = PIPE</span><br><span class="line">        kwargs[<span class="string">&#x27;stderr&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> Popen(*popenargs, **kwargs) <span class="keyword">as</span> process:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            stdout, stderr = process.communicate(<span class="built_in">input</span>, timeout=timeout)</span><br><span class="line">        <span class="keyword">except</span> TimeoutExpired <span class="keyword">as</span> exc:</span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="keyword">if</span> _mswindows:</span><br><span class="line">                exc.stdout, exc.stderr = process.communicate()</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                process.wait()</span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        <span class="keyword">except</span>:  <span class="comment"># Including KeyboardInterrupt, communicate handled that.</span></span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="comment"># We don&#x27;t call process.wait() as .__exit__ does that for us.</span></span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        retcode = process.poll()</span><br><span class="line">        <span class="keyword">if</span> check <span class="keyword">and</span> retcode:</span><br><span class="line">            <span class="keyword">raise</span> CalledProcessError(retcode, process.args,</span><br><span class="line">                                     output=stdout, stderr=stderr)</span><br><span class="line">    <span class="keyword">return</span> CompletedProcess(process.args, retcode, stdout, stderr)</span><br></pre></td></tr></table></figure></li><li><p><strong>主要区别</strong>：</p><ul><li><p><code>subprocess.Popen()</code>：</p><ul><li>创建进程后立即返回</li><li>需要手动管理进程（等待、读取输出、关闭）</li><li>提供更细粒度的进程控制</li><li>适合需要更复杂进程管理的场景</li></ul></li><li><p><code>subprocess.run()</code>：</p><ul><li>创建进程并等待其完成</li><li>自动处理进程等待、输出捕获</li><li>返回一个 <code>CompletedProcess</code> 对象</li><li>更简单、更直接的使用方式</li><li>适合简单的命令执行</li></ul></li></ul></li><li><p><strong>使用示例</strong>：</p><p><code>Popen()</code> 方式：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动管理进程</span></span><br><span class="line">process = subprocess.Popen([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                           stdout=subprocess.PIPE, </span><br><span class="line">                           stderr=subprocess.PIPE, </span><br><span class="line">                           text=<span class="literal">True</span>)</span><br><span class="line">stdout, stderr = process.communicate()</span><br><span class="line"><span class="built_in">print</span>(stdout)</span><br></pre></td></tr></table></figure><p><code>run()</code> 方式：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 简单直接的方式</span></span><br><span class="line">result = subprocess.run([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                        capture_output=<span class="literal">True</span>, </span><br><span class="line">                        text=<span class="literal">True</span>)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure></li><li><p><strong>实现原理</strong>：</p><p>从源码可以看出，<code>run()</code> 实际上是：</p><ul><li>创建一个 <code>Popen</code> 对象</li><li>使用 <code>communicate()</code> 方法等待进程完成</li><li>处理超时</li><li>检查返回码</li><li>返回一个包含执行结果的 <code>CompletedProcess</code> 对象</li></ul></li><li><p><strong>性能和使用建议</strong>：</p><ul><li>对于简单的命令执行，使用 <code>run()</code></li><li>对于需要实时交互、复杂进程控制的场景，使用 <code>Popen()</code></li></ul></li></ol><p>总结：<code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装，提供了更简单、更直接的命令执行方式，同时在底层仍然使用 <code>Popen</code> 来创建和管理进程。</p>]]></content>
+    <content type="html"><![CDATA[<h2 id="stdin-stdout-stderr"><a href="#stdin-stdout-stderr" class="headerlink" title="stdin stdout stderr"></a>stdin stdout stderr</h2><p><code>subprocess.run(command, check=True, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,  stderr=subprocess.PIPE)</code> 与 <code>subprocess.run(command, check=True, text=True)</code> 区别在哪？</p><p>主要区别如下：</p><ol><li><p><strong>输入输出重定向</strong></p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式（不指定）</span></span><br><span class="line"><span class="comment"># 继承父进程的标准输入、输出、错误流</span></span><br><span class="line">subprocess.run(command, check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 stdin/stdout/stderr</span></span><br><span class="line">subprocess.run(</span><br><span class="line">    command, </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdin=subprocess.PIPE,   <span class="comment"># 重定向标准输入</span></span><br><span class="line">    stdout=subprocess.PIPE,  <span class="comment"># 重定向标准输出</span></span><br><span class="line">    stderr=subprocess.PIPE   <span class="comment"># 重定向标准错误</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></li><li><p><strong>主要不同点</strong>：</p><ul><li><code>stdin=subprocess.PIPE</code>：子进程的标准输入被重定向到一个管道</li><li><code>stdout=subprocess.PIPE</code>：子进程的标准输出被捕获到一个管道</li><li><code>stderr=subprocess.PIPE</code>：子进程的标准错误输出被捕获到一个管道</li></ul></li><li><p><strong>使用场景</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式：命令直接输出到控制台</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获输出方式：将输出存储在变量中</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    capture_output=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span></span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure></li><li><p><strong>详细对比</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 不指定 PIPE 的情况</span></span><br><span class="line">result1 = subprocess.run([<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"><span class="comment"># 输出会直接打印到控制台</span></span><br><span class="line"><span class="comment"># result1.stdout 为 None</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 PIPE 的情况</span></span><br><span class="line">result2 = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="comment"># result2.stdout 会包含 &quot;hello\n&quot;</span></span><br><span class="line"><span class="comment"># 输出不会直接打印到控制台</span></span><br></pre></td></tr></table></figure></li><li><p><strong>完整示例</strong>：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 不捕获输出</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获并处理输出</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE, </span><br><span class="line">    stderr=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;标准输出:&quot;</span>, result.stdout)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;错误输出:&quot;</span>, result.stderr)</span><br></pre></td></tr></table></figure></li></ol><p>关键区别：</p><ul><li>默认方式：输出直接到控制台</li><li>使用 PIPE：<ol><li>输出被捕获到内存</li><li>不直接显示在控制台</li><li>可以通过 <code>result.stdout/stderr</code> 获取输出</li><li>适合需要处理命令输出的场景</li></ol></li></ul><p>通常建议：</p><ul><li>需要捕获或处理输出时，使用 PIPE</li><li>只是执行命令，不关心输出时，使用默认方式</li></ul><hr><h2 id="subprocess-run-and-subprocess-Popen"><a href="#subprocess-run-and-subprocess-Popen" class="headerlink" title="subprocess.run and subprocess.Popen"></a>subprocess.run and subprocess.Popen</h2><p><strong><code>subprocess</code> 的作用</strong>：</p><ul><li>允许 Python 程序调用和控制外部系统命令或其他程序</li><li>创建的是子进程，不是并行的 Python 进程</li><li>主要用于系统交互，执行外部命令</li></ul><p><code>subprocess.run()</code> 和 <code>subprocess.Popen()</code> 都是用于在 Python 中执行外部命令的方法，但它们有一些关键区别：</p><ol><li><p><strong>抽象层次</strong>：<br> <code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装。我们可以通过查看 Python 的源码来验证这一点。让我们看看 <code>run()</code> 函数的实现：</p> <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run</span>(<span class="params">*popenargs, <span class="built_in">input</span>=<span class="literal">None</span>, capture_output=<span class="literal">False</span>, timeout=<span class="literal">None</span>, check=<span class="literal">False</span>, **kwargs</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">input</span> <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdin&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdin and input arguments may not both be used.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdin&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> capture_output:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdout&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">or</span> kwargs.get(<span class="string">&#x27;stderr&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdout and stderr arguments may not be used &#x27;</span></span><br><span class="line">                             <span class="string">&#x27;with capture_output.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdout&#x27;</span>] = PIPE</span><br><span class="line">        kwargs[<span class="string">&#x27;stderr&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> Popen(*popenargs, **kwargs) <span class="keyword">as</span> process:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            stdout, stderr = process.communicate(<span class="built_in">input</span>, timeout=timeout)</span><br><span class="line">        <span class="keyword">except</span> TimeoutExpired <span class="keyword">as</span> exc:</span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="keyword">if</span> _mswindows:</span><br><span class="line">                exc.stdout, exc.stderr = process.communicate()</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                process.wait()</span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        <span class="keyword">except</span>:  <span class="comment"># Including KeyboardInterrupt, communicate handled that.</span></span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="comment"># We don&#x27;t call process.wait() as .__exit__ does that for us.</span></span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        retcode = process.poll()</span><br><span class="line">        <span class="keyword">if</span> check <span class="keyword">and</span> retcode:</span><br><span class="line">            <span class="keyword">raise</span> CalledProcessError(retcode, process.args,</span><br><span class="line">                                     output=stdout, stderr=stderr)</span><br><span class="line">    <span class="keyword">return</span> CompletedProcess(process.args, retcode, stdout, stderr)</span><br></pre></td></tr></table></figure></li><li><p><strong>主要区别</strong>：</p><ul><li><p><code>subprocess.Popen()</code>：</p><ul><li>创建进程后立即返回</li><li>需要手动管理进程（等待、读取输出、关闭）</li><li>提供更细粒度的进程控制</li><li>适合需要更复杂进程管理的场景</li></ul></li><li><p><code>subprocess.run()</code>：</p><ul><li>创建进程并等待其完成</li><li>自动处理进程等待、输出捕获</li><li>返回一个 <code>CompletedProcess</code> 对象</li><li>更简单、更直接的使用方式</li><li>适合简单的命令执行</li></ul></li></ul></li><li><p><strong>使用示例</strong>：</p><p><code>Popen()</code> 方式：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动管理进程</span></span><br><span class="line">process = subprocess.Popen([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                           stdout=subprocess.PIPE, </span><br><span class="line">                           stderr=subprocess.PIPE, </span><br><span class="line">                           text=<span class="literal">True</span>)</span><br><span class="line">stdout, stderr = process.communicate()</span><br><span class="line"><span class="built_in">print</span>(stdout)</span><br></pre></td></tr></table></figure><p><code>run()</code> 方式：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 简单直接的方式</span></span><br><span class="line">result = subprocess.run([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                        capture_output=<span class="literal">True</span>, </span><br><span class="line">                        text=<span class="literal">True</span>)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure></li><li><p><strong>实现原理</strong>：</p><p>从源码可以看出，<code>run()</code> 实际上是：</p><ul><li>创建一个 <code>Popen</code> 对象</li><li>使用 <code>communicate()</code> 方法等待进程完成</li><li>处理超时</li><li>检查返回码</li><li>返回一个包含执行结果的 <code>CompletedProcess</code> 对象</li></ul></li><li><p><strong>性能和使用建议</strong>：</p><ul><li>对于简单的命令执行，使用 <code>run()</code></li><li>对于需要实时交互、复杂进程控制的场景，使用 <code>Popen()</code></li></ul></li></ol><p>总结：<code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装，提供了更简单、更直接的命令执行方式，同时在底层仍然使用 <code>Popen</code> 来创建和管理进程。</p><hr><h2 id="显式使用-stdin-subprocess-DEVNULL"><a href="#显式使用-stdin-subprocess-DEVNULL" class="headerlink" title="显式使用 stdin=subprocess.DEVNULL"></a>显式使用 <code>stdin=subprocess.DEVNULL</code></h2><p>不指定 <code>stdin</code> 时，子进程会继承父进程的标准输入。在自动化、服务、Agent 调度这类非交互场景里，这个继承可能带来问题。</p><p>显式传 <code>stdin=subprocess.DEVNULL</code>，就是让子进程的输入固定指向空设备（读取立即得到 EOF），不再依赖父进程的 stdin。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line">Popen(cmd, stdin=DEVNULL, stdout=PIPE, stderr=PIPE, shell=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure><p><strong>好处</strong></p><ul><li><strong>避免挂起</strong>：子进程如果意外等待输入（确认提示、<code>cat</code> 这类命令），读到 EOF 后直接退出，不会卡住 <code>communicate()</code>。</li><li><strong>行为稳定</strong>：不管父进程是从终端、CI、服务还是打包后的程序启动，子进程的输入环境都一致。</li><li><strong>规避 Windows 句柄问题</strong>：父进程的 stdin 句柄无效时（无控制台、被其他程序拉起等），默认继承会在创建子进程时报 <code>WinError 6</code>。显式指定后不再使用父进程的 stdin，这个问题就不会出现。</li></ul><p><strong>适用场景</strong></p><ul><li>CI&#x2F;CD、定时任务、后台服务</li><li>被 Agent 或其他程序拉起的 Python 进程</li><li>PyInstaller 等打包后的程序</li><li>调用 <code>adb</code>、<code>fastboot</code>、<code>git</code> 等不需要输入的命令行工具</li></ul><p><strong>需要注意</strong></p><ul><li>只要不需要给子进程传输入，就应该加；需要传输入时用 <code>input=</code> 或 <code>stdin=PIPE</code>。</li><li>第三方库内部的 <code>Popen</code> 无法通过传参修改。我们的做法是复制一份源码，统一加上 <code>stdin=DEVNULL</code> 后发布到内部 PyPI（如 mobly）。</li></ul>]]></content>
     
     
     <summary type="html">探索记录 subprocess 与 Popen 的区别</summary>
@@ -1374,17 +1374,17 @@
     <category term="工具" scheme="https://zypdominate.github.io/categories/%E7%94%9F%E4%BA%A7%E5%8A%9B/%E5%B7%A5%E5%85%B7/"/>
     
     
-    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
-    
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
+    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
+    
     <category term="docs" scheme="https://zypdominate.github.io/tags/docs/"/>
     
-    <category term="Django" scheme="https://zypdominate.github.io/tags/Django/"/>
-    
     <category term="Sphinx" scheme="https://zypdominate.github.io/tags/Sphinx/"/>
+    
+    <category term="Django" scheme="https://zypdominate.github.io/tags/Django/"/>
     
   </entry>
   
@@ -1540,9 +1540,9 @@
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
-    <category term="hexo" scheme="https://zypdominate.github.io/tags/hexo/"/>
-    
     <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
+    
+    <category term="hexo" scheme="https://zypdominate.github.io/tags/hexo/"/>
     
   </entry>
   
@@ -1592,9 +1592,9 @@
     
     <category term="troubleshooting" scheme="https://zypdominate.github.io/tags/troubleshooting/"/>
     
-    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
     <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
     
@@ -1827,9 +1827,9 @@
     <category term="Selenium" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/Selenium/"/>
     
     
-    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
   </entry>
   
@@ -1852,9 +1852,9 @@
     <category term="Selenium" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/Selenium/"/>
     
     
-    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
   </entry>
   
@@ -1877,9 +1877,9 @@
     <category term="Selenium" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/Selenium/"/>
     
     
-    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
   </entry>
   
@@ -1979,13 +1979,13 @@
     
     <category term="troubleshooting" scheme="https://zypdominate.github.io/tags/troubleshooting/"/>
     
-    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
-    
-    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
-    
     <category term="PyCharm" scheme="https://zypdominate.github.io/tags/PyCharm/"/>
     
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
+    
+    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
+    
+    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
     
   </entry>
   
@@ -2636,11 +2636,11 @@
     
     <category term="tips" scheme="https://zypdominate.github.io/tags/tips/"/>
     
+    <category term="internals" scheme="https://zypdominate.github.io/tags/internals/"/>
+    
     <category term="fluent-python" scheme="https://zypdominate.github.io/tags/fluent-python/"/>
     
     <category term="notes" scheme="https://zypdominate.github.io/tags/notes/"/>
-    
-    <category term="internals" scheme="https://zypdominate.github.io/tags/internals/"/>
     
   </entry>
   
