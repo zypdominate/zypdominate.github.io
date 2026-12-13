@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL必知必会07：条件语句where与having不同">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/02/27/d130085b/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/81a9cd3577fb00e8db1512c2c101f677.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fed0f6ec801a6e34d950a909a59ffb8b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4de7f99715cb1ab716287c5d195dadf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2c66651b586629fc26e9e6b24f947d45.png">
+<meta property="article:published_time" content="2022-02-27T05:18:35.000Z">
+<meta property="article:modified_time" content="2022-02-27T05:18:35.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/81a9cd3577fb00e8db1512c2c101f677.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/02/27/d130085b/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/02/27/d130085b/","path":"posts/2022/02/27/d130085b/","title":"MySQL必知必会07：条件语句where与having不同"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL必知必会07：条件语句where与having不同 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E6%9F%A5%E8%AF%A2%E9%9C%80%E6%B1%82"><span class="nav-text">实际查询需求</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#where"><span class="nav-text">where</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#having"><span class="nav-text">having</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#group-by"><span class="nav-text">group by</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#having-1"><span class="nav-text">having</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8where%E5%92%8Chaving"><span class="nav-text">正确使用where和having</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2020/04/27/4800/" rel="bookmark">
+        <time class="popular-posts-time">2020-04-27</time>
+        <br>
+      MySQL 基本操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/b14f43c8/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会04：操作表中的数据
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/04/17/1f609755/" rel="bookmark">
+        <time class="popular-posts-time">2022-04-17</time>
+        <br>
+      leetcode: SQL入门
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/492d9587/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会11：索引-提高查询速度
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/f0650d90/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会08：聚合函数-分组统计
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/02/27/d130085b/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL必知必会07：条件语句where与having不同 | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL必知必会07：条件语句where与having不同
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-02-27 13:18:35" itemprop="dateCreated datePublished" datetime="2022-02-27T13:18:35+08:00">2022-02-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>14k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>24 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<p>查询的时候，经常需要按条件对查询结果进行筛选，这就要用到条件语句 WHERE 和 HAVING 了。</p>
+<ul>
+<li>WHERE 是直接对表中的字段进行限定，来筛选结果；</li>
+<li>HAVING 则需要跟分组关键字 GROUP BY 一起使用，通过对分组字段或分组计算函数进行限定，来筛选结果。</li>
+</ul>
+<p>虽然它们都是对查询进行限定，却有着各自的特点和适用场景。很多时候，会遇到 2 个都可以用的情况。一旦用错，就很容易出现执行效率低下、查询结果错误，甚至是查询无法运行的情况。</p>
+<h3 id="实际查询需求"><a href="#实际查询需求" class="headerlink" title="实际查询需求"></a>实际查询需求</h3><p>超市的经营者提出，要查单笔销售金额超过 50 元的商品。我们来分析一下这个需求：需要查询出一个商品记录集，限定条件是单笔销售金额超过 50 元。</p>
+<p>假设我们有一个这样的商品信息表（<code>demo.goodsmaster</code>），里面有 2 种商品：书和笔。</p>
+<p>数据准备：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">show databases;</span><br><span class="line">use demo;</span><br><span class="line"></span><br><span class="line">create table demo.goodsmaster</span><br><span class="line">(</span><br><span class="line">itemnumber int primary key auto_increment,</span><br><span class="line">barcode text,</span><br><span class="line">goodsname text,</span><br><span class="line">specification text,</span><br><span class="line">unit text,</span><br><span class="line">saleprice decimal(5,2)</span><br><span class="line">);</span><br><span class="line">describe goodsmaster;</span><br><span class="line">insert into demo.goodsmaster (itemnumber, barcode, goodsname, specification, unit, saleprice) values (1, &#x27;0001&#x27;, &#x27;书&#x27;, &#x27;&#x27;, &#x27;本&#x27;, 89);</span><br><span class="line">insert into demo.goodsmaster (itemnumber, barcode, goodsname, specification, unit, saleprice) values (2, &#x27;0002&#x27;, &#x27;笔&#x27;, &#x27;&#x27;, &#x27;支&#x27;, 5);</span><br><span class="line">select * from demo.goodsmaster;</span><br><span class="line"></span><br><span class="line">create table demo.transactiondetails</span><br><span class="line">(</span><br><span class="line">transactionid int,</span><br><span class="line">itemnumber int,</span><br><span class="line">quantity decimal(10,3),</span><br><span class="line">price decimal(5,2),</span><br><span class="line">salesvalue decimal(5,2)</span><br><span class="line">);</span><br><span class="line">describe transactiondetails;</span><br><span class="line">insert into demo.transactiondetails (transactionid, itemnumber, quantity, price, salesvalue) values (1, 1, 1, 89, 89);</span><br><span class="line">insert into demo.transactiondetails (transactionid, itemnumber, quantity, price, salesvalue) values (1, 2, 2, 5, 10);</span><br><span class="line">insert into demo.transactiondetails (transactionid, itemnumber, quantity, price, salesvalue) values (2, 1, 2, 89, 178);</span><br><span class="line">insert into demo.transactiondetails (transactionid, itemnumber, quantity, price, salesvalue) values (3, 2, 10, 5, 50);</span><br><span class="line">select * from demo.transactiondetails;</span><br></pre></td></tr></table></figure>
+
+<p>商品信息表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.goodsmaster;</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">| itemnumber | barcode | goodsname | specification | unit | saleprice |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">|          1 | 0001    | 书        |               | 本   |     89.00 |</span><br><span class="line">|          2 | 0002    | 笔        |               | 支   |      5.00 |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">2 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>商品销售明细表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.transactiondetails;</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">|             1 |          1 |    1.000 | 89.00 |      89.00 |</span><br><span class="line">|             1 |          2 |    2.000 |  5.00 |      10.00 |</span><br><span class="line">|             2 |          1 |    2.000 | 89.00 |     178.00 |</span><br><span class="line">|             3 |          2 |   10.000 |  5.00 |      50.00 |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">4 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>使用 <code>where</code>查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">select distinct b.goodsname</span><br><span class="line">from demo.transactiondetails as a</span><br><span class="line">join demo.goodsmaster as b</span><br><span class="line">on (a.itemnumber = b.itemnumber)</span><br><span class="line">where a.salesvalue &gt; 50;</span><br></pre></td></tr></table></figure>
+
+<p>使用 <code>having</code> 查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select b.goodsname</span><br><span class="line">from demo.transactiondetails as a</span><br><span class="line">join demo.goodsmaster as b</span><br><span class="line">on (a.itemnumber = b.itemnumber)</span><br><span class="line">group by b.goodsname</span><br><span class="line">having max(a.salesvalue) &gt; 50;</span><br></pre></td></tr></table></figure>
+
+<p>结果都是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">+-----------+</span><br><span class="line">| goodsname |</span><br><span class="line">+-----------+</span><br><span class="line">| 书        |</span><br><span class="line">+-----------+</span><br><span class="line">1 row in set (0.02 sec)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="where"><a href="#where" class="headerlink" title="where"></a>where</h3><p>分析一下使用 WHERE 条件的查询语句，是如何执行这个查询的</p>
+<ol>
+<li><p>首先，MySQL 从数据表 <code>demo.transactiondetails</code> 中抽取满足条件 <code>a.salesvalue&gt;50</code> 的记录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.transactiondetails as a  where a.salesvalue &gt; 50;</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">|             1 |          1 |    1.000 | 89.00 |      89.00 |</span><br><span class="line">|             2 |          1 |    2.000 | 89.00 |     178.00 |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure></li>
+<li><p>为了获取到销售信息所对应的商品名称，需要通过公共字段 <code>itemnumbers</code> 与数据表 <code>demo.goodsmaster</code> 进行关联，从 <code>demo.goodsmaster</code> 中获取商品名称：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.*, b.goodsname</span><br><span class="line">    -&gt; from demo.transactiondetails a</span><br><span class="line">    -&gt; join demo.goodsmaster b</span><br><span class="line">    -&gt; on (a.itemnumber = b.itemnumber)</span><br><span class="line">    -&gt; where a.salesvalue &gt; 50;</span><br><span class="line">+---------------+------------+----------+-------+------------+-----------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue | goodsname |</span><br><span class="line">+---------------+------------+----------+-------+------------+-----------+</span><br><span class="line">|             1 |          1 |    1.000 | 89.00 |      89.00 | 书        |</span><br><span class="line">|             2 |          1 |    2.000 | 89.00 |     178.00 | 书        |</span><br><span class="line">+---------------+------------+----------+-------+------------+-----------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure></li>
+<li><p>查询商品名称，就会出现两个重复的记录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select b.goodsname from  demo.transactiondetails a join demo.goodsmaster b on (a.itemnumber = b.itemnumber) where a.salesvalue &gt; 50;</span><br><span class="line">+-----------+</span><br><span class="line">| goodsname |</span><br><span class="line">+-----------+</span><br><span class="line">| 书        |</span><br><span class="line">| 书        |</span><br><span class="line">+-----------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure></li>
+<li><p>为了消除重复的语句，这里我们需要用到一个关键字：<code>DISTINCT</code>，它的作用是返回唯一不同的值。比如，DISTINCT 字段 1，就表示返回所有字段 1 的不同的值</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select distinct( b.goodsname )from  demo.transactiondetails a join demo.goodsmaster b on (a.itemnumber = b.itemnumber) where a.salesvalue &gt; 50;</span><br><span class="line">+-----------+</span><br><span class="line">| goodsname |</span><br><span class="line">+-----------+</span><br><span class="line">| 书        |</span><br><span class="line">+-----------+</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure></li>
+</ol>
+<p>WHERE 关键字的特点是，直接用表的字段对数据集进行筛选。</p>
+<p>如果需要通过关联查询从其他的表获取需要的信息，那么执行的时候，也是先通过 WHERE 条件进行筛选，用筛选后的比较小的数据集进行连接。</p>
+<p>这样一来，连接过程中占用的资源比较少，执行效率也比较高。</p>
+<hr>
+<h3 id="having"><a href="#having" class="headerlink" title="having"></a>having</h3><p>HAVING 不能单独使用，必须要跟 GROUP BY 一起使用。可以把 GROUP BY 理解成对数据进行分组，方便对组内的数据进行统计计算。</p>
+<h4 id="group-by"><a href="#group-by" class="headerlink" title="group by"></a>group by</h4><p>先说明 GROUP BY 如何使用，以及如何在分组里面进行统计计算。<br> 假设现在有一组销售数据，我们需要从里面查询每天、每个收银员的销售数量和销售金额。</p>
+<p>数据准备：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">create table demo.transactionhead</span><br><span class="line">(</span><br><span class="line">transactionid int primary key auto_increment,</span><br><span class="line">transactionno text,</span><br><span class="line">operatorid int,</span><br><span class="line">transdate datetime</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">insert into demo.transactionhead (transactionid, transactionno, operatorid, transdate) values (1, &#x27;0120201201000001&#x27;, 1, &#x27;2020-12-10 00:00:00&#x27;);</span><br><span class="line">insert into demo.transactionhead (transactionid, transactionno, operatorid, transdate) values (2, &#x27;0120201202000001&#x27;, 2, &#x27;2020-12-11 00:00:00&#x27;);</span><br><span class="line">insert into demo.transactionhead (transactionid, transactionno, operatorid, transdate) values (3, &#x27;0120201202000002&#x27;, 2, &#x27;2020-12-12 00:00:00&#x27;);</span><br><span class="line">select * from demo.transactionhead;</span><br></pre></td></tr></table></figure>
+
+<p>当前数据：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; SELECT * FROM demo.transactionhead;</span><br><span class="line">+---------------+------------------+------------+---------------------+</span><br><span class="line">| transactionid | transactionno    | operatorid | transdate           |</span><br><span class="line">+---------------+------------------+------------+---------------------+</span><br><span class="line">|             1 | 0120201201000001 |          1 | 2020-12-10 00:00:00 |</span><br><span class="line">|             2 | 0120201202000001 |          2 | 2020-12-11 00:00:00 |</span><br><span class="line">|             3 | 0120201202000002 |          2 | 2020-12-12 00:00:00 |</span><br><span class="line">+---------------+------------------+------------+---------------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; SELECT * FROM demo.transactiondetails;</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line">|             1 |          1 |    1.000 | 89.00 |      89.00 |</span><br><span class="line">|             1 |          2 |    2.000 |  5.00 |      10.00 |</span><br><span class="line">|             2 |          1 |    2.000 | 89.00 |     178.00 |</span><br><span class="line">|             3 |          2 |   10.000 |  5.00 |      50.00 |</span><br><span class="line">+---------------+------------+----------+-------+------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; SELECT * FROM demo.operator;</span><br><span class="line">+------------+----------+--------+--------------+-------------+---------+--------------------+--------+</span><br><span class="line">| operatorid | branchid | workno | operatorname | phone       | address | pid                | duty   |</span><br><span class="line">+------------+----------+--------+--------------+-------------+---------+--------------------+--------+</span><br><span class="line">|          1 |        1 | 001    | 张静         | 18612345678 | 北京    | 110392197501012332 | 店长   |</span><br><span class="line">|          2 |        1 | 002    | 李强         | 13312345678 | 北京    | 110222199501012332 | 收银员 |</span><br><span class="line">+------------+----------+--------+--------------+-------------+---------+--------------------+--------+</span><br><span class="line"></span><br><span class="line">mysql&gt; SELECT * FROM demo.goodsmaster;</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">| itemnumber | barcode | goodsname | specification | unit | saleprice |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">|          1 | 0001    | 书        |               | 本   |     89.00 |</span><br><span class="line">|          2 | 0002    | 笔        |               | 支   |      5.00 |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br></pre></td></tr></table></figure>
+
+<p>查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; SELECT a.transdate, c.operatorname, d.goodsname, b.quantity, b.price, b.salesvalue</span><br><span class="line">    -&gt; FROM demo.transactionhead AS a</span><br><span class="line">    -&gt; JOIN demo.transactiondetails AS b ON (a.transactionid = b.transactionid)</span><br><span class="line">    -&gt; JOIN demo.operator AS c ON (a.operatorid = c.operatorid)</span><br><span class="line">    -&gt; JOIN demo.goodsmaster AS d ON (b.itemnumber = d.itemnumber);</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br><span class="line">| transdate           | operatorname | goodsname | quantity | price | salesvalue |</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         | 书        |    1.000 | 89.00 |      89.00 |</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         | 笔        |    2.000 |  5.00 |      10.00 |</span><br><span class="line">| 2020-12-11 00:00:00 | 李强         | 书        |    2.000 | 89.00 |     178.00 |</span><br><span class="line">| 2020-12-12 00:00:00 | 李强         | 笔        |   10.000 |  5.00 |      50.00 |</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br></pre></td></tr></table></figure>
+
+<p>如果想看看每天的销售数量和销售金额，可以按照一个字段 transdate 对数据进行分组和统计：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, sum(b.quantity), sum(b.salesvalue)</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (a.transactionid = b.transactionid)</span><br><span class="line">    -&gt; group by a.transdate;</span><br><span class="line">+---------------------+-----------------+-------------------+</span><br><span class="line">| transdate           | sum(b.quantity) | sum(b.salesvalue) |</span><br><span class="line">+---------------------+-----------------+-------------------+</span><br><span class="line">| 2020-12-10 00:00:00 |           3.000 |             99.00 |</span><br><span class="line">| 2020-12-11 00:00:00 |           2.000 |            178.00 |</span><br><span class="line">| 2020-12-12 00:00:00 |          10.000 |             50.00 |</span><br><span class="line">+---------------------+-----------------+-------------------+</span><br></pre></td></tr></table></figure>
+
+<p>如果想看每天、每个收银员的销售数量和销售金额，就可以按 2 个字段进行分组和统计，分别是 transdate 和 operatorname：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, c.operatorname, sum(b.quantity), sum(b.salesvalue)</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (a.transactionid = b.transactionid)</span><br><span class="line">    -&gt; join demo.operator as c on (a.operatorid = c.operatorid)</span><br><span class="line">    -&gt; group by a.transdate, c.operatorid;</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| transdate           | operatorname | sum(b.quantity) | sum(b.salesvalue) |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         |           3.000 |             99.00 |</span><br><span class="line">| 2020-12-11 00:00:00 | 李强         |           2.000 |            178.00 |</span><br><span class="line">| 2020-12-12 00:00:00 | 李强         |          10.000 |             50.00 |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br></pre></td></tr></table></figure>
+
+<p>通过对销售数据按照交易日期和收银员进行分组，再对组内数据进行求和统计，就实现了对每天、每个收银员的销售数量和销售金额的查询。</p>
+<h4 id="having-1"><a href="#having-1" class="headerlink" title="having"></a>having</h4><p>回到开头的超市经营者的需求：查询单笔销售金额超过 50 元的商品：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.goodsname</span><br><span class="line">    -&gt; from demo.goodsmaster as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (a.itemnumber = b.itemnumber)</span><br><span class="line">    -&gt; group by a.goodsname</span><br><span class="line">    -&gt; having max(b.salesvalue) &gt; 50;</span><br><span class="line">+-----------+</span><br><span class="line">| goodsname |</span><br><span class="line">+-----------+</span><br><span class="line">| 书        |</span><br><span class="line">+-----------+</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>这种查询方式在 MySQL 里面是分四步实现的：</p>
+<p>第一步，把流水明细表和商品信息表通过公共字段 itemnumber 连接起来，从 2 个表中获取数据：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.*, b.*</span><br><span class="line">    -&gt; from demo.transactiondetails as a</span><br><span class="line">    -&gt; join demo.goodsmaster as b on (a.itemnumber = b.itemnumber);</span><br><span class="line">+---------------+------------+----------+-------+------------+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue | itemnumber | barcode | goodsname | specification | unit | saleprice |</span><br><span class="line">+---------------+------------+----------+-------+------------+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">|             1 |          1 |    1.000 | 89.00 |      89.00 |          1 | 0001    | 书        |               | 本   |     89.00 |</span><br><span class="line">|             1 |          2 |    2.000 |  5.00 |      10.00 |          2 | 0002    | 笔        |               | 支   |      5.00 |</span><br><span class="line">|             2 |          1 |    2.000 | 89.00 |     178.00 |          1 | 0001    | 书        |               | 本   |     89.00 |</span><br><span class="line">|             3 |          2 |   10.000 |  5.00 |      50.00 |          2 | 0002    | 笔        |               | 支   |      5.00 |</span><br><span class="line">+---------------+------------+----------+-------+------------+------------+---------+-----------+---------------+------+-----------+</span><br></pre></td></tr></table></figure>
+
+<p><img data-src="https://i-blog.csdnimg.cn/blog_migrate/81a9cd3577fb00e8db1512c2c101f677.png" alt="在这里插入图片描述"></p>
+<p>第二步，把结果集按照商品名称（itemnumber）分组：</p>
+<p>组 1： <img data-src="https://i-blog.csdnimg.cn/blog_migrate/fed0f6ec801a6e34d950a909a59ffb8b.png" alt="在这里插入图片描述"><br> 组 2：<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/b4de7f99715cb1ab716287c5d195dadf.png" alt="在这里插入图片描述"><br> 第三步，对分组后的数据集进行筛选，把组中字段 salesvalue 的最大值 &gt;50 的组筛选出来：<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/2c66651b586629fc26e9e6b24f947d45.png" alt="在这里插入图片描述"></p>
+<p>第四步，返回商品名称。这时就得到了需要的结果：单笔销售金额超过 50 元的商品就是“书”。</p>
+<p>简单小结下使用 HAVING 的查询过程。</p>
+<ul>
+<li>首先，把所有的信息都准备好，包括从关联表中获取需要的信息，对数据集进行分组，形成一个包含所有需要的信息的数据集合</li>
+<li>接着，再通过 HAVING 条件的筛选，得到需要的数据</li>
+</ul>
+<hr>
+<h3 id="正确使用where和having"><a href="#正确使用where和having" class="headerlink" title="正确使用where和having"></a>正确使用where和having</h3><p>两者的区别：</p>
+<ul>
+<li><p>如果需要通过连接从关联表中获取需要的数据，<strong>where是先筛选后连接，而having是先连接后筛选</strong></p>
+<p>这一点，就决定了在关联查询中，<code>where</code>比<code>having</code>更高效。因为<code>where</code>可以先筛选，用一个筛选后的较小数据集和关联表进行连接，这样占用的资源比较少，执行效率也就比较高。<code>having</code>则需要先把结果集准备好，也就是用未被筛选的数据集进行关联，然后对这个大的数据集进行筛选，这样占用的资源就比较多，执行效率也较低。</p>
+</li>
+<li><p><code>where</code>可以直接使用表中的字段作为筛选条件，但不能使用分组中的计算函数作为筛选条件；<code>having</code>必须要与<code>group by</code>配合使用，可以把分组计算的函数和分组字段作为筛选条件</p>
+<p>这决定了，在需要对数据进行分组统计的时候，<code>having</code>可以完成<code>where</code>不能完成的任务。这是因为，在查询语法结构中，<code>where</code>在 <code>group by</code>之前，所以无法对分组结果进行筛选。<code>having</code>在<code>group by</code>之后，可以使用分组字段和分组中的计算函数，对分组的结果集进行筛选，这个功能是<code>where</code>无法完成的。</p>
+</li>
+</ul>
+<p>假如超市经营者提出，要查询一下是哪个收银员、在哪天卖了 2 单商品。这种必须先分组才能筛选的查询，用 where 语句实现就比较难，我们可能要分好几步，通过把中间结果存储起来，才能搞定。但是用 having，则很轻松，代码如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, c.operatorname</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (a.transactionid = b.transactionid)</span><br><span class="line">    -&gt; join demo.operator as c on (a.operatorid = c.operatorid)</span><br><span class="line">    -&gt; group by a.transdate, c.operatorid</span><br><span class="line">    -&gt; having count(*) = 2;</span><br><span class="line">+---------------------+--------------+</span><br><span class="line">| transdate           | operatorname |</span><br><span class="line">+---------------------+--------------+</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         |</span><br><span class="line">+---------------------+--------------+</span><br></pre></td></tr></table></figure>
+
+<p>where 和 having 各自的优缺点：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>where</td>
+<td>先筛选数据，再关联，执行效率高</td>
+<td>不能使用分组中俄计算函数进行筛选</td>
+</tr>
+<tr>
+<td>having</td>
+<td>可以使用分组中的计算函数</td>
+<td>在最后的结果集中进行筛选，执行效率较低</td>
+</tr>
+</tbody></table>
+<p>需要注意的是，where 和 having 也不是互相排斥的，我们可以在一个查询里面同时使用where 和 having。</p>
+<p>举个例子，假设现在有一组销售数据，包括交易时间、收银员、商品名称、销售数量、价格和销售金额等信息，超市的经营者要查询“2020-12-10”和“2020-12-11”这两天收银金额超过 100 元的销售日期、收银员名称、销售数量和销售金额。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, c.operatorname, d.goodsname, b.quantity, b.price, b.salesvalue</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (b.transactionid = a.transactionid)</span><br><span class="line">    -&gt; join demo.operator as c on (c.operatorid = a.operatorid)</span><br><span class="line">    -&gt; join demo.goodsmaster as d on (d.itemnumber = b.itemnumber);</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br><span class="line">| transdate           | operatorname | goodsname | quantity | price | salesvalue |</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         | 书        |    1.000 | 89.00 |      89.00 |</span><br><span class="line">| 2020-12-10 00:00:00 | 张静         | 笔        |    2.000 |  5.00 |      10.00 |</span><br><span class="line">| 2020-12-11 00:00:00 | 李强         | 书        |    2.000 | 89.00 |     178.00 |</span><br><span class="line">| 2020-12-12 00:00:00 | 李强         | 笔        |   10.000 |  5.00 |      50.00 |</span><br><span class="line">+---------------------+--------------+-----------+----------+-------+------------+</span><br></pre></td></tr></table></figure>
+
+<p>分析需求：由于是要按照销售日期和收银员进行统计，所以，必须按照销售日期和收银员进行分组，因此，我们可以通过使用<code>group by</code>和<code>having</code>进行查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, c.operatorname, sum(b.quantity), sum(b.salesvalue)</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (b.transactionid = a.transactionid)</span><br><span class="line">    -&gt; join demo.operator as c on (c.operatorid = a.operatorid)</span><br><span class="line">    -&gt; group by a.transdate, c.operatorname</span><br><span class="line">    -&gt; having a.transdate in (&#x27;2020-12-10&#x27; , &#x27;2020-12-11&#x27;) and sum(b.salesvalue) &gt; 100;</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| transdate           | operatorname | sum(b.quantity) | sum(b.salesvalue) |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| 2020-12-11 00:00:00 | 李强         |           2.000 |            178.00 |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br></pre></td></tr></table></figure>
+
+<p>其实<code>having</code>后面的筛选条件，就会发现，条件 <code>a.transdate IN (&#39;2020-12-10&#39; , &#39;2020-12-11&#39;)</code>，其实可以用<code>where</code>来限定：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.transdate, c.operatorname, sum(b.quantity), sum(b.salesvalue)</span><br><span class="line">    -&gt; from demo.transactionhead as a</span><br><span class="line">    -&gt; join demo.transactiondetails as b on (b.transactionid = a.transactionid)</span><br><span class="line">    -&gt; join demo.operator as c on (c.operatorid = a.operatorid)</span><br><span class="line">    -&gt; where a.transdate in (&#x27;2020-12-10&#x27; , &#x27;2020-12-11&#x27;)  -- 先按日期筛选</span><br><span class="line">    -&gt; group by a.transdate, c.operatorname</span><br><span class="line">    -&gt; having sum(b.salesvalue) &gt; 100;  -- 后按金额筛选</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| transdate           | operatorname | sum(b.quantity) | sum(b.salesvalue) |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br><span class="line">| 2020-12-11 00:00:00 | 李强         |           2.000 |            178.00 |</span><br><span class="line">+---------------------+--------------+-----------------+-------------------+</span><br></pre></td></tr></table></figure>
+
+<p>得到了需要的结果，这是因为把条件拆分开，包含分组统计函数的条件用<code>having</code>，普通条件用<code>where</code>。这就既利用了<code>where</code>条件的高效快速，又发挥了<code>having</code>可以使用包含分组统计函数的查询条件的优点。当数据量特别大的时候，运行效率会有很大的差别。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/6a4048ad/" rel="prev" title="MySQL必知必会06：外键和连接-关联查询">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会06：外键和连接-关联查询
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/03/19/f0650d90/" rel="next" title="MySQL必知必会08：聚合函数-分组统计">
+                  MySQL必知必会08：聚合函数-分组统计 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

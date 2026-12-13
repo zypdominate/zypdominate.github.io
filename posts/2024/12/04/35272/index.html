@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="探索记录 subprocess 与 Popen 的区别">
+    <meta name="description" content="介绍 Python subprocess 中三个标准流（stdin、stdout、stderr）的处理方式：默认继承父进程、PIPE 捕获、DEVNULL 丢弃。文章对比了 run() 与 Popen() 的使用场景，整理了管道死锁、shell&#x3D;True 与超时、text&#x3D;True 编码等常见问题，并记录了 Windows 下 WinError 6 的排查过程与 mobly 的 stdin 处理。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Python subprocess与Popen">
+<meta property="og:title" content="Python subprocess：run 与 Popen">
 <meta property="og:url" content="https://zypdominate.github.io/posts/2024/12/04/35272/index.html">
 <meta property="og:site_name" content="Magnolia&#39;s Blog">
-<meta property="og:description" content="探索记录 subprocess 与 Popen 的区别">
+<meta property="og:description" content="介绍 Python subprocess 中三个标准流（stdin、stdout、stderr）的处理方式：默认继承父进程、PIPE 捕获、DEVNULL 丢弃。文章对比了 run() 与 Popen() 的使用场景，整理了管道死锁、shell&#x3D;True 与超时、text&#x3D;True 编码等常见问题，并记录了 Windows 下 WinError 6 的排查过程与 mobly 的 stdin 处理。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-12-04T14:06:18.000Z">
 <meta property="article:modified_time" content="2024-12-04T14:06:18.000Z">
@@ -37,10 +37,10 @@
 <link rel="canonical" href="https://zypdominate.github.io/posts/2024/12/04/35272/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2024/12/04/35272/","path":"posts/2024/12/04/35272/","title":"Python subprocess与Popen"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2024/12/04/35272/","path":"posts/2024/12/04/35272/","title":"Python subprocess：run 与 Popen"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Python subprocess与Popen | Magnolia's Blog</title>
+<title>Python subprocess：run 与 Popen | Magnolia's Blog</title>
   
 
 
@@ -178,7 +178,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#stdin-stdout-stderr"><span class="nav-text">stdin stdout stderr</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#subprocess-run-and-subprocess-Popen"><span class="nav-text">subprocess.run and subprocess.Popen</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%98%BE%E5%BC%8F%E4%BD%BF%E7%94%A8-stdin-subprocess-DEVNULL"><span class="nav-text">显式使用 stdin&#x3D;subprocess.DEVNULL</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%B8%89%E4%B8%AA%E6%A0%87%E5%87%86%E6%B5%81%E7%9A%84%E5%A4%84%E7%90%86%E6%96%B9%E5%BC%8F"><span class="nav-text">1. 三个标准流的处理方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-run-%E4%B8%8E-Popen"><span class="nav-text">2. run() 与 Popen()</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91"><span class="nav-text">3. 常见的坑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%98%BE%E5%BC%8F%E4%BD%BF%E7%94%A8-stdin-subprocess-DEVNULL"><span class="nav-text">4. 显式使用 stdin&#x3D;subprocess.DEVNULL</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E6%A1%88%E4%BE%8B%EF%BC%9AWindows-%E4%B8%8B%E7%9A%84-WinError-6-%E5%8F%A5%E6%9F%84%E6%97%A0%E6%95%88"><span class="nav-text">5. 案例：Windows 下的 [WinError 6] 句柄无效</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-mobly-%E7%9A%84-start-standing-subprocess"><span class="nav-text">6. mobly 的 start_standing_subprocess</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E9%80%9F%E6%9F%A5"><span class="nav-text">7. 速查</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -193,13 +193,13 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">145</span>
+          <span class="site-state-item-count">206</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">21</span>
+        <span class="site-state-item-count">22</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -237,6 +237,13 @@
   </div>
   <ul class="popular-posts">
     <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/10/19/38531/" rel="bookmark">
+        <time class="popular-posts-time">2025-10-19</time>
+        <br>
+      Jenkins Pipeline Shell 脚本编写指南
+      </a>
+    </li>
+    <li class="popular-posts-item">
       <a class="popular-posts-link" href="/posts/2025/05/03/21338/" rel="bookmark">
         <time class="popular-posts-time">2025-05-03</time>
         <br>
@@ -244,17 +251,24 @@
       </a>
     </li>
     <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/posts/2024/02/11/57207/" rel="bookmark">
-        <time class="popular-posts-time">2024-02-11</time>
-        <br>
-      gitlab-runner.exe exec 调试 ci 配置
-      </a>
-    </li>
-    <li class="popular-posts-item">
       <a class="popular-posts-link" href="/posts/2020/03/07/33832/" rel="bookmark">
         <time class="popular-posts-time">2020-03-07</time>
         <br>
       流畅的Python 上下文管理器
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2023/06/10/5abca77a/" rel="bookmark">
+        <time class="popular-posts-time">2023-06-10</time>
+        <br>
+      使用 Pycharm 远程调试代码
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2026/03/15/6fa33774/" rel="bookmark">
+        <time class="popular-posts-time">2026-03-15</time>
+        <br>
+      Jenkins Agent 以 systemd 方式启动时 conda 找不到命令的排查与解决
       </a>
     </li>
   </ul>
@@ -291,12 +305,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Python subprocess与Popen | Magnolia's Blog">
-      <meta itemprop="description" content="探索记录 subprocess 与 Popen 的区别">
+      <meta itemprop="name" content="Python subprocess：run 与 Popen | Magnolia's Blog">
+      <meta itemprop="description" content="介绍 Python subprocess 中三个标准流（stdin、stdout、stderr）的处理方式：默认继承父进程、PIPE 捕获、DEVNULL 丢弃。文章对比了 run() 与 Popen() 的使用场景，整理了管道死锁、shell&#x3D;True 与超时、text&#x3D;True 编码等常见问题，并记录了 Windows 下 WinError 6 的排查过程与 mobly 的 stdin 处理。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Python subprocess与Popen
+          Python subprocess：run 与 Popen
         </h1>
 
         <div class="post-meta-container">
@@ -337,131 +351,146 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>4.3k</span>
+      <span>5.2k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>7 分钟</span>
+      <span>9 分钟</span>
     </span>
 </div>
 
-            <div class="post-description">探索记录 subprocess 与 Popen 的区别</div>
+            <div class="post-description">介绍 Python subprocess 中三个标准流（stdin、stdout、stderr）的处理方式：默认继承父进程、PIPE 捕获、DEVNULL 丢弃。文章对比了 run() 与 Popen() 的使用场景，整理了管道死锁、shell=True 与超时、text=True 编码等常见问题，并记录了 Windows 下 WinError 6 的排查过程与 mobly 的 stdin 处理。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="stdin-stdout-stderr"><a href="#stdin-stdout-stderr" class="headerlink" title="stdin stdout stderr"></a>stdin stdout stderr</h2><p><code>subprocess.run(command, check=True, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,  stderr=subprocess.PIPE)</code> 与 <code>subprocess.run(command, check=True, text=True)</code> 区别在哪？</p>
-<p>主要区别如下：</p>
-<ol>
-<li><p><strong>输入输出重定向</strong></p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式（不指定）</span></span><br><span class="line"><span class="comment"># 继承父进程的标准输入、输出、错误流</span></span><br><span class="line">subprocess.run(command, check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 stdin/stdout/stderr</span></span><br><span class="line">subprocess.run(</span><br><span class="line">    command, </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdin=subprocess.PIPE,   <span class="comment"># 重定向标准输入</span></span><br><span class="line">    stdout=subprocess.PIPE,  <span class="comment"># 重定向标准输出</span></span><br><span class="line">    stderr=subprocess.PIPE   <span class="comment"># 重定向标准错误</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>主要不同点</strong>：</p>
-<ul>
-<li><code>stdin=subprocess.PIPE</code>：子进程的标准输入被重定向到一个管道</li>
-<li><code>stdout=subprocess.PIPE</code>：子进程的标准输出被捕获到一个管道</li>
-<li><code>stderr=subprocess.PIPE</code>：子进程的标准错误输出被捕获到一个管道</li>
-</ul>
-</li>
-<li><p><strong>使用场景</strong>：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认方式：命令直接输出到控制台</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获输出方式：将输出存储在变量中</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    capture_output=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span></span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>详细对比</strong>：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 不指定 PIPE 的情况</span></span><br><span class="line">result1 = subprocess.run([<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"><span class="comment"># 输出会直接打印到控制台</span></span><br><span class="line"><span class="comment"># result1.stdout 为 None</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定 PIPE 的情况</span></span><br><span class="line">result2 = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;echo&quot;</span>, <span class="string">&quot;hello&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="comment"># result2.stdout 会包含 &quot;hello\n&quot;</span></span><br><span class="line"><span class="comment"># 输出不会直接打印到控制台</span></span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>完整示例</strong>：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 不捕获输出</span></span><br><span class="line">subprocess.run([<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获并处理输出</span></span><br><span class="line">result = subprocess.run(</span><br><span class="line">    [<span class="string">&quot;ls&quot;</span>, <span class="string">&quot;-l&quot;</span>], </span><br><span class="line">    check=<span class="literal">True</span>, </span><br><span class="line">    text=<span class="literal">True</span>, </span><br><span class="line">    stdout=subprocess.PIPE, </span><br><span class="line">    stderr=subprocess.PIPE</span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;标准输出:&quot;</span>, result.stdout)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;错误输出:&quot;</span>, result.stderr)</span><br></pre></td></tr></table></figure></li>
-</ol>
-<p>关键区别：</p>
-<ul>
-<li>默认方式：输出直接到控制台</li>
-<li>使用 PIPE：<ol>
-<li>输出被捕获到内存</li>
-<li>不直接显示在控制台</li>
-<li>可以通过 <code>result.stdout/stderr</code> 获取输出</li>
-<li>适合需要处理命令输出的场景</li>
-</ol>
-</li>
-</ul>
-<p>通常建议：</p>
-<ul>
-<li>需要捕获或处理输出时，使用 PIPE</li>
-<li>只是执行命令，不关心输出时，使用默认方式</li>
-</ul>
-<hr>
-<h2 id="subprocess-run-and-subprocess-Popen"><a href="#subprocess-run-and-subprocess-Popen" class="headerlink" title="subprocess.run and subprocess.Popen"></a>subprocess.run and subprocess.Popen</h2><p><strong><code>subprocess</code> 的作用</strong>：</p>
-<ul>
-<li>允许 Python 程序调用和控制外部系统命令或其他程序</li>
-<li>创建的是子进程，不是并行的 Python 进程</li>
-<li>主要用于系统交互，执行外部命令</li>
-</ul>
-<p><code>subprocess.run()</code> 和 <code>subprocess.Popen()</code> 都是用于在 Python 中执行外部命令的方法，但它们有一些关键区别：</p>
-<ol>
-<li><p><strong>抽象层次</strong>：<br> <code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装。我们可以通过查看 Python 的源码来验证这一点。让我们看看 <code>run()</code> 函数的实现：</p>
- <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run</span>(<span class="params">*popenargs, <span class="built_in">input</span>=<span class="literal">None</span>, capture_output=<span class="literal">False</span>, timeout=<span class="literal">None</span>, check=<span class="literal">False</span>, **kwargs</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">input</span> <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdin&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdin and input arguments may not both be used.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdin&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> capture_output:</span><br><span class="line">        <span class="keyword">if</span> kwargs.get(<span class="string">&#x27;stdout&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">or</span> kwargs.get(<span class="string">&#x27;stderr&#x27;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&#x27;stdout and stderr arguments may not be used &#x27;</span></span><br><span class="line">                             <span class="string">&#x27;with capture_output.&#x27;</span>)</span><br><span class="line">        kwargs[<span class="string">&#x27;stdout&#x27;</span>] = PIPE</span><br><span class="line">        kwargs[<span class="string">&#x27;stderr&#x27;</span>] = PIPE</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> Popen(*popenargs, **kwargs) <span class="keyword">as</span> process:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            stdout, stderr = process.communicate(<span class="built_in">input</span>, timeout=timeout)</span><br><span class="line">        <span class="keyword">except</span> TimeoutExpired <span class="keyword">as</span> exc:</span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="keyword">if</span> _mswindows:</span><br><span class="line">                exc.stdout, exc.stderr = process.communicate()</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                process.wait()</span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        <span class="keyword">except</span>:  <span class="comment"># Including KeyboardInterrupt, communicate handled that.</span></span><br><span class="line">            process.kill()</span><br><span class="line">            <span class="comment"># We don&#x27;t call process.wait() as .__exit__ does that for us.</span></span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        retcode = process.poll()</span><br><span class="line">        <span class="keyword">if</span> check <span class="keyword">and</span> retcode:</span><br><span class="line">            <span class="keyword">raise</span> CalledProcessError(retcode, process.args,</span><br><span class="line">                                     output=stdout, stderr=stderr)</span><br><span class="line">    <span class="keyword">return</span> CompletedProcess(process.args, retcode, stdout, stderr)</span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>主要区别</strong>：</p>
-<ul>
-<li><p><code>subprocess.Popen()</code>：</p>
-<ul>
-<li>创建进程后立即返回</li>
-<li>需要手动管理进程（等待、读取输出、关闭）</li>
-<li>提供更细粒度的进程控制</li>
-<li>适合需要更复杂进程管理的场景</li>
-</ul>
-</li>
-<li><p><code>subprocess.run()</code>：</p>
-<ul>
-<li>创建进程并等待其完成</li>
-<li>自动处理进程等待、输出捕获</li>
-<li>返回一个 <code>CompletedProcess</code> 对象</li>
-<li>更简单、更直接的使用方式</li>
-<li>适合简单的命令执行</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p><strong>使用示例</strong>：</p>
-<p><code>Popen()</code> 方式：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动管理进程</span></span><br><span class="line">process = subprocess.Popen([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                           stdout=subprocess.PIPE, </span><br><span class="line">                           stderr=subprocess.PIPE, </span><br><span class="line">                           text=<span class="literal">True</span>)</span><br><span class="line">stdout, stderr = process.communicate()</span><br><span class="line"><span class="built_in">print</span>(stdout)</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p><code>subprocess</code> 用来在 Python 中启动外部程序，创建的是子进程。启动之后，最重要的问题是：子进程的三个标准流（stdin、stdout、stderr）接到哪里。</p>
+<h3 id="1-三个标准流的处理方式"><a href="#1-三个标准流的处理方式" class="headerlink" title="1. 三个标准流的处理方式"></a>1. 三个标准流的处理方式</h3><p>每个流都可以取以下几种值：</p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>None</code>（默认）</td>
+<td>继承父进程对应的流</td>
+</tr>
+<tr>
+<td><code>subprocess.PIPE</code></td>
+<td>创建管道，父进程可以读&#x2F;写</td>
+</tr>
+<tr>
+<td><code>subprocess.DEVNULL</code></td>
+<td>接到空设备：读取立即得到 EOF，写入被丢弃（Python 3.3+）</td>
+</tr>
+<tr>
+<td>文件对象 &#x2F; fd</td>
+<td>重定向到指定文件</td>
+</tr>
+</tbody></table>
+<p>默认继承时，子进程的输出会写到<strong>父进程的 stdout&#x2F;stderr</strong>，不经过 Python 的 <code>print</code> 和 <code>logging</code>，所以要记录子进程日志时需要用 <code>PIPE</code> 捕获。</p>
+<p>父进程在终端里运行就显示在终端，父进程被重定向（CI、Agent 调度）就进入对应的日志，不一定出现在控制台。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess, sys</span><br><span class="line"></span><br><span class="line">cmd = [sys.executable, <span class="string">&quot;-c&quot;</span>, <span class="string">&quot;print(&#x27;hello&#x27;)&quot;</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 默认：输出跟随父进程的 stdout，result.stdout 为 None</span></span><br><span class="line">r1 = subprocess.run(cmd, check=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 捕获：输出存入变量，不再打印</span></span><br><span class="line">r2 = subprocess.run(cmd, check=<span class="literal">True</span>, text=<span class="literal">True</span>,</span><br><span class="line">                    stdout=subprocess.PIPE, stderr=subprocess.PIPE)</span><br><span class="line"><span class="built_in">print</span>(r2.stdout)   <span class="comment"># &quot;hello\n&quot;</span></span><br></pre></td></tr></table></figure>
 
-<p><code>run()</code> 方式：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"></span><br><span class="line"><span class="comment"># 简单直接的方式</span></span><br><span class="line">result = subprocess.run([<span class="string">&#x27;ls&#x27;</span>, <span class="string">&#x27;-l&#x27;</span>], </span><br><span class="line">                        capture_output=<span class="literal">True</span>, </span><br><span class="line">                        text=<span class="literal">True</span>)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br></pre></td></tr></table></figure>
-
-</li>
-<li><p><strong>实现原理</strong>：</p>
-<p>从源码可以看出，<code>run()</code> 实际上是：</p>
-<ul>
-<li>创建一个 <code>Popen</code> 对象</li>
-<li>使用 <code>communicate()</code> 方法等待进程完成</li>
-<li>处理超时</li>
-<li>检查返回码</li>
-<li>返回一个包含执行结果的 <code>CompletedProcess</code> 对象</li>
-</ul>
-</li>
-<li><p><strong>性能和使用建议</strong>：</p>
-<ul>
-<li>对于简单的命令执行，使用 <code>run()</code></li>
-<li>对于需要实时交互、复杂进程控制的场景，使用 <code>Popen()</code></li>
-</ul>
-</li>
+<p><code>capture_output=True</code> 等价于 <code>stdout=PIPE, stderr=PIPE</code>，<strong>不影响 stdin</strong>。</p>
+<p>默认 <code>stdout=None</code> 时，子进程继承父进程的 stdout，写到父进程 stdout 指向的地方：</p>
+<table>
+<thead>
+<tr>
+<th>父进程的运行方式</th>
+<th>子进程输出出现在</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>终端里直接运行 <code>python x.py</code></td>
+<td>终端</td>
+</tr>
+<tr>
+<td><code>python x.py &gt; out.log</code></td>
+<td><code>out.log</code></td>
+</tr>
+<tr>
+<td>CI &#x2F; Jenkins</td>
+<td>构建控制台日志</td>
+</tr>
+<tr>
+<td>Agent 或其他程序拉起，且捕获了它的 stdout</td>
+<td>那个程序捕获到的输出里</td>
+</tr>
+<tr>
+<td>无控制台（<code>pythonw</code>、窗口模式打包、服务）</td>
+<td>可能无处可去，甚至拿到无效句柄</td>
+</tr>
+</tbody></table>
+<p>stderr 同理，写到父进程的 stderr。</p>
+<p><strong>两个容易误解的点</strong></p>
+<ol>
+<li><strong>它不经过 Python 的 <code>print</code> 或 <code>logging</code>。</strong> 子进程直接把数据写到继承来的系统句柄，所以配置的 <code>logging</code> handler、<code>sys.stdout</code> 重定向（如 <code>contextlib.redirect_stdout</code>、pytest 的 capsys）都拦不到。想把子进程输出纳入日志，必须用 <code>stdout=PIPE</code> 自己读出来，再交给 logger。</li>
+<li><strong>输出顺序可能与父进程的 <code>print</code> 不一致。</strong> 父进程的 <code>print</code> 有缓冲，子进程的输出是直接写出的，父进程 stdout 被重定向到文件或管道时，两者的先后顺序可能错乱。需要顺序一致时，父进程 <code>print(..., flush=True)</code>，或统一捕获后再输出。</li>
 </ol>
-<p>总结：<code>subprocess.run()</code> 是对 <code>subprocess.Popen()</code> 的高级封装，提供了更简单、更直接的命令执行方式，同时在底层仍然使用 <code>Popen</code> 来创建和管理进程。</p>
-<hr>
-<h2 id="显式使用-stdin-subprocess-DEVNULL"><a href="#显式使用-stdin-subprocess-DEVNULL" class="headerlink" title="显式使用 stdin=subprocess.DEVNULL"></a>显式使用 <code>stdin=subprocess.DEVNULL</code></h2><p>不指定 <code>stdin</code> 时，子进程会继承父进程的标准输入。在自动化、服务、Agent 调度这类非交互场景里，这个继承可能带来问题。</p>
-<p>显式传 <code>stdin=subprocess.DEVNULL</code>，就是让子进程的输入固定指向空设备（读取立即得到 EOF），不再依赖父进程的 stdin。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line">Popen(cmd, stdin=DEVNULL, stdout=PIPE, stderr=PIPE, shell=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
+<p><code>stdin=PIPE</code> 在 <code>run()</code> 里还有个细节：<code>subprocess.run(..., stdin=PIPE)</code> 没有传 <code>input=</code> 时，<code>communicate()</code> 会立刻关闭管道，子进程读 stdin 得到 EOF，效果接近 <code>stdin=subprocess.DEVNULL</code>；只有传 <code>input=</code> 才会写入数据，且 <code>input=</code> 与 <code>stdin=</code> 参数互斥，不能同时指定。注意”自动关闭”是 <code>run()</code>&#x2F;<code>communicate()</code> 的行为——直接用 <code>Popen(stdin=subprocess.PIPE)</code> 而不调用 <code>communicate()</code> 时写端会一直留着，第 6 节 mobly 的写法就是显式把它关掉。</p>
+<h3 id="2-run-与-Popen"><a href="#2-run-与-Popen" class="headerlink" title="2. run() 与 Popen()"></a>2. run() 与 Popen()</h3><p><code>run()</code> 是对 <code>Popen</code> 的封装，简化后的逻辑是：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run</span>(<span class="params">*popenargs, <span class="built_in">input</span>=<span class="literal">None</span>, capture_output=<span class="literal">False</span>, timeout=<span class="literal">None</span>, check=<span class="literal">False</span>, **kwargs</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">input</span> <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        kwargs[<span class="string">&#x27;stdin&#x27;</span>] = PIPE</span><br><span class="line">    <span class="keyword">if</span> capture_output:</span><br><span class="line">        kwargs[<span class="string">&#x27;stdout&#x27;</span>] = PIPE</span><br><span class="line">        kwargs[<span class="string">&#x27;stderr&#x27;</span>] = PIPE</span><br><span class="line">    <span class="keyword">with</span> Popen(*popenargs, **kwargs) <span class="keyword">as</span> process:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            stdout, stderr = process.communicate(<span class="built_in">input</span>, timeout=timeout)</span><br><span class="line">        <span class="keyword">except</span> TimeoutExpired:</span><br><span class="line">            process.kill()</span><br><span class="line">            ...</span><br><span class="line">            <span class="keyword">raise</span></span><br><span class="line">        retcode = process.poll()</span><br><span class="line">        <span class="keyword">if</span> check <span class="keyword">and</span> retcode:</span><br><span class="line">            <span class="keyword">raise</span> CalledProcessError(...)</span><br><span class="line">    <span class="keyword">return</span> CompletedProcess(process.args, retcode, stdout, stderr)</span><br></pre></td></tr></table></figure>
+
+<p>（以上为简化示意，具体实现随 Python 版本略有差异。）</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>run()</code></th>
+<th><code>Popen()</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>是否等待结束</td>
+<td>是</td>
+<td>否，创建后立即返回</td>
+</tr>
+<tr>
+<td>返回值</td>
+<td><code>CompletedProcess</code></td>
+<td><code>Popen</code> 对象</td>
+</tr>
+<tr>
+<td>超时 &#x2F; 返回码检查</td>
+<td><code>timeout</code>、<code>check</code> 参数</td>
+<td>需要自己处理</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>一次性执行并取结果</td>
+<td>长时间运行、边运行边读输出、交互</td>
+</tr>
+</tbody></table>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># run：简单直接</span></span><br><span class="line">result = subprocess.run(cmd, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line"><span class="built_in">print</span>(result.stdout)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Popen：手动管理</span></span><br><span class="line">proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,</span><br><span class="line">                        stderr=subprocess.PIPE, text=<span class="literal">True</span>)</span><br><span class="line">stdout, stderr = proc.communicate()</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-常见的坑"><a href="#3-常见的坑" class="headerlink" title="3. 常见的坑"></a>3. 常见的坑</h3><p><strong>1) 管道死锁</strong></p>
+<p><code>Popen</code> 设置了 <code>stdout=PIPE</code> 后，如果不读取，子进程输出超过管道缓冲区就会被阻塞；此时父进程调用 <code>proc.wait()</code> 就会死锁。应该用 <code>communicate()</code>，或另开线程持续读取。</p>
+<p><strong>2) 不需要输出时别用默认方式</strong></p>
+<p>不关心输出时，应使用 <code>stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL</code>，避免子进程的输出混进父进程的日志。</p>
+<p><strong>3) shell&#x3D;True 与 timeout</strong></p>
+<p>超时后 <code>run()</code> 只杀直接子进程，也就是 shell 本身；shell 启动的孙进程可能继续运行，并占用管道（Windows 下可能导致超时后仍卡在读取上，建议实际验证）。能用列表参数就不用 <code>shell=True</code>；必须用时，超时后需要杀整个进程树（Windows 可用 <code>taskkill /T /F /PID</code>）。</p>
+<p><strong>4) text&#x3D;True 的编码</strong></p>
+<p><code>text=True</code> 默认使用系统编码，中文 Windows 上是 GBK。子进程输出 UTF-8 时会乱码或抛 <code>UnicodeDecodeError</code>，建议显式指定：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">subprocess.run(cmd, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>,</span><br><span class="line">               encoding=<span class="string">&quot;utf-8&quot;</span>, errors=<span class="string">&quot;replace&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>5) Windows 上命令的差异</strong></p>
+<p><code>ls</code> 在 Windows 上不存在，<code>echo</code>、<code>dir</code> 是 cmd 内建命令，不加 <code>shell=True</code> 会报 <code>FileNotFoundError</code>。写跨平台代码时，可以用 <code>sys.executable</code> 作为被调用的程序。</p>
+<h3 id="4-显式使用-stdin-subprocess-DEVNULL"><a href="#4-显式使用-stdin-subprocess-DEVNULL" class="headerlink" title="4. 显式使用 stdin&#x3D;subprocess.DEVNULL"></a>4. 显式使用 stdin&#x3D;subprocess.DEVNULL</h3><p>不指定 <code>stdin</code> 时，子进程会继承父进程的标准输入。在自动化、服务、Agent 调度这类非交互场景里，这个继承可能带来问题。显式传 <code>stdin=subprocess.DEVNULL</code>，就是让子进程的输入固定指向空设备，读取时立即得到 EOF，不再依赖父进程的 stdin。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=<span class="literal">True</span>, text=<span class="literal">True</span>)</span><br><span class="line">subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
 
 <p><strong>好处</strong></p>
 <ul>
-<li><strong>避免挂起</strong>：子进程如果意外等待输入（确认提示、<code>cat</code> 这类命令），读到 EOF 后直接退出，不会卡住 <code>communicate()</code>。</li>
-<li><strong>行为稳定</strong>：不管父进程是从终端、CI、服务还是打包后的程序启动，子进程的输入环境都一致。</li>
-<li><strong>规避 Windows 句柄问题</strong>：父进程的 stdin 句柄无效时（无控制台、被其他程序拉起等），默认继承会在创建子进程时报 <code>WinError 6</code>。显式指定后不再使用父进程的 stdin，这个问题就不会出现。</li>
+<li><strong>避免挂起</strong>：子进程意外等待输入（确认提示、<code>cat</code> 这类命令）时，读到 EOF 就退出，不会卡住 <code>communicate()</code>。</li>
+<li><strong>行为稳定</strong>：无论父进程从终端、CI、服务还是打包后的程序启动，子进程的输入环境一致。</li>
+<li><strong>规避 Windows 句柄问题</strong>：见下一节。</li>
 </ul>
 <p><strong>适用场景</strong></p>
 <ul>
@@ -470,11 +499,48 @@
 <li>PyInstaller 等打包后的程序</li>
 <li>调用 <code>adb</code>、<code>fastboot</code>、<code>git</code> 等不需要输入的命令行工具</li>
 </ul>
-<p><strong>需要注意</strong></p>
+<p>需要给子进程传输入时，用 <code>input=</code> 或 <code>stdin=PIPE</code>。</p>
+<h3 id="5-案例：Windows-下的-WinError-6-句柄无效"><a href="#5-案例：Windows-下的-WinError-6-句柄无效" class="headerlink" title="5. 案例：Windows 下的 [WinError 6] 句柄无效"></a>5. 案例：Windows 下的 <code>[WinError 6] 句柄无效</code></h3><p><strong>现象</strong>：在 Windows 上，由 Agent 等程序拉起的 Python 进程调用 <code>subprocess.run</code> &#x2F; <code>Popen</code>，只设置了 stdout&#x2F;stderr，报错 <code>OSError: [WinError 6] 句柄无效</code>，调用栈停在 <code>subprocess.py</code> 的 <code>_get_handles</code> → <code>_make_inheritable</code>。包括第三方库内部的调用（如 mobly 的 <code>fastboot.py</code>、<code>adb.py</code>）。</p>
+<p><strong>原因</strong>：<code>stdin=None</code> 时，Windows 版 <code>Popen</code> 会取父进程的 stdin 句柄并复制给子进程。父进程以无控制台、句柄被关闭等方式启动时，这个句柄是无效的，复制就会失败。显式传 <code>subprocess.PIPE</code> 或 <code>subprocess.DEVNULL</code> 后，不再使用父进程的 stdin 句柄，所以不会触发。</p>
+<p><strong>解决</strong>：给所有子进程调用显式加 <code>stdin=subprocess.DEVNULL</code>。</p>
+<p><strong>第三方库内部的 <code>Popen</code> 无法通过传参修改</strong>，我们的做法是复制一份 mobly 源码，统一加上 <code>stdin=subprocess.DEVNULL</code> 后发布到内部 PyPI。代价是升级 mobly 时要重新合并改动。</p>
+<h3 id="6-mobly-的-start-standing-subprocess"><a href="#6-mobly-的-start-standing-subprocess" class="headerlink" title="6. mobly 的 start_standing_subprocess"></a>6. mobly 的 start_standing_subprocess</h3><p>mobly 1.13 中启动长时间运行子进程的写法：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=stdout,</span><br><span class="line">                        stderr=stderr, shell=shell, env=env)</span><br><span class="line">proc.stdin.close()</span><br><span class="line">proc.stdin = <span class="literal">None</span></span><br></pre></td></tr></table></figure>
+
 <ul>
-<li>只要不需要给子进程传输入，就应该加；需要传输入时用 <code>input=</code> 或 <code>stdin=PIPE</code>。</li>
-<li>第三方库内部的 <code>Popen</code> 无法通过传参修改。我们的做法是复制一份源码，统一加上 <code>stdin=DEVNULL</code> 后发布到内部 PyPI（如 mobly）。</li>
+<li><code>proc.stdin.close()</code>：关掉父进程这一端的写管道，子进程读 stdin 立即得到 EOF。管道一直开着，子进程读 stdin 会一直等待，源码注释还提到会影响 <code>code.inspect()</code> 交互 shell。</li>
+<li><code>proc.stdin = None</code>：关闭后 <code>proc.stdin</code> 仍是一个已关闭的文件对象，<code>Popen</code> 内部会用 <code>if self.stdin:</code> 判断是否需要 flush&#x2F;close，对已关闭的对象操作会抛 <code>ValueError</code>。置为 <code>None</code> 后会被当作没有 stdin 管道。</li>
 </ul>
+<p>这个写法与 <code>stdin=subprocess.DEVNULL</code> 效果接近，但不完全相同（管道与空设备的类型不同）。至于不直接用 DEVNULL 的原因，可能与早期兼容 Python 2 有关（<code>DEVNULL</code> 在 3.3 才加入）。</p>
+<p>这个函数用的是 <code>stdin=PIPE</code> 而不是 <code>None</code>，不会继承父进程的 stdin，所以不会触发 <code>WinError 6</code>。</p>
+<h3 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐写法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一次性执行并取输出</td>
+<td><code>subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;, timeout=...)</code></td>
+</tr>
+<tr>
+<td>只执行、不关心输出</td>
+<td><code>subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)</code></td>
+</tr>
+<tr>
+<td>需要给子进程输入</td>
+<td><code>subprocess.run(cmd, input=data, ...)</code></td>
+</tr>
+<tr>
+<td>长时间运行 &#x2F; 边运行边读</td>
+<td><code>subprocess.Popen(...)</code>，另开线程读管道，结束时显式终止</td>
+</tr>
+<tr>
+<td>非交互环境（CI、服务、Agent、打包程序）</td>
+<td>所有调用显式写 <code>stdin=subprocess.DEVNULL</code></td>
+</tr>
+</tbody></table>
 
     </div>
 
@@ -544,13 +610,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">787k</span>
+    <span title="站点总字数">1.2m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">21:51</span>
+    <span title="站点阅读时长">32:46</span>
   </span>
 </div>
 <div class="busuanzi-count">

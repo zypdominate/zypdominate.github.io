@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="leetcode-easy，SQL入门">
+<meta property="og:type" content="article">
+<meta property="og:title" content="leetcode: SQL入门">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/04/17/1f609755/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="leetcode-easy，SQL入门">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-04-17T09:42:02.000Z">
+<meta property="article:modified_time" content="2022-04-17T09:42:02.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/04/17/1f609755/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/04/17/1f609755/","path":"posts/2022/04/17/1f609755/","title":"leetcode: SQL入门"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>leetcode: SQL入门 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BB%84%E5%90%88%E4%B8%A4%E4%B8%AA%E8%A1%A8"><span class="nav-text">组合两个表</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%AF%E5%9B%9E%E6%94%B6%E4%B8%94%E4%BD%8E%E8%84%82%E7%9A%84%E4%BA%A7%E5%93%81"><span class="nav-text">可回收且低脂的产品</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AF%BB%E6%89%BE%E7%94%A8%E6%88%B7%E6%8E%A8%E8%8D%90%E4%BA%BA"><span class="nav-text">寻找用户推荐人</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BB%8E%E4%B8%8D%E8%AE%A2%E8%B4%AD%E7%9A%84%E5%AE%A2%E6%88%B7"><span class="nav-text">从不订购的客户</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E7%89%B9%E6%AE%8A%E5%A5%96%E9%87%91"><span class="nav-text">计算特殊奖金</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%98%E6%9B%B4%E6%80%A7%E5%88%AB"><span class="nav-text">变更性别</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%88%A0%E9%99%A4%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%B5%E5%AD%90%E9%82%AE%E7%AE%B1"><span class="nav-text">删除重复的电子邮箱</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D%E8%A1%A8%E4%B8%AD%E7%9A%84%E5%90%8D%E5%AD%97"><span class="nav-text">修复表中的名字</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8C%89%E6%97%A5%E6%9C%9F%E5%88%86%E7%BB%84%E9%94%80%E5%94%AE%E4%BA%A7%E5%93%81"><span class="nav-text">按日期分组销售产品</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%82%A3%E6%9F%90%E7%A7%8D%E7%96%BE%E7%97%85%E7%9A%84%E6%82%A3%E8%80%85"><span class="nav-text">患某种疾病的患者</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%A2%E5%A4%B1%E4%BF%A1%E6%81%AF%E7%9A%84%E9%9B%87%E5%91%98"><span class="nav-text">丢失信息的雇员</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%AF%8F%E4%B8%AA%E4%BA%A7%E5%93%81%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%95%86%E5%BA%97%E7%9A%84%E4%BB%B7%E6%A0%BC"><span class="nav-text">每个产品在不同商店的价格</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%91%E8%8A%82%E7%82%B9"><span class="nav-text">树节点</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9B%E5%BA%97%E5%8D%B4%E6%9C%AA%E8%BF%9B%E8%A1%8C%E8%BF%87%E4%BA%A4%E6%98%93%E7%9A%84%E9%A1%BE%E5%AE%A2"><span class="nav-text">进店却未进行过交易的顾客</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%87%E7%AB%A0%E6%B5%8F%E8%A7%88I"><span class="nav-text">文章浏览I</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%8A%E5%8D%87%E7%9A%84%E6%B8%A9%E5%BA%A6"><span class="nav-text">上升的温度</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%94%80%E5%94%AE%E5%91%98"><span class="nav-text">销售员</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/d130085b/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会07：条件语句where与having不同
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2020/04/27/4800/" rel="bookmark">
+        <time class="popular-posts-time">2020-04-27</time>
+        <br>
+      MySQL 基本操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/b14f43c8/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会04：操作表中的数据
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/f0650d90/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会08：聚合函数-分组统计
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/01/25/b00a8316/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-25</time>
+        <br>
+      MySQL安装和图形化工具Workbench
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/04/17/1f609755/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="leetcode: SQL入门 | Magnolia's Blog">
+      <meta itemprop="description" content="leetcode-easy，SQL入门">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          leetcode: SQL入门
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-04-17 17:42:02" itemprop="dateCreated datePublished" datetime="2022-04-17T17:42:02+08:00">2022-04-17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>24k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>40 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">leetcode-easy，SQL入门</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h4 id="组合两个表"><a href="#组合两个表" class="headerlink" title="组合两个表"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/combine-two-tables/">组合两个表</a></h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">表1: Person</span><br><span class="line">+-------------+---------+</span><br><span class="line">| 列名        | 类型   |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| PersonId    | int    |</span><br><span class="line">| FirstName   | varchar |</span><br><span class="line">| LastName    | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">PersonId 是上表主键</span><br><span class="line"></span><br><span class="line">表2: Address</span><br><span class="line">+-------------+---------+</span><br><span class="line">| 列名         | 类型   |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| AddressId   | int     |</span><br><span class="line">| PersonId    | int     |</span><br><span class="line">| City        | varchar |</span><br><span class="line">| State       | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">AddressId 是上表主键</span><br><span class="line"></span><br><span class="line">编写一个 SQL 查询，满足条件：无论 person 是否有地址信息，都需要基于上述两表提供 person 的以下信息：</span><br><span class="line">FirstName, LastName, City, State</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select firstName, lastName, city, state</span><br><span class="line">from Person as a</span><br><span class="line">left join Address as b on (a.PersonId = b.PersonId);</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="可回收且低脂的产品"><a href="#可回收且低脂的产品" class="headerlink" title="可回收且低脂的产品"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/recyclable-and-low-fat-products/">可回收且低脂的产品</a></h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">表：Products</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| product_id  | int     |</span><br><span class="line">| low_fats    | enum    |</span><br><span class="line">| recyclable  | enum    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">product_id 是这个表的主键。</span><br><span class="line">low_fats 是枚举类型，取值为以下两种 (&#x27;Y&#x27;, &#x27;N&#x27;)，其中 &#x27;Y&#x27; 表示该产品是低脂产品，&#x27;N&#x27; 表示不是低脂产品。</span><br><span class="line">recyclable 是枚举类型，取值为以下两种 (&#x27;Y&#x27;, &#x27;N&#x27;)，其中 &#x27;Y&#x27; 表示该产品可回收，而 &#x27;N&#x27; 表示不可回收。</span><br><span class="line">写出 SQL 语句，查找既是低脂又是可回收的产品编号。返回结果 无顺序要求。</span><br><span class="line"></span><br><span class="line">Products 表：</span><br><span class="line">+-------------+----------+------------+</span><br><span class="line">| product_id  | low_fats | recyclable |</span><br><span class="line">+-------------+----------+------------+</span><br><span class="line">| 0           | Y        | N          |</span><br><span class="line">| 1           | Y        | Y          |</span><br><span class="line">| 2           | N        | Y          |</span><br><span class="line">| 3           | Y        | Y          |</span><br><span class="line">| 4           | N        | N          |</span><br><span class="line">+-------------+----------+------------+</span><br><span class="line">Result 表：</span><br><span class="line">+-------------+</span><br><span class="line">| product_id  |</span><br><span class="line">+-------------+</span><br><span class="line">| 1           |</span><br><span class="line">| 3           |</span><br><span class="line">+-------------+</span><br><span class="line">只有产品 id 为 1 和 3 的产品，既是低脂又是可回收的产品。</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">select product_id from Products where low_fats = &#x27;Y&#x27; and recyclable = &#x27;Y&#x27;;</span><br></pre></td></tr></table></figure>
+
+<p>类似题目： <a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/big-countries/">大的国家</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select name, population, area</span><br><span class="line">from World</span><br><span class="line">where area &gt;= 3000000 or population &gt;= 25000000;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="寻找用户推荐人"><a href="#寻找用户推荐人" class="headerlink" title="寻找用户推荐人"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/find-customer-referee/">寻找用户推荐人</a></h4><p>知识点：比较，null</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">给定表 customer ，里面保存了所有客户信息和他们的推荐人。</span><br><span class="line">+------+------+-----------+</span><br><span class="line">| id   | name | referee_id|</span><br><span class="line">+------+------+-----------+</span><br><span class="line">|    1 | Will |      NULL |</span><br><span class="line">|    2 | Jane |      NULL |</span><br><span class="line">|    3 | Alex |         2 |</span><br><span class="line">|    4 | Bill |      NULL |</span><br><span class="line">|    5 | Zack |         1 |</span><br><span class="line">|    6 | Mark |         2 |</span><br><span class="line">+------+------+-----------+</span><br><span class="line">写一个查询语句，返回一个客户列表，列表中客户的推荐人的编号都 不是 2。</span><br><span class="line">对于上面的示例数据，结果为：</span><br><span class="line"></span><br><span class="line">+------+</span><br><span class="line">| name |</span><br><span class="line">+------+</span><br><span class="line">| Will |</span><br><span class="line">| Jane |</span><br><span class="line">| Bill |</span><br><span class="line">| Zack |</span><br><span class="line">+------+</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select name from customer</span><br><span class="line">where referee_id is null or referee_id != 2 ;</span><br><span class="line">-- where referee_id is null or referee_id &lt;&gt; 2 ;</span><br></pre></td></tr></table></figure>
+
+<p>解释：</p>
+<p>MySQL 使用三值逻辑 —— TRUE, FALSE 和 UNKNOWN。</p>
+<p>任何与 NULL 值进行的比较都会与第三种值 UNKNOWN 做比较。这个“任何值”包括 NULL 本身，这就是为什么 MySQL 提供 IS NULL 和 IS NOT NULL 两种操作来对 NULL 特殊判断。</p>
+<p>因此，在 WHERE 语句中我们需要做一个额外的条件判断 &#96;referee_id IS NULL’。</p>
+<hr>
+<h4 id="从不订购的客户"><a href="#从不订购的客户" class="headerlink" title="从不订购的客户"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/customers-who-never-order/">从不订购的客户</a></h4><p>知识点：多表查询，not in，left join，not exists</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">某网站包含两个表，Customers 表和 Orders 表。编写一个 SQL 查询，找出所有从不订购任何东西的客户。</span><br><span class="line">Customers 表：</span><br><span class="line">+----+-------+</span><br><span class="line">| Id | Name  |</span><br><span class="line">+----+-------+</span><br><span class="line">| 1  | Joe   |</span><br><span class="line">| 2  | Henry |</span><br><span class="line">| 3  | Sam   |</span><br><span class="line">| 4  | Max   |</span><br><span class="line">+----+-------+</span><br><span class="line">Orders 表：</span><br><span class="line">+----+------------+</span><br><span class="line">| Id | CustomerId |</span><br><span class="line">+----+------------+</span><br><span class="line">| 1  | 3          |</span><br><span class="line">| 2  | 1          |</span><br><span class="line">+----+------------+</span><br><span class="line">例如给定上述表格，你的查询应返回：</span><br><span class="line">+-----------+</span><br><span class="line">| Customers |</span><br><span class="line">+-----------+</span><br><span class="line">| Henry     |</span><br><span class="line">| Max       |</span><br><span class="line">+-----------+</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select Name as Customers</span><br><span class="line">from Customers</span><br><span class="line">where Customers.Id not in (select CustomerId from Orders);</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select Name as Customers</span><br><span class="line">from Customers as c</span><br><span class="line">left join Orders as o on (c.Id = o.CustomerId)</span><br><span class="line">where o.CustomerId is null;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select name as Customers</span><br><span class="line">from Customers as c</span><br><span class="line">where not exists (</span><br><span class="line">	select customerId from Orders as o</span><br><span class="line">    where c.Id = o.customerId</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="计算特殊奖金"><a href="#计算特殊奖金" class="headerlink" title="计算特殊奖金"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/calculate-special-bonus/">计算特殊奖金</a></h4><p>知识点：mod，left(string, num), if, case, like, regexp</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">表: Employees</span><br><span class="line">+-------------+---------+</span><br><span class="line">| 列名        | 类型     |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| employee_id | int     |</span><br><span class="line">| name        | varchar |</span><br><span class="line">| salary      | int     |</span><br><span class="line">+-------------+---------+</span><br><span class="line">employee_id 是这个表的主键。此表的每一行给出了雇员id ，名字和薪水。</span><br><span class="line"></span><br><span class="line">写出一个SQL 查询语句，计算每个雇员的奖金。如果一个雇员的id是奇数并且他的名字不是以&#x27;M&#x27;开头，那么他的奖金是他工资的100%，否则奖金为0。返回的结果集请按照employee_id排序。</span><br><span class="line"></span><br><span class="line">示例</span><br><span class="line">输入：Employees 表:</span><br><span class="line">+-------------+---------+--------+</span><br><span class="line">| employee_id | name    | salary |</span><br><span class="line">+-------------+---------+--------+</span><br><span class="line">| 2           | Meir    | 3000   |</span><br><span class="line">| 3           | Michael | 3800   |</span><br><span class="line">| 7           | Addilyn | 7400   |</span><br><span class="line">| 8           | Juan    | 6100   |</span><br><span class="line">| 9           | Kannon  | 7700   |</span><br><span class="line">+-------------+---------+--------+</span><br><span class="line">输出：</span><br><span class="line">+-------------+-------+</span><br><span class="line">| employee_id | bonus |</span><br><span class="line">+-------------+-------+</span><br><span class="line">| 2           | 0     |</span><br><span class="line">| 3           | 0     |</span><br><span class="line">| 7           | 7400  |</span><br><span class="line">| 8           | 0     |</span><br><span class="line">| 9           | 7700  |</span><br><span class="line">+-------------+-------+</span><br><span class="line">解释：因为雇员id是偶数，所以雇员id 是2和8的两个雇员得到的奖金是0。雇员id为3的因为他的名字以&#x27;M&#x27;开头，所以，奖金是0。其他的雇员得到了百分之百的奖金。</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select employee_id,</span><br><span class="line">case when (employee_id % 2 = 1 and left(name, 1) != &#x27;M&#x27;) then salary else 0 end as bonus</span><br><span class="line">from Employees;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select employee_id,</span><br><span class="line">if (mod(employee_id, 2) and left(name, 1) != &#x27;M&#x27;, salary, 0) as bonus</span><br><span class="line">from Employees;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select employee_id,</span><br><span class="line">case when (mod(employee_id, 2) and name not like &#x27;M%&#x27;) then salary else 0 end as bonus</span><br><span class="line">-- case when (mod(employee_id, 2) and name regexp &#x27;^[^M]&#x27;) then salary else 0 end as bonus</span><br><span class="line">from Employees;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="变更性别"><a href="#变更性别" class="headerlink" title="变更性别"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/swap-salary/">变更性别</a></h4><p>知识点：case，if</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">Salary 表：</span><br><span class="line">+-------------+----------+</span><br><span class="line">| Column Name | Type     |</span><br><span class="line">+-------------+----------+</span><br><span class="line">| id          | int      |</span><br><span class="line">| name        | varchar  |</span><br><span class="line">| sex         | ENUM     |</span><br><span class="line">| salary      | int      |</span><br><span class="line">+-------------+----------+</span><br><span class="line">id 是这个表的主键。sex 这一列的值是 ENUM 类型，只能从 (&#x27;m&#x27;, &#x27;f&#x27;) 中取。</span><br><span class="line">本表包含公司雇员的信息。请你编写一个 SQL 查询来交换所有的 &#x27;f&#x27; 和 &#x27;m&#x27; （即，将所有 &#x27;f&#x27; 变为 &#x27;m&#x27; ，反之亦然），仅使用 单个 update 语句 ，且不产生中间临时表。注意，你必须仅使用一条 update 语句，且 不能 使用 select 语句。查询结果如下例所示。</span><br><span class="line"></span><br><span class="line">示例 1:</span><br><span class="line">输入：</span><br><span class="line">Salary 表：</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">| id | name | sex | salary |</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">| 1  | A    | m   | 2500   |</span><br><span class="line">| 2  | B    | f   | 1500   |</span><br><span class="line">| 3  | C    | m   | 5500   |</span><br><span class="line">| 4  | D    | f   | 500    |</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">输出：</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">| id | name | sex | salary |</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">| 1  | A    | f   | 2500   |</span><br><span class="line">| 2  | B    | m   | 1500   |</span><br><span class="line">| 3  | C    | f   | 5500   |</span><br><span class="line">| 4  | D    | m   | 500    |</span><br><span class="line">+----+------+-----+--------+</span><br><span class="line">解释：</span><br><span class="line">(1, A) 和 (3, C) 从 &#x27;m&#x27; 变为 &#x27;f&#x27;，(2, B) 和 (4, D) 从 &#x27;f&#x27; 变为 &#x27;m&#x27; 。</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">update Salary set sex = case when sex = &#x27;m&#x27; then &#x27;f&#x27; else &#x27;m&#x27; end;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">update Salary set sex=if(sex=&quot;m&quot;,&quot;f&quot;,&quot;m&quot;);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">update salary set sex = char(ascii(&#x27;m&#x27;) + ascii(&#x27;f&#x27;) - ascii(sex));</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="删除重复的电子邮箱"><a href="#删除重复的电子邮箱" class="headerlink" title="删除重复的电子邮箱"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/delete-duplicate-emails/">删除重复的电子邮箱</a></h4><p>知识点：去重，自连接，delete</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">表: Person</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| id          | int     |</span><br><span class="line">| email       | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">id是该表的主键列。该表的每一行包含一封电子邮件。电子邮件将不包含大写字母。</span><br><span class="line"></span><br><span class="line">编写一个SQL查询来 删除 所有重复的电子邮件，只保留一个id最小的唯一电子邮件。以 任意顺序 返回结果表。查询结果格式如下所示。</span><br><span class="line"></span><br><span class="line">示例 1:</span><br><span class="line">输入:</span><br><span class="line">Person 表:</span><br><span class="line">+----+------------------+</span><br><span class="line">| id | email            |</span><br><span class="line">+----+------------------+</span><br><span class="line">| 1  | john@example.com |</span><br><span class="line">| 2  | bob@example.com  |</span><br><span class="line">| 3  | john@example.com |</span><br><span class="line">+----+------------------+</span><br><span class="line">输出:</span><br><span class="line">+----+------------------+</span><br><span class="line">| id | email            |</span><br><span class="line">+----+------------------+</span><br><span class="line">| 1  | john@example.com |</span><br><span class="line">| 2  | bob@example.com  |</span><br><span class="line">+----+------------------+</span><br><span class="line">解释: john@example.com重复两次。我们保留最小的Id = 1。</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">delete p1 from Person p1, Person p2</span><br><span class="line">where p1.email = p2.email and p1.id &gt; p2.id;</span><br></pre></td></tr></table></figure>
+
+<p>用了自连接的方式。在实际生产中，面对千万上亿级别的数据，连接的效率往往最高，因为用到索引的概率较高。</p>
+<p>对于 DELETE p1</p>
+<p>在 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/delete.html">DELETE官方文档</a> 中，给出了这一用法，比如下面这个DELETE语句</p>
+<p><code>DELETE t1 FROM t1 LEFT JOIN t2 ON t1.id=t2.id WHERE t2.id IS NULL;</code></p>
+<p>这种DELETE方式很陌生，竟然和SELETE的写法类似。它涉及到t1和t2两张表，DELETE t1表示要删除t1的一些记录，具体删哪些，就看WHERE条件，满足就删；这里删的是t1表中，跟t2匹配不上的那些记录。</p>
+<p>对于 p1.Id &gt; p2.Id</p>
+<ol>
+<li>从驱动表（左表）取出N条记录；</li>
+<li>拿着这N条记录，依次到被驱动表（右表）查找满足WHERE条件的记录；</li>
+</ol>
+<p>具体化：</p>
+<p>a. 从表p1取出3条记录；<br> b. 拿着第1条记录去表p2查找满足WHERE的记录，代入该条件<code>p1.Email = p2.Email AND p1.Id &gt; p2.Id</code>后，发现没有满足的，所以不用删掉记录1；<br> c. 记录2同理；<br> d. 拿着第3条记录去表p2查找满足WHERE的记录，发现有一条记录满足，所以要从p1删掉记录3；<br> e. 3条记录遍历完，删掉了1条记录，这个DELETE也就结束了。</p>
+<hr>
+<h4 id="修复表中的名字"><a href="#修复表中的名字" class="headerlink" title="修复表中的名字"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/fix-names-in-a-table/">修复表中的名字</a></h4><p>知识点：upper，lower</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">表： Users</span><br><span class="line">+----------------+---------+</span><br><span class="line">| Column Name    | Type    |</span><br><span class="line">+----------------+---------+</span><br><span class="line">| user_id        | int     |</span><br><span class="line">| name           | varchar |</span><br><span class="line">+----------------+---------+</span><br><span class="line">user_id 是该表的主键。该表包含用户的 ID 和名字。名字仅由小写和大写字符组成。</span><br><span class="line"></span><br><span class="line">编写一个 SQL 查询来修复名字，使得只有第一个字符是大写的，其余都是小写的。返回按 user_id 排序的结果表。查询结果格式示例如下。</span><br><span class="line"></span><br><span class="line">输入：Users table:</span><br><span class="line">+---------+-------+</span><br><span class="line">| user_id | name  |</span><br><span class="line">+---------+-------+</span><br><span class="line">| 1       | aLice |</span><br><span class="line">| 2       | bOB   |</span><br><span class="line">+---------+-------+</span><br><span class="line">输出：</span><br><span class="line">+---------+-------+</span><br><span class="line">| user_id | name  |</span><br><span class="line">+---------+-------+</span><br><span class="line">| 1       | Alice |</span><br><span class="line">| 2       | Bob   |</span><br><span class="line">+---------+-------+</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">select user_id, concat(upper(left(name, 1)), lower(right(name, length(name)-1))) as name</span><br><span class="line">from Users order by user_id;</span><br><span class="line"></span><br><span class="line">select user_id, concat(upper(left(name, 1)), substring(lower(name), 2)) as name</span><br><span class="line">from Users order by user_id;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">-- concat(str1, str2)：字符连接函数</span><br><span class="line">-- upper(str)：将字符串改为大写字母</span><br><span class="line">-- lower(str)：将字符串改为小写字母</span><br><span class="line">-- length(str)：判定字符串长度</span><br><span class="line">-- substring(str, a, b):提取字段中的一段，从字符串str的第a位开始提取，提取b个字符</span><br><span class="line">-- left(str, n)：提取字符串最左边的n个字符</span><br><span class="line">-- right(str, n)：提取字符串最右边的n个字符</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="按日期分组销售产品"><a href="#按日期分组销售产品" class="headerlink" title="按日期分组销售产品"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/group-sold-products-by-the-date/">按日期分组销售产品</a></h4><p>知识点：count，group_concat，separator，distinct, 排序</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line">表 Activities：</span><br><span class="line">+-------------+---------+</span><br><span class="line">| 列名         | 类型    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| sell_date   | date    |</span><br><span class="line">| product     | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">此表没有主键，它可能包含重复项。此表的每一行都包含产品名称和在市场上销售的日期。</span><br><span class="line"></span><br><span class="line">编写一个 SQL 查询来查找每个日期、销售的不同产品的数量及其名称。每个日期的销售产品名称应按词典序排列。返回按 sell_date 排序的结果表。查询结果格式如下例所示。</span><br><span class="line"></span><br><span class="line">示例 1:</span><br><span class="line"></span><br><span class="line">输入：Activities 表：</span><br><span class="line">+------------+-------------+</span><br><span class="line">| sell_date  | product     |</span><br><span class="line">+------------+-------------+</span><br><span class="line">| 2020-05-30 | Headphone   |</span><br><span class="line">| 2020-06-01 | Pencil      |</span><br><span class="line">| 2020-06-02 | Mask        |</span><br><span class="line">| 2020-05-30 | Basketball  |</span><br><span class="line">| 2020-06-01 | Bible       |</span><br><span class="line">| 2020-06-02 | Mask        |</span><br><span class="line">| 2020-05-30 | T-Shirt     |</span><br><span class="line">+------------+-------------+</span><br><span class="line">输出：</span><br><span class="line">+------------+----------+------------------------------+</span><br><span class="line">| sell_date  | num_sold | products                     |</span><br><span class="line">+------------+----------+------------------------------+</span><br><span class="line">| 2020-05-30 | 3        | Basketball,Headphone,T-shirt |</span><br><span class="line">| 2020-06-01 | 2        | Bible,Pencil                 |</span><br><span class="line">| 2020-06-02 | 1        | Mask                         |</span><br><span class="line">+------------+----------+------------------------------+</span><br><span class="line">解释：</span><br><span class="line">对于2020-05-30，出售的物品是 (Headphone, Basketball, T-shirt)，按词典序排列，并用逗号 &#x27;,&#x27; 分隔。</span><br><span class="line">对于2020-06-01，出售的物品是 (Pencil, Bible)，按词典序排列，并用逗号分隔。</span><br><span class="line">对于2020-06-02，出售的物品是 (Mask)，只需返回该物品名。</span><br></pre></td></tr></table></figure>
+
+<p>解答：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select sell_date, count(distinct(product)) as num_sold, group_concat(distinct product) as products</span><br><span class="line">from activities</span><br><span class="line">group by sell_date</span><br><span class="line">order by sell_date;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">select sell_date,</span><br><span class="line">	count(distinct(product)) as num_sold,</span><br><span class="line">	group_concat(distinct product</span><br><span class="line">                 order by product asc -- 升序排列</span><br><span class="line">                 separator &#x27;,&#x27;)   -- ,分隔</span><br><span class="line">                 as products  -- 组内拼接</span><br><span class="line">from activities</span><br><span class="line">group by sell_date</span><br><span class="line">order by sell_date;</span><br></pre></td></tr></table></figure>
+
+<p>官方文档：<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat">group_concat</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">GROUP_CONCAT([DISTINCT] expr [,expr ...]</span><br><span class="line">             [ORDER BY &#123;unsigned_integer | col_name | expr&#125;</span><br><span class="line">                 [ASC | DESC] [,col_name ...]]</span><br><span class="line">             [SEPARATOR str_val])</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="患某种疾病的患者"><a href="#患某种疾病的患者" class="headerlink" title="患某种疾病的患者"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/patients-with-a-condition/">患某种疾病的患者</a></h4><p>知识点：like</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">患者信息表： Patients</span><br><span class="line">+--------------+---------+</span><br><span class="line">| Column Name  | Type    |</span><br><span class="line">+--------------+---------+</span><br><span class="line">| patient_id   | int     |</span><br><span class="line">| patient_name | varchar |</span><br><span class="line">| conditions   | varchar |</span><br><span class="line">+--------------+---------+</span><br><span class="line">patient_id （患者 ID）是该表的主键。&#x27;conditions&#x27; （疾病）包含 0 个或以上的疾病代码，以空格分隔。</span><br><span class="line">这个表包含医院中患者的信息。写一条 SQL 语句，查询患有 I 类糖尿病的患者 ID （patient_id）、患者姓名（patient_name）以及其患有的所有疾病代码（conditions）。I 类糖尿病的代码总是包含前缀 DIAB1 。按 任意顺序 返回结果表。</span><br><span class="line"></span><br><span class="line">示例 1:</span><br><span class="line">输入：Patients表：</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">| patient_id | patient_name | conditions   |</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">| 1          | Daniel       | SADIAB100   |</span><br><span class="line">| 2          | Alice        |              |</span><br><span class="line">| 3          | Bob          | DIAB100 MYOP |</span><br><span class="line">| 4          | George       | ACNE DIAB100 |</span><br><span class="line">| 5          | Alain        | DIAB201      |</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">输出：</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">| patient_id | patient_name | conditions   |</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">| 3          | Bob          | DIAB100 MYOP |</span><br><span class="line">| 4          | George       | ACNE DIAB100 |</span><br><span class="line">+------------+--------------+--------------+</span><br><span class="line">解释：Bob 和 George 都患有代码以 DIAB1 开头的疾病。</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select patient_id, patient_name, conditions</span><br><span class="line">from Patients</span><br><span class="line">where conditions like &#x27;DIAB1%&#x27; or conditions like &#x27;% DIAB1%&#x27;;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">select * from patients where conditions rlike &#x27;^DIAB1|\\sDIAB1&#x27;;  -- &#x27;^DIAB1|.*\\sDIAB1&#x27;</span><br><span class="line">-- \s表示空格类符号，\\s Mysql里要用双反斜杠来代表转义，第一个&quot;\&quot;来识别符号，再把剩下的&quot;\s&quot;表示正则表达式</span><br><span class="line">-- .代表匹配出\n字符外的所有字符，*和+号都属于贪婪匹配，?属于非贪婪匹配</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="丢失信息的雇员"><a href="#丢失信息的雇员" class="headerlink" title="丢失信息的雇员"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/employees-with-missing-information/">丢失信息的雇员</a></h4><p>知识点：union，</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line">表: Employees</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| employee_id | int     |</span><br><span class="line">| name        | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">employee_id 是这个表的主键。</span><br><span class="line">每一行表示雇员的id 和他的姓名。</span><br><span class="line">表: Salaries</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| employee_id | int     |</span><br><span class="line">| salary      | int     |</span><br><span class="line">+-------------+---------+</span><br><span class="line">employee_id 是这个表的主键。每一行表示雇员的id 和他的薪水。</span><br><span class="line"></span><br><span class="line">写出一个查询语句，找到所有 丢失信息 的雇员id。当满足下面一个条件时，就被认为是雇员的信息丢失：雇员的姓名丢失了，或者雇员的薪水信息 丢失了。返回这些雇员的id，employee_id，从小到大排序 。</span><br><span class="line"></span><br><span class="line">输入：Employees table:</span><br><span class="line">+-------------+----------+</span><br><span class="line">| employee_id | name     |</span><br><span class="line">+-------------+----------+</span><br><span class="line">| 2           | Crew     |</span><br><span class="line">| 4           | Haven    |</span><br><span class="line">| 5           | Kristian |</span><br><span class="line">+-------------+----------+</span><br><span class="line">Salaries table:</span><br><span class="line">+-------------+--------+</span><br><span class="line">| employee_id | salary |</span><br><span class="line">+-------------+--------+</span><br><span class="line">| 5           | 76071  |</span><br><span class="line">| 1           | 22517  |</span><br><span class="line">| 4           | 63539  |</span><br><span class="line">+-------------+--------+</span><br><span class="line">输出：</span><br><span class="line">+-------------+</span><br><span class="line">| employee_id |</span><br><span class="line">+-------------+</span><br><span class="line">| 1           |</span><br><span class="line">| 2           |</span><br><span class="line">+-------------+</span><br><span class="line">解释：</span><br><span class="line">雇员1，2，4，5 都工作在这个公司。1号雇员的姓名丢失了。2号雇员的薪水信息丢失了。</span><br></pre></td></tr></table></figure>
+
+<p>解决:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"># 先筛选，再合并</span><br><span class="line">select e.employee_id</span><br><span class="line">	from Employees as e</span><br><span class="line">	left join Salaries as s on (e.employee_id = s.employee_id)</span><br><span class="line">	where salary is null</span><br><span class="line">union</span><br><span class="line">select s.employee_id</span><br><span class="line">	from Salaries as s</span><br><span class="line">	left join Employees as e on (e.employee_id = s.employee_id)</span><br><span class="line">	where name is null</span><br><span class="line">order by employee_id;</span><br></pre></td></tr></table></figure>
+
+<p>分解：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from employees</span><br><span class="line">    -&gt; left join salaries on employees.employee_id = salaries.employee_id;</span><br><span class="line">+-------------+----------+-------------+--------+</span><br><span class="line">| employee_id | name     | employee_id | salary |</span><br><span class="line">+-------------+----------+-------------+--------+</span><br><span class="line">|           2 | Crew     |        NULL |   NULL |  -- 再使用 where salary is null 过滤出来，无法使用 employee_id 过滤</span><br><span class="line">|           4 | Haven    |           4 |  63539 |</span><br><span class="line">|           5 | Kristian |           5 |  76071 |</span><br><span class="line">+-------------+----------+-------------+--------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from salaries</span><br><span class="line">    -&gt; left join employees on salaries.employee_id = employees.employee_id;</span><br><span class="line">+-------------+--------+-------------+----------+</span><br><span class="line">| employee_id | salary | employee_id | name     |</span><br><span class="line">+-------------+--------+-------------+----------+</span><br><span class="line">|           5 |  76071 |           5 | Kristian |</span><br><span class="line">|           1 |  22517 |        NULL | NULL     |  -- 再使用 where name is null 过滤出来</span><br><span class="line">|           4 |  63539 |           4 | Haven    |</span><br><span class="line">+-------------+--------+-------------+----------+</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">-- 先连接两个表，再筛选</span><br><span class="line">select employee_id</span><br><span class="line">from</span><br><span class="line">(</span><br><span class="line">    select employee_id from employees</span><br><span class="line">    union all</span><br><span class="line">    select employee_id from salaries</span><br><span class="line">) as t</span><br><span class="line">group by</span><br><span class="line">    employee_id</span><br><span class="line">having count(employee_id) = 1</span><br><span class="line">order by employee_id;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select employee_id from Employees</span><br><span class="line">where employee_id not in (select employee_id from Salaries)</span><br><span class="line">union</span><br><span class="line">select employee_id  from Salaries</span><br><span class="line">where employee_id  not in (select employee_id from Employees)</span><br><span class="line">order by employee_id;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="每个产品在不同商店的价格"><a href="#每个产品在不同商店的价格" class="headerlink" title="每个产品在不同商店的价格"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/rearrange-products-table/">每个产品在不同商店的价格</a></h4><p>知识点：union，行列转换</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">表：Products</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| product_id  | int     |</span><br><span class="line">| store1      | int     |</span><br><span class="line">| store2      | int     |</span><br><span class="line">| store3      | int     |</span><br><span class="line">+-------------+---------+</span><br><span class="line">这张表的主键是product_id（产品Id）。每行存储了这一产品在不同商店store1, store2, store3的价格。如果这一产品在商店里没有出售，则值将为null。请你重构 Products 表，查询每个产品在不同商店的价格，使得输出的格式变为(product_id, store, price) 。如果这一产品在商店里没有出售，则不输出这一行。输出结果表中的 顺序不作要求。</span><br><span class="line"></span><br><span class="line">示例 1：输入：</span><br><span class="line">Products table:</span><br><span class="line">+------------+--------+--------+--------+</span><br><span class="line">| product_id | store1 | store2 | store3 |</span><br><span class="line">+------------+--------+--------+--------+</span><br><span class="line">| 0          | 95     | 100    | 105    |</span><br><span class="line">| 1          | 70     | null   | 80     |</span><br><span class="line">+------------+--------+--------+--------+</span><br><span class="line">输出：</span><br><span class="line">+------------+--------+-------+</span><br><span class="line">| product_id | store  | price |</span><br><span class="line">+------------+--------+-------+</span><br><span class="line">| 0          | store1 | 95    |</span><br><span class="line">| 0          | store2 | 100   |</span><br><span class="line">| 0          | store3 | 105   |</span><br><span class="line">| 1          | store1 | 70    |</span><br><span class="line">| 1          | store3 | 80    |</span><br><span class="line">+------------+--------+-------+</span><br><span class="line">解释：产品0在store1，store2,store3的价格分别为95,100,105。产品1在store1，store3的价格分别为70,80。在store2无法买到。</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select product_id, &#x27;store1&#x27; as store, store1 as price from Products where store1 is not null</span><br><span class="line">union</span><br><span class="line">select product_id, &#x27;store2&#x27; as store, store2 as price from Products where store2 is not null</span><br><span class="line">union</span><br><span class="line">select product_id, &#x27;store3&#x27; as store, store3 as price from Products where store3 is not null</span><br><span class="line">group by product_id order by product_id;</span><br></pre></td></tr></table></figure>
+
+<p>UNION ALL 不会对结果去重，效率比 UNION 更高。如果结果集中存在重复数据建议使用 UNION。</p>
+<p><strong>拓展：行列转换</strong></p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>subject</th>
+<th>score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>小明</td>
+<td>语文</td>
+<td>91</td>
+</tr>
+<tr>
+<td>小明</td>
+<td>数学</td>
+<td>92</td>
+</tr>
+<tr>
+<td>小明</td>
+<td>英语</td>
+<td>93</td>
+</tr>
+<tr>
+<td>大黄</td>
+<td>语文</td>
+<td>95</td>
+</tr>
+<tr>
+<td>大黄</td>
+<td>数学</td>
+<td>96</td>
+</tr>
+<tr>
+<td>大黄</td>
+<td>英语</td>
+<td>97</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>语文</th>
+<th>数学</th>
+<th>英语</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>小明</td>
+<td>91</td>
+<td>92</td>
+<td>93</td>
+</tr>
+<tr>
+<td>大黄</td>
+<td>95</td>
+<td>96</td>
+<td>97</td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">Create table If Not Exists StudentScore (name text, subject text, score int);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;小明&#x27;, &#x27;语文&#x27;, 91);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;小明&#x27;, &#x27;数学&#x27;, 92);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;小明&#x27;, &#x27;英语&#x27;, 93);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;大黄&#x27;, &#x27;语文&#x27;, 95);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;大黄&#x27;, &#x27;数学&#x27;, 96);</span><br><span class="line">insert into StudentScore (name, subject, score) values (&#x27;大黄&#x27;, &#x27;英语&#x27;, 97);</span><br><span class="line"></span><br><span class="line">-- 表1转为表2</span><br><span class="line">select name,</span><br><span class="line">max(case when subject = &#x27;语文&#x27; then score else 0 end) as &#x27;语文&#x27;,</span><br><span class="line">max(case when subject = &#x27;数学&#x27; then score else 0 end) as &#x27;数学&#x27;,</span><br><span class="line">max(case when subject = &#x27;英语&#x27; then score else 0 end) as &#x27;英语&#x27;</span><br><span class="line">from StudentScore group by name;</span><br><span class="line"></span><br><span class="line">+------+------+------+------+</span><br><span class="line">| name | 语文 | 数学 | 英语 |</span><br><span class="line">+------+------+------+------+</span><br><span class="line">| 小明 |   91 |   92 |   93 |</span><br><span class="line">| 大黄 |   95 |   96 |   97 |</span><br><span class="line">+------+------+------+------+</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">Create table If Not Exists StudentScore2 (name text, chinese text, math text, english text);</span><br><span class="line">insert into StudentScore2 (name, chinese, math, english) values (&#x27;小明&#x27;, 91, 92, 93);</span><br><span class="line">insert into StudentScore2 (name, chinese, math, english) values (&#x27;大黄&#x27;, 95, 96, 97);</span><br><span class="line"></span><br><span class="line">-- 表2转为表1</span><br><span class="line">select name, &#x27;chinese&#x27; as subject, chinese as score from StudentScore2</span><br><span class="line">union</span><br><span class="line">select name, &#x27;math&#x27; as subject, math as score from StudentScore2</span><br><span class="line">union</span><br><span class="line">select name, &#x27;english&#x27; as subject, english as score from StudentScore2</span><br><span class="line">group by name order by name;</span><br><span class="line"></span><br><span class="line">+------+---------+-------+</span><br><span class="line">| name | subject | score |</span><br><span class="line">+------+---------+-------+</span><br><span class="line">| 大黄 | chinese | 95    |</span><br><span class="line">| 大黄 | math    | 96    |</span><br><span class="line">| 大黄 | english | 97    |</span><br><span class="line">| 小明 | chinese | 91    |</span><br><span class="line">| 小明 | math    | 92    |</span><br><span class="line">| 小明 | english | 93    |</span><br><span class="line">+------+---------+-------+</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="树节点"><a href="#树节点" class="headerlink" title="树节点"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/tree-node/">树节点</a></h4><p>知识点：树，case</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">给定一个表 tree，id 是树节点的编号， p_id 是它父节点的 id 。</span><br><span class="line">+----+------+</span><br><span class="line">| id | p_id |</span><br><span class="line">+----+------+</span><br><span class="line">| 1  | null |</span><br><span class="line">| 2  | 1    |</span><br><span class="line">| 3  | 1    |</span><br><span class="line">| 4  | 2    |</span><br><span class="line">| 5  | 2    |</span><br><span class="line">+----+------+</span><br><span class="line">树中每个节点属于以下三种类型之一：</span><br><span class="line">叶子：如果这个节点没有任何孩子节点；根：如果这个节点是整棵树的根，即没有父节点；内部节点：如果这个节点既不是叶子节点也不是根节点。</span><br><span class="line"></span><br><span class="line">写一个查询语句，输出所有节点的编号和节点的类型，并将结果按照节点编号排序。上面样例的结果为：</span><br><span class="line">+----+------+</span><br><span class="line">| id | Type |</span><br><span class="line">+----+------+</span><br><span class="line">| 1  | Root |</span><br><span class="line">| 2  | Inner|</span><br><span class="line">| 3  | Leaf |</span><br><span class="line">| 4  | Leaf |</span><br><span class="line">| 5  | Leaf |</span><br><span class="line">+----+------+</span><br><span class="line">解释</span><br><span class="line">节点 &#x27;1&#x27; 是根节点，因为它的父节点是 NULL ，同时它有孩子节点 &#x27;2&#x27; 和 &#x27;3&#x27; 。</span><br><span class="line">节点 &#x27;2&#x27; 是内部节点，因为它有父节点 &#x27;1&#x27; ，也有孩子节点 &#x27;4&#x27; 和 &#x27;5&#x27; 。</span><br><span class="line">节点 &#x27;3&#x27;, &#x27;4&#x27; 和 &#x27;5&#x27; 都是叶子节点，因为它们都有父节点同时没有孩子节点。</span><br><span class="line">样例中树的形态如下：</span><br><span class="line">			  1</span><br><span class="line">			/   \</span><br><span class="line">	       2     3</span><br><span class="line">	     /   \</span><br><span class="line">	    4     5</span><br><span class="line">注意，如果树中只有一个节点，你只需要输出它的根属性。</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">select id,</span><br><span class="line">	case when p_id is null then &#x27;Root&#x27;</span><br><span class="line">		 when (id in (select p_id from tree)) then &#x27;Inner&#x27;</span><br><span class="line">		 else &#x27;Leaf&#x27; end as &#x27;type&#x27;</span><br><span class="line">from tree;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select id,</span><br><span class="line">    if(p_id is null, &#x27;Root&#x27;,</span><br><span class="line">       if(id in (select p_id from tree), &#x27;Inner&#x27;,&#x27;Leaf&#x27;)) as &#x27;type&#x27;</span><br><span class="line">from tree;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="进店却未进行过交易的顾客"><a href="#进店却未进行过交易的顾客" class="headerlink" title="进店却未进行过交易的顾客"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/customer-who-visited-but-did-not-make-any-transactions/">进店却未进行过交易的顾客</a></h4><p>知识点：表连接，过滤筛选</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><span class="line">表：Visits</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| visit_id    | int     |</span><br><span class="line">| customer_id | int     |</span><br><span class="line">+-------------+---------+</span><br><span class="line">visit_id 是该表的主键。该表包含有关光临过购物中心的顾客的信息。</span><br><span class="line"></span><br><span class="line">表：Transactions</span><br><span class="line">+----------------+---------+</span><br><span class="line">| Column Name    | Type    |</span><br><span class="line">+----------------+---------+</span><br><span class="line">| transaction_id | int     |</span><br><span class="line">| visit_id       | int     |</span><br><span class="line">| amount         | int     |</span><br><span class="line">+----------------+---------+</span><br><span class="line">transaction_id 是此表的主键。此表包含 visit_id 期间进行的交易的信息。</span><br><span class="line"></span><br><span class="line">有一些顾客可能光顾了购物中心但没有进行交易。请你编写一个 SQL 查询，来查找这些顾客的 ID ，以及他们只光顾不交易的次数。返回以 任何顺序 排序的结果表。查询结果格式如下例所示。</span><br><span class="line"></span><br><span class="line">输入:Visits</span><br><span class="line">+----------+-------------+</span><br><span class="line">| visit_id | customer_id |</span><br><span class="line">+----------+-------------+</span><br><span class="line">| 1        | 23          |</span><br><span class="line">| 2        | 9           |</span><br><span class="line">| 4        | 30          |</span><br><span class="line">| 5        | 54          |</span><br><span class="line">| 6        | 96          |</span><br><span class="line">| 7        | 54          |</span><br><span class="line">| 8        | 54          |</span><br><span class="line">+----------+-------------+</span><br><span class="line">Transactions</span><br><span class="line">+----------------+----------+--------+</span><br><span class="line">| transaction_id | visit_id | amount |</span><br><span class="line">+----------------+----------+--------+</span><br><span class="line">| 2              | 5        | 310    |</span><br><span class="line">| 3              | 5        | 300    |</span><br><span class="line">| 9              | 5        | 200    |</span><br><span class="line">| 12             | 1        | 910    |</span><br><span class="line">| 13             | 2        | 970    |</span><br><span class="line">+----------------+----------+--------+</span><br><span class="line">输出:</span><br><span class="line">+-------------+----------------+</span><br><span class="line">| customer_id | count_no_trans |</span><br><span class="line">+-------------+----------------+</span><br><span class="line">| 54          | 2              |</span><br><span class="line">| 30          | 1              |</span><br><span class="line">| 96          | 1              |</span><br><span class="line">+-------------+----------------+</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select customer_id,</span><br><span class="line">    count(customer_id) as count_no_trans</span><br><span class="line">    from visits where visit_id not in (select visit_id from transactions)</span><br><span class="line">group by customer_id order by count_no_trans desc;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select customer_id,</span><br><span class="line">    count(customer_id) as count_no_trans</span><br><span class="line">    from visits as v</span><br><span class="line">    left join transactions as t</span><br><span class="line">    on (v.visit_id = t.visit_id) where t.amount is null</span><br><span class="line">group by customer_id order by count_no_trans desc;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="文章浏览I"><a href="#文章浏览I" class="headerlink" title="文章浏览I"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/article-views-i/">文章浏览I</a></h4><p>知识点：order</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">Views 表：</span><br><span class="line">+---------------+---------+</span><br><span class="line">| Column Name   | Type    |</span><br><span class="line">+---------------+---------+</span><br><span class="line">| article_id    | int     |</span><br><span class="line">| author_id     | int     |</span><br><span class="line">| viewer_id     | int     |</span><br><span class="line">| view_date     | date    |</span><br><span class="line">+---------------+---------+</span><br><span class="line">此表无主键，因此可能会存在重复行。此表的每一行都表示某人在某天浏览了某位作者的某篇文章。</span><br><span class="line">请注意，同一人的 author_id 和 viewer_id 是相同的。请编写一条 SQL 查询以找出所有浏览过自己文章的作者，结果按照 id 升序排列。</span><br><span class="line"></span><br><span class="line">查询结果的格式如下所示：</span><br><span class="line">Views 表：</span><br><span class="line">+------------+-----------+-----------+------------+</span><br><span class="line">| article_id | author_id | viewer_id | view_date  |</span><br><span class="line">+------------+-----------+-----------+------------+</span><br><span class="line">| 1          | 3         | 5         | 2019-08-01 |</span><br><span class="line">| 1          | 3         | 6         | 2019-08-02 |</span><br><span class="line">| 2          | 7         | 7         | 2019-08-01 |</span><br><span class="line">| 2          | 7         | 6         | 2019-08-02 |</span><br><span class="line">| 4          | 7         | 1         | 2019-07-22 |</span><br><span class="line">| 3          | 4         | 4         | 2019-07-21 |</span><br><span class="line">| 3          | 4         | 4         | 2019-07-21 |</span><br><span class="line">+------------+-----------+-----------+------------+</span><br><span class="line">结果表：</span><br><span class="line">+------+</span><br><span class="line">| id   |</span><br><span class="line">+------+</span><br><span class="line">| 4    |</span><br><span class="line">| 7    |</span><br><span class="line">+------+</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select author_id as id</span><br><span class="line">from Views</span><br><span class="line">where author_id = viewer_id</span><br><span class="line">group by id order by id asc;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select distinct author_id as id</span><br><span class="line">from Views</span><br><span class="line">where author_id = viewer_id</span><br><span class="line">order by id asc;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="上升的温度"><a href="#上升的温度" class="headerlink" title="上升的温度"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/rising-temperature/">上升的温度</a></h4><p>知识点：datediff，join</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">表： Weather</span><br><span class="line">+---------------+---------+</span><br><span class="line">| Column Name   | Type    |</span><br><span class="line">+---------------+---------+</span><br><span class="line">| id           | int     |</span><br><span class="line">| recordDate    | date    |</span><br><span class="line">| temperature   | int     |</span><br><span class="line">+---------------+---------+</span><br><span class="line">id 是这个表的主键，该表包含特定日期的温度信息</span><br><span class="line"></span><br><span class="line">编写一个 SQL 查询，来查找与之前（昨天的）日期相比温度更高的所有日期的id。返回结果不要求顺序。</span><br><span class="line">示例 1：</span><br><span class="line">输入：Weather 表：</span><br><span class="line">+----+------------+-------------+</span><br><span class="line">| id | recordDate | Temperature |</span><br><span class="line">+----+------------+-------------+</span><br><span class="line">| 1  | 2015-01-01 | 10          |</span><br><span class="line">| 2  | 2015-01-02 | 25          |</span><br><span class="line">| 3  | 2015-01-03 | 20          |</span><br><span class="line">| 4  | 2015-01-04 | 30          |</span><br><span class="line">+----+------------+-------------+</span><br><span class="line">输出：</span><br><span class="line">+----+</span><br><span class="line">| id |</span><br><span class="line">+----+</span><br><span class="line">| 2  |</span><br><span class="line">| 4  |</span><br><span class="line">+----+</span><br><span class="line">解释：</span><br><span class="line">2015-01-02 的温度比前一天高（10 -&gt; 25），2015-01-04 的温度比前一天高（20 -&gt; 30）</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">select w.id as &#x27;Id&#x27;</span><br><span class="line">from weather as w</span><br><span class="line">join weather w2 on datediff(w.recordDate, w2.recordDate) = 1 and w.temperature &gt; w2.temperature;</span><br><span class="line"></span><br><span class="line">select w1.id as &#x27;Id&#x27;</span><br><span class="line">from weather w1, weather w2</span><br><span class="line">where datediff(w1.recordDate, w2.recordDate) = 1 and w1.temperature &gt; w2.temperature;</span><br></pre></td></tr></table></figure>
+
+<p>错误解法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">select w1.id as Id from Weather as w1</span><br><span class="line">join Weather as w2</span><br><span class="line">on (w1.recordDate = w2.recordDate + 1 or w1.recordDate = w2.recordDate -1) where (w1.Temperature &gt; w2.Temperature);</span><br><span class="line">-- 两个日期之间的时间差不能这样计算，要用时间函数datediff(w1.RecordDate,w2.RecordDate)，这样计算好像在跨年时也是错的</span><br></pre></td></tr></table></figure>
+
+<p><code>datediff(日期1, 日期2)</code>：得到的结果是日期1与日期2相差的天数，<br> 如果日期1比日期2大，结果为正；如果日期1比日期2小，结果为负。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select datediff(&#x27;2022-10-10&#x27;,&#x27;2022-10-11&#x27;) as diffdate1,</span><br><span class="line">    -&gt; datediff(&#x27;2022-10-11&#x27;,&#x27;2022-10-10&#x27;) as diffdate2;</span><br><span class="line">+-----------+-----------+</span><br><span class="line">| diffdate1 | diffdate2 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line">|        -1 |         1 |</span><br><span class="line">+-----------+-----------+</span><br></pre></td></tr></table></figure>
+
+<p>另一个关于时间计算的函数是：<code>timestampdiff(时间类型, 日期1, 日期2)</code>，</p>
+<p>这个函数和上面diffdate的正、负号规则刚好相反；日期1大于日期2，结果为负，日期1小于日期2，结果为正。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select timestampdiff(day,&#x27;2022-10-10 12:00:00&#x27;,&#x27;2022-10-11 18:30:00&#x27;) as diffdate1,</span><br><span class="line">    -&gt; timestampdiff(day,&#x27;2022-10-10 16:30:00&#x27;,&#x27;2022-10-09 11:30:00&#x27;) as diffdate2;</span><br><span class="line">+-----------+-----------+</span><br><span class="line">| diffdate1 | diffdate2 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line">|         1 |        -1 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select timestampdiff(hour,&#x27;2022-10-10 12:00:00&#x27;,&#x27;2022-10-10 18:30:00&#x27;) as diffdate1,</span><br><span class="line">    -&gt; timestampdiff(hour,&#x27;2022-10-10 16:30:00&#x27;,&#x27;2022-10-10 11:30:00&#x27;) as diffdate2;</span><br><span class="line">+-----------+-----------+</span><br><span class="line">| diffdate1 | diffdate2 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line">|         6 |        -5 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select timestampdiff(second,&#x27;2022-10-10 12:00:00&#x27;,&#x27;2022-10-10 12:00:30&#x27;) as diffdate1,</span><br><span class="line">    -&gt; timestampdiff(second,&#x27;2022-10-10 12:00:30&#x27;,&#x27;2022-10-10 12:00:00&#x27;) as diffdate2;</span><br><span class="line">+-----------+-----------+</span><br><span class="line">| diffdate1 | diffdate2 |</span><br><span class="line">+-----------+-----------+</span><br><span class="line">|        30 |       -30 |</span><br><span class="line">+-----------+-----------+</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="销售员"><a href="#销售员" class="headerlink" title="销售员"></a><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/sales-person/">销售员</a></h4><p>知识点：多表，having, sum(if())</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br></pre></td><td class="code"><pre><span class="line">表: SalesPerson</span><br><span class="line">+-----------------+---------+</span><br><span class="line">| Column Name     | Type    |</span><br><span class="line">+-----------------+---------+</span><br><span class="line">| sales_id        | int     |</span><br><span class="line">| name            | varchar |</span><br><span class="line">| salary          | int     |</span><br><span class="line">| commission_rate | int     |</span><br><span class="line">| hire_date       | date    |</span><br><span class="line">+-----------------+---------+</span><br><span class="line">Sales_id是该表的主键列。该表的每一行都显示了销售人员的姓名和ID，以及他们的工资、佣金率和雇佣日期。</span><br><span class="line"></span><br><span class="line">表: Company</span><br><span class="line">+-------------+---------+</span><br><span class="line">| Column Name | Type    |</span><br><span class="line">+-------------+---------+</span><br><span class="line">| com_id      | int     |</span><br><span class="line">| name        | varchar |</span><br><span class="line">| city        | varchar |</span><br><span class="line">+-------------+---------+</span><br><span class="line">Com_id是该表的主键列。该表的每一行都表示公司的名称和ID，以及公司所在的城市。</span><br><span class="line"></span><br><span class="line">表: Orders</span><br><span class="line">+-------------+------+</span><br><span class="line">| Column Name | Type |</span><br><span class="line">+-------------+------+</span><br><span class="line">| order_id    | int  |</span><br><span class="line">| order_date  | date |</span><br><span class="line">| com_id      | int  |</span><br><span class="line">| sales_id    | int  |</span><br><span class="line">| amount      | int  |</span><br><span class="line">+-------------+------+</span><br><span class="line">Order_id是该表的主键列。com_id是Company表中com_id的外键。sales_id是来自销售员表com_id的外键。</span><br><span class="line">该表的每一行包含一个订单的信息。这包括公司的ID、销售人员的ID、订单日期和支付的金额。</span><br><span class="line"></span><br><span class="line">编写一个SQL查询，报告没有任何与名为 “RED” 的公司相关的订单的所有销售人员的姓名。以 任意顺序 返回结果表。</span><br><span class="line">示例 1:</span><br><span class="line">输入: SalesPerson 表:</span><br><span class="line">+----------+------+--------+-----------------+------------+</span><br><span class="line">| sales_id | name | salary | commission_rate | hire_date  |</span><br><span class="line">+----------+------+--------+-----------------+------------+</span><br><span class="line">| 1        | John | 100000 | 6               | 4/1/2006   |</span><br><span class="line">| 2        | Amy  | 12000  | 5               | 5/1/2010   |</span><br><span class="line">| 3        | Mark | 65000  | 12              | 12/25/2008 |</span><br><span class="line">| 4        | Pam  | 25000  | 25              | 1/1/2005   |</span><br><span class="line">| 5        | Alex | 5000   | 10              | 2/3/2007   |</span><br><span class="line">+----------+------+--------+-----------------+------------+</span><br><span class="line">Company 表:</span><br><span class="line">+--------+--------+----------+</span><br><span class="line">| com_id | name   | city     |</span><br><span class="line">+--------+--------+----------+</span><br><span class="line">| 1      | RED    | Boston   |</span><br><span class="line">| 2      | ORANGE | New York |</span><br><span class="line">| 3      | YELLOW | Boston   |</span><br><span class="line">| 4      | GREEN  | Austin   |</span><br><span class="line">+--------+--------+----------+</span><br><span class="line">Orders 表:</span><br><span class="line">+----------+------------+--------+----------+--------+</span><br><span class="line">| order_id | order_date | com_id | sales_id | amount |</span><br><span class="line">+----------+------------+--------+----------+--------+</span><br><span class="line">| 1        | 1/1/2014   | 3      | 4        | 10000  |</span><br><span class="line">| 2        | 2/1/2014   | 4      | 5        | 5000   |</span><br><span class="line">| 3        | 3/1/2014   | 1      | 1        | 50000  |</span><br><span class="line">| 4        | 4/1/2014   | 1      | 4        | 25000  |</span><br><span class="line">+----------+------------+--------+----------+--------+</span><br><span class="line">输出:</span><br><span class="line">+------+</span><br><span class="line">| name |</span><br><span class="line">+------+</span><br><span class="line">| Amy  |</span><br><span class="line">| Mark |</span><br><span class="line">| Alex |</span><br><span class="line">+------+</span><br><span class="line">解释:</span><br><span class="line">根据表 orders 中的订单 &#x27;3&#x27; 和 &#x27;4&#x27; ，容易看出只有 &#x27;John&#x27; 和 &#x27;Pam&#x27; 两个销售员曾经向公司 &#x27;RED&#x27; 销售过。</span><br><span class="line">所以我们需要输出表 salesperson 中所有其他人的名字。</span><br></pre></td></tr></table></figure>
+
+<p>解决：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">select s.name from salesperson s</span><br><span class="line">	left join orders o on (o.sales_id = s.sales_id)</span><br><span class="line">	left join company c on (c.com_id = o.com_id)</span><br><span class="line">group by s.name</span><br><span class="line">having sum(if(c.name = &#x27;RED&#x27;, 1, 0)) = 0</span><br><span class="line">order by s.sales_id;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">select s.name</span><br><span class="line">from salesperson s</span><br><span class="line">where s.sales_id not in</span><br><span class="line">	(select o.sales_id from orders o</span><br><span class="line">		left join company c on c.com_id = o.com_id where c.name = &#x27;RED&#x27;);</span><br></pre></td></tr></table></figure>
+
+<p>思路分解：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">-- 如果我们知道向 `RED` 公司销售东西的人，那么我们要知道没有向 `RED` 公司销售东西的人会非常容易。</span><br><span class="line">-- 用一个临时表保存向 RED 公司销售过东西的人，然后利用姓名信息将这个表和 salesperson 表建立联系。</span><br><span class="line">sql&gt; select * from orders o</span><br><span class="line">    -&gt; left join company c on (c.com_id = o.com_id)</span><br><span class="line">    -&gt; where c.name = &#x27;RED&#x27;;</span><br><span class="line">+----------+---------------------+--------+----------+--------+--------+------+--------+</span><br><span class="line">| order_id | order_date          | com_id | sales_id | amount | com_id | name | city   |</span><br><span class="line">+----------+---------------------+--------+----------+--------+--------+------+--------+</span><br><span class="line">|        3 | 2014-01-03 00:00:00 |      1 |        1 |  50000 |      1 | RED  | Boston |</span><br><span class="line">|        4 | 2014-01-04 00:00:00 |      1 |        4 |  25000 |      1 | RED  | Boston |</span><br><span class="line">+----------+---------------------+--------+----------+--------+--------+------+--------+</span><br><span class="line">-- 列 sales_id 在 salesperson 中，所以我们把它当做子查询并使用 NOT IN 获得想要的数据。</span><br></pre></td></tr></table></figure>
+
+<hr>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/03/19/6ef32157/" rel="prev" title="MySQL必知必会13：临时表-保存中间结果">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会13：临时表-保存中间结果
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/04/30/b2ba83f5/" rel="next" title="MySQL必知必会14视图：简化查询">
+                  MySQL必知必会14视图：简化查询 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

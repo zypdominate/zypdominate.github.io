@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL必知必会13：临时表-保存中间结果">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/03/19/6ef32157/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-03-19T13:20:13.000Z">
+<meta property="article:modified_time" content="2022-03-19T13:20:13.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/03/19/6ef32157/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/03/19/6ef32157/","path":"posts/2022/03/19/6ef32157/","title":"MySQL必知必会13：临时表-保存中间结果"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL必知必会13：临时表-保存中间结果 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%B4%E6%97%B6%E8%A1%A8"><span class="nav-text">临时表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BC%98%E5%8C%96%E5%A4%8D%E6%9D%82%E6%9F%A5%E8%AF%A2"><span class="nav-text">优化复杂查询</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E4%B8%B4%E6%97%B6%E8%A1%A8%E5%92%8C%E7%A3%81%E7%9B%98%E4%B8%B4%E6%97%B6%E8%A1%A8"><span class="nav-text">内存临时表和磁盘临时表</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/01/25/b00a8316/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-25</time>
+        <br>
+      MySQL安装和图形化工具Workbench
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/225c17c6/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会01：一个完整的存储过程
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/b14f43c8/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会04：操作表中的数据
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/06/14/f0c172ab/" rel="bookmark">
+        <time class="popular-posts-time">2025-06-14</time>
+        <br>
+      Flask 埋点测试系统操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/fffb00b2/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会03：创建和修改数据表
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/03/19/6ef32157/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL必知必会13：临时表-保存中间结果 | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL必知必会13：临时表-保存中间结果
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-03-19 21:20:13" itemprop="dateCreated datePublished" datetime="2022-03-19T21:20:13+08:00">2022-03-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>8.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>14 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<h3 id="临时表"><a href="#临时表" class="headerlink" title="临时表"></a>临时表</h3><p>当遇到一些复杂查询的时候，经常无法一步到位，或者是一步到位会导致查询语句太过复杂，开发和维护的成本过高。这个时候，就可以使用临时表。</p>
+<p>临时表是一种特殊的表，用来存储查询的中间结果，并且会随着当前连接的结束而自动删除。</p>
+<p>MySQL 中有 2 种临时表，分别是内部临时表和外部临时表：</p>
+<ul>
+<li>内部临时表主要用于性能优化，由系统自动产生，我们无法看到；</li>
+<li>外部临时表通过 SQL 语句创建，我们可以使用；</li>
+</ul>
+<p>创建临时表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">create temporary table 表名</span><br><span class="line">(</span><br><span class="line">字段名 字段类型,</span><br><span class="line">...</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>跟普通表相比，临时表有 3 个不同的特征：</p>
+<ul>
+<li>临时表的创建语法需要用到关键字 temporary；</li>
+<li>临时表创建完成之后，只有当前连接可见，其他连接是看不到的，具有连接隔离性；</li>
+<li>临时表在当前连接结束之后，会被自动删除；</li>
+</ul>
+<p>因为临时表有连接隔离性，不同连接创建相同名称的临时表也不会产生冲突，适合并发程序的运行。而且，连接结束之后，临时表会自动删除，也不用担心大量无用的中间数据会残留在数据库中。因此，可以利用这些特点，用临时表来存储 SQL 查询的中间结果。</p>
+<hr>
+<h3 id="优化复杂查询"><a href="#优化复杂查询" class="headerlink" title="优化复杂查询"></a>优化复杂查询</h3><p>需求：超市经营者想要查询 2020 年 12 月的一些特定商品销售数量、进货数量、返厂数量，那么，我们就要先把销售、进货、返厂这 3 个模块分开计算，用临时表来存储中间计算的结果，最后合并在一起，形成超市经营者想要的结果集。</p>
+<p>数据准备：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.transactiondetails;</span><br><span class="line">+---------------+------------+----------+-------+------------+----------+</span><br><span class="line">| transactionid | itemnumber | quantity | price | salesvalue | discount |</span><br><span class="line">+---------------+------------+----------+-------+------------+----------+</span><br><span class="line">|             1 |          1 |        2 | 89.00 |     176.22 |     0.99 |</span><br><span class="line">|             1 |          2 |        5 |  5.00 |      24.75 |     0.99 |</span><br><span class="line">|             2 |          1 |        3 | 89.00 |     234.96 |     0.88 |</span><br><span class="line">+---------------+------------+----------+-------+------------+----------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.importhead;</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line">| listnumber | supplierid | stockid | operatorid | confirmationdate    |</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line">| 4587       |          1 |       1 |          1 | 2020-12-02 00:00:00 |</span><br><span class="line">| 4588       |          2 |       1 |          1 | 2020-12-03 00:00:00 |</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.importdetails;</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line">| listnumber | itemnumber | quantity | importprice | importvalue |</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line">| 4587       |          1 |        2 |          55 |         110 |</span><br><span class="line">| 4587       |          2 |        5 |           3 |          15 |</span><br><span class="line">| 4587       |          3 |        8 |           5 |          40 |</span><br><span class="line">| 4588       |          1 |        3 |          60 |         180 |</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.returnhead;</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line">| listnumber | supplierid | stockid | operatorid | confirmationdate    |</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line">| 654        |          1 |       1 |          1 | 2020-12-02 00:00:00 |</span><br><span class="line">| 655        |          2 |       1 |          1 | 2020-12-03 00:00:00 |</span><br><span class="line">+------------+------------+---------+------------+---------------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.returndetails;</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line">| listnumber | itemnumber | quantity | returnprice | returnvalue |</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line">| 654        |          1 |        1 |          55 |          55 |</span><br><span class="line">| 654        |          2 |        1 |           3 |           3 |</span><br><span class="line">| 655        |          3 |        1 |           5 |           5 |</span><br><span class="line">| 655        |          1 |        1 |          60 |          60 |</span><br><span class="line">+------------+------------+----------+-------------+-------------+</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.goodsmaster;</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">| itemnumber | barcode | goodsname | specification | unit | saleprice |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br><span class="line">|          1 | 0001    | 书        | 16开          | 本   |     89.00 |</span><br><span class="line">|          2 | 0002    | 笔        | NULL          | 支   |      5.00 |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+</span><br></pre></td></tr></table></figure>
+
+<p>查询 <code>transactiondetails</code> 出每个单品的销售数量和销售金额，并存入临时表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.tempsales</span><br><span class="line">    -&gt; select itemnumber, sum(quantity) as quantity, sum(salesvalue) as salesvalue</span><br><span class="line">    -&gt; from demo.transactiondetails</span><br><span class="line">    -&gt; group by itemnumber</span><br><span class="line">    -&gt; order by itemnumber;</span><br><span class="line">Query OK, 2 rows affected (0.03 sec)</span><br><span class="line">Records: 2  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.tempsales;</span><br><span class="line">+------------+----------+------------+</span><br><span class="line">| itemnumber | quantity | salesvalue |</span><br><span class="line">+------------+----------+------------+</span><br><span class="line">|          1 |        6 |     495.73 |</span><br><span class="line">|          2 |       21 |      98.65 |</span><br><span class="line">+------------+----------+------------+</span><br></pre></td></tr></table></figure>
+
+<p>查询 <code>importhead</code> 进货数据，保存在临时表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.tempimport</span><br><span class="line">    -&gt; select b.itemnumber, sum(b.quantity) as quantity, sum(b.importvalue) as importvalue</span><br><span class="line">    -&gt; from demo.importhead a</span><br><span class="line">    -&gt; join demo.importdetails b</span><br><span class="line">    -&gt; on (a.listnumber = b.listnumber)</span><br><span class="line">    -&gt; group by b.itemnumber;</span><br><span class="line">Query OK, 3 rows affected (0.01 sec)</span><br><span class="line">Records: 3  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.tempimport;</span><br><span class="line">+------------+----------+-------------+</span><br><span class="line">| itemnumber | quantity | importvalue |</span><br><span class="line">+------------+----------+-------------+</span><br><span class="line">|          1 |        5 |         290 |</span><br><span class="line">|          2 |        5 |          15 |</span><br><span class="line">|          3 |        8 |          40 |</span><br><span class="line">+------------+----------+-------------+</span><br></pre></td></tr></table></figure>
+
+<p>计算返厂信息 <code>returndetails</code> ，并且保存到临时表中：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.tempreturn</span><br><span class="line">    -&gt; select b.itemnumber, sum(b.quantity) as quantity, sum(b.returnvalue) as returnvalue</span><br><span class="line">    -&gt; from demo.returnhead a</span><br><span class="line">    -&gt; join demo.returndetails b on (a.listnumber=b.listnumber)</span><br><span class="line">    -&gt; group by b.itemnumber;</span><br><span class="line">Query OK, 3 rows affected (0.01 sec)</span><br><span class="line">Records: 3  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.tempreturn;</span><br><span class="line">+------------+----------+-------------+</span><br><span class="line">| itemnumber | quantity | returnvalue |</span><br><span class="line">+------------+----------+-------------+</span><br><span class="line">|          1 |        2 |         115 |</span><br><span class="line">|          2 |        1 |           3 |</span><br><span class="line">|          3 |        1 |           5 |</span><br><span class="line">+------------+----------+-------------+</span><br></pre></td></tr></table></figure>
+
+<p>现在，就可以把单品的销售信息、进货信息和返厂信息汇总到一起了。</p>
+<p>引入商品信息表。因为商品信息表包含所有的商品，因此，把商品信息表放在左边，与其他的表进行左连接，就可以确保所有的商品都包含在结果集中。凡是不存在的数值，都设置为 0，然后再筛选一下，把销售、进货、返厂都是 0 的商品去掉，这样就能得到我们最终希望的查询结果：2020 年 12 月的商品销售数量、进货数量和返厂数量。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">select a.itemnumber, a.goodsname,</span><br><span class="line">ifnull(b.quantity, 0) as salesquantity,</span><br><span class="line">ifnull(c.quantity, 0) as importquantity,</span><br><span class="line">ifnull(d.quantity, 0) as returnquantity</span><br><span class="line">from demo.goodsmaster as a</span><br><span class="line">left join demo.tempsales as b on (a.itemnumber = b.itemnumber)</span><br><span class="line">left join demo.tempimport as c on (a.itemnumber = c.itemnumber)</span><br><span class="line">left join demo.tempreturn as d on (a.itemnumber = d.itemnumber)</span><br><span class="line">having salesquantity&gt;0 or importquantity&gt;0 or returnquantity&gt;0; -- 在结果集中剔除没有销售，没有进货，也没有返厂的商品</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">+------------+-----------+---------------+----------------+----------------+</span><br><span class="line">| itemnumber | goodsname | salesquantity | importquantity | returnquantity |</span><br><span class="line">+------------+-----------+---------------+----------------+----------------+</span><br><span class="line">|          1 | 书        |             6 |              5 |              2 |</span><br><span class="line">|          2 | 笔        |            21 |              5 |              1 |</span><br><span class="line">+------------+-----------+---------------+----------------+----------------+</span><br></pre></td></tr></table></figure>
+
+<p>总之，通过临时表，可以把一个复杂的问题拆分成很多个前后关联的步骤，把中间的运行结果存储起来，用于之后的查询。这样一来，就把面向集合的 SQL 查询变成了面向过程的编程模式，大大降低了难度。</p>
+<hr>
+<h3 id="内存临时表和磁盘临时表"><a href="#内存临时表和磁盘临时表" class="headerlink" title="内存临时表和磁盘临时表"></a>内存临时表和磁盘临时表</h3><p>由于采用的存储方式不同，临时表也可分为<strong>内存临时表</strong>和<strong>磁盘临时表</strong>，它们有着各自的优缺点。</p>
+<p>关于内存临时表，有一点需要注意的是，可以通过指定引擎类型（比如 engine&#x3D;memory），来告诉 MySQL 临时表存储在内存中。</p>
+<p>在磁盘上创建临时表时，只要不指定存储引擎，MySQL 会默认存储引擎是 InnoDB，并且把表存放在磁盘上。</p>
+<p>创建一个内存中的临时表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create tempory table demo.mytrans_memory</span><br><span class="line">-&gt; (</span><br><span class="line">-&gt; itemnumber int,</span><br><span class="line">-&gt; groupnumber int,</span><br><span class="line">-&gt; branchnumber int</span><br><span class="line">-&gt; ) engin = memory;  -- 临时表数据存在内存中</span><br><span class="line">Query OK, 0 rows affected (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>在磁盘上创建一个同样结构的临时表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.mytrans_disk</span><br><span class="line">-&gt; (</span><br><span class="line">-&gt; itemnumber int,</span><br><span class="line">-&gt; groupnumber int,</span><br><span class="line">-&gt; branchnumber int</span><br><span class="line">-&gt; );</span><br><span class="line">Query OK, 0 rows affected (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>向两张表里都插入同样数量的记录，然后再分别做一个查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select count(*) from demo.mytrans_memory;</span><br><span class="line">+----------+</span><br><span class="line">| count(*) |</span><br><span class="line">+----------+</span><br><span class="line">| 4355 |</span><br><span class="line">+----------+</span><br><span class="line">1 row in set (0.00 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select count(*) from demo.mytrans_disk;</span><br><span class="line">+----------+</span><br><span class="line">| count(*) |</span><br><span class="line">+----------+</span><br><span class="line">| 4355 |</span><br><span class="line">+----------+</span><br><span class="line">1 row in set (0.21 sec)</span><br></pre></td></tr></table></figure>
+
+<p>显然，内存中的临时表查询速度更快。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内存临时表</td>
+<td>查询速度快</td>
+<td>一旦断电，全部丢失，数据无法找回</td>
+</tr>
+<tr>
+<td>磁盘临时表</td>
+<td>数据不易丢失</td>
+<td>速度相对较慢</td>
+</tr>
+</tbody></table>
+<p>当然，临时表也有不足，比如会挤占空间。在使用临时表的时候，要从简化查询和挤占资源两个方面综合考虑，既不能过度加重系统的负担，同时又能够通过存储中间结果，最大限度地简化查询。</p>
+<hr>
+<p>需求：</p>
+<p>有这样的一个销售流水表，假设有多个门店，每个门店有多台收款机，每台收款机销售多种商品，请问如何查询每个门店、每台收款机的销售金额占所属门店的销售金额的比率呢？</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.task_sales;</span><br><span class="line">+--------------+---------------+------------+------------+</span><br><span class="line">| branchnumber | cashiernumber | itemnumber | salesvalue |</span><br><span class="line">+--------------+---------------+------------+------------+</span><br><span class="line">|            1 |             1 |          1 |         10 |</span><br><span class="line">|            1 |             2 |          3 |         20 |</span><br><span class="line">|            2 |             1 |          1 |         30 |</span><br><span class="line">|            2 |             2 |          2 |         40 |</span><br><span class="line">+--------------+---------------+------------+------------+</span><br></pre></td></tr></table></figure>
+
+<ol>
+<li><p>计算门店销售合计</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.temp_branch</span><br><span class="line">    -&gt; select branchnumber, sum(salesvalue) as salesvalue</span><br><span class="line">    -&gt; from demo.task_sales</span><br><span class="line">    -&gt; group by branchnumber;</span><br><span class="line">Query OK, 2 rows affected (0.01 sec)</span><br><span class="line">Records: 2  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.temp_branch;</span><br><span class="line">+--------------+------------+</span><br><span class="line">| branchnumber | salesvalue |</span><br><span class="line">+--------------+------------+</span><br><span class="line">|            1 |         30 |</span><br><span class="line">|            2 |         70 |</span><br><span class="line">+--------------+------------+</span><br></pre></td></tr></table></figure></li>
+<li><p>按照门店、收款机，计算合计</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create temporary table demo.temp_cashier</span><br><span class="line">    -&gt; select branchnumber, cashiernumber, sum(salesvalue) as salesvalue</span><br><span class="line">    -&gt; from demo.task_sales</span><br><span class="line">    -&gt; group by branchnumber, cashiernumber;</span><br><span class="line">Query OK, 4 rows affected (0.01 sec)</span><br><span class="line">Records: 4  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.temp_cashier;</span><br><span class="line">+--------------+---------------+------------+</span><br><span class="line">| branchnumber | cashiernumber | salesvalue |</span><br><span class="line">+--------------+---------------+------------+</span><br><span class="line">|            1 |             1 |         10 |</span><br><span class="line">|            1 |             2 |         20 |</span><br><span class="line">|            2 |             1 |         30 |</span><br><span class="line">|            2 |             2 |         40 |</span><br><span class="line">+--------------+---------------+------------+</span><br></pre></td></tr></table></figure></li>
+<li><p>按照门店、收款机的销售占比</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select a.branchnumber, a.cashiernumber, a.salesvalue/b.salesvalue</span><br><span class="line">    -&gt; from demo.temp_cashier as a, demo.temp_branch as b</span><br><span class="line">    -&gt; where (a.branchnumber = b.branchnumber)</span><br><span class="line">    -&gt; order by a.branchnumber, a.cashiernumber;</span><br><span class="line">+--------------+---------------+---------------------------+</span><br><span class="line">| branchnumber | cashiernumber | a.salesvalue/b.salesvalue |</span><br><span class="line">+--------------+---------------+---------------------------+</span><br><span class="line">|            1 |             1 |                    0.3333 |</span><br><span class="line">|            1 |             2 |                    0.6667 |</span><br><span class="line">|            2 |             1 |                    0.4286 |</span><br><span class="line">|            2 |             2 |                    0.5714 |</span><br><span class="line">+--------------+---------------+---------------------------+</span><br><span class="line">4 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/03/19/55f4bf3d/" rel="prev" title="MySQL必知必会12：事务-确保关联操作执行">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会12：事务-确保关联操作执行
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/04/17/1f609755/" rel="next" title="leetcode: SQL入门">
+                  leetcode: SQL入门 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="字符串、向量和数组">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2021/05/01/4f95b6f1/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="字符串、向量和数组">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2021-05-01T15:41:17.000Z">
+<meta property="article:modified_time" content="2021-05-01T15:41:17.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="notes">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2021/05/01/4f95b6f1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2021/05/01/4f95b6f1/","path":"posts/2021/05/01/4f95b6f1/","title":"《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4%E7%9A%84-using-%E5%A3%B0%E6%98%8E"><span class="nav-text">命名空间的 using 声明</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E5%BA%93%E7%B1%BB%E5%9E%8Bstring"><span class="nav-text">标准库类型string</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%88%9D%E5%A7%8B%E5%8C%96string%E5%AF%B9%E8%B1%A1"><span class="nav-text">定义和初始化string对象</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#string%E5%AF%B9%E8%B1%A1%E4%B8%8A%E7%9A%84%E6%93%8D%E4%BD%9C"><span class="nav-text">string对象上的操作</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%AD%97%E9%9D%A2%E5%80%BC%E5%92%8Cstring%E5%AF%B9%E8%B1%A1%E7%9B%B8%E5%8A%A0"><span class="nav-text">字面值和string对象相加</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%A4%84%E7%90%86string%E5%AF%B9%E8%B1%A1%E4%B8%AD%E7%9A%84%E5%AD%97%E7%AC%A6"><span class="nav-text">处理string对象中的字符</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E5%BA%93%E7%B1%BB%E5%9E%8Bvector"><span class="nav-text">标准库类型vector</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%AE%9A%E4%B9%89%E5%92%8C%E5%88%9D%E5%A7%8B%E5%8C%96vector%E5%AF%B9%E8%B1%A1"><span class="nav-text">定义和初始化vector对象</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%90%91vector%E5%AF%B9%E8%B1%A1%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%85%83%E7%B4%A0%E7%AD%89%E6%93%8D%E4%BD%9C"><span class="nav-text">向vector对象中添加元素等操作</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8"><span class="nav-text">迭代器</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E8%BF%AD%E4%BB%A3%E5%99%A8"><span class="nav-text">使用迭代器</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8%E8%BF%90%E7%AE%97"><span class="nav-text">迭代器运算</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E7%BB%84"><span class="nav-text">数组</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%A4%8D%E6%9D%82%E7%9A%84%E6%95%B0%E7%BB%84%E5%A3%B0%E6%98%8E"><span class="nav-text">复杂的数组声明</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E8%AE%BF%E9%97%AE%E6%95%B0%E7%BB%84%E5%85%83%E7%B4%A0"><span class="nav-text">访问数组元素</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8C%87%E9%92%88%E5%92%8C%E6%95%B0%E7%BB%84"><span class="nav-text">指针和数组</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E5%BA%93%E5%87%BD%E6%95%B0-begin-%E5%92%8C-end"><span class="nav-text">标准库函数 begin 和 end</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8C%87%E9%92%88%E8%BF%90%E7%AE%97"><span class="nav-text">指针运算</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#C%E6%A0%87%E5%87%86String%E5%87%BD%E6%95%B0"><span class="nav-text">C标准String函数</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%AF%94%E8%BE%83%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="nav-text">比较字符串</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%95%B0%E7%BB%84%E5%88%9D%E5%A7%8B%E5%8C%96-vector-%E5%AF%B9%E8%B1%A1"><span class="nav-text">使用数组初始化 vector 对象</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84"><span class="nav-text">多维数组</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4-for%E8%AF%AD%E5%8F%A5%E5%A4%84%E7%90%86%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84"><span class="nav-text">使用范围 for语句处理多维数组</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8C%87%E9%92%88%E5%92%8C%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84"><span class="nav-text">指针和多维数组</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-text">小结</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2020/01/18/61287/" rel="bookmark">
+        <time class="popular-posts-time">2020-01-18</time>
+        <br>
+      流畅的Python：序列的修改、散列和切片
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2021/05/03/253e1df0/" rel="bookmark">
+        <time class="popular-posts-time">2021-05-03</time>
+        <br>
+      《C++ Primer》(第5版) Chapter04-Expressions
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2018/08/15/54133/" rel="bookmark">
+        <time class="popular-posts-time">2018-08-15</time>
+        <br>
+      Python3 range()
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2021/05/01/4f95b6f1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays | Magnolia's Blog">
+      <meta itemprop="description" content="字符串、向量和数组">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-05-01 23:41:17" itemprop="dateCreated datePublished" datetime="2021-05-01T23:41:17+08:00">2021-05-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>17k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>29 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">字符串、向量和数组</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本章：字符串、向量和数组</p>
+<h4 id="命名空间的-using-声明"><a href="#命名空间的-using-声明" class="headerlink" title="命名空间的 using 声明"></a>命名空间的 using 声明</h4><ul>
+<li>每个名字都需要独立的using声明。使用某个命名空间：例如 <code>using std::cin</code>表示使用命名空间<code>std</code>中的名字<code>cin</code>。</li>
+<li>头文件中不应该包含<code>using</code>声明。这样使用了该头文件的源码也会使用这个声明，会带来风险。</li>
+</ul>
+<h4 id="标准库类型string"><a href="#标准库类型string" class="headerlink" title="标准库类型string"></a>标准库类型string</h4><ul>
+<li><p>标准库类型<code>string</code>表示可变长的字符序列。</p>
+</li>
+<li><p>代码</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;string&gt;</span><br><span class="line">#include &lt;iostream&gt;</span><br><span class="line">using std::string;</span><br><span class="line">using std::cin;</span><br><span class="line">using std::cout;</span><br></pre></td></tr></table></figure></li>
+<li><p><strong>string对象</strong>：注意，不同于字符串字面值。</p>
+</li>
+</ul>
+<hr>
+<h5 id="定义和初始化string对象"><a href="#定义和初始化string对象" class="headerlink" title="定义和初始化string对象"></a>定义和初始化string对象</h5><p>初始化<code>string</code>对象的方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>string s1</code></td>
+<td>默认初始化，<code>s1</code>是个空字符串</td>
+</tr>
+<tr>
+<td><code>string s2(s1)</code></td>
+<td><code>s2</code>是<code>s1</code>的副本</td>
+</tr>
+<tr>
+<td><code>string s2 = s1</code></td>
+<td>等价于<code>s2(s1)</code>，<code>s2</code>是<code>s1</code>的副本</td>
+</tr>
+<tr>
+<td><code>string s3(&quot;value&quot;)</code></td>
+<td><code>s3</code>是字面值“value”的副本，除了字面值最后的那个空字符外</td>
+</tr>
+<tr>
+<td><code>string s3 = &quot;value&quot;</code></td>
+<td>等价于<code>s3(&quot;value&quot;)</code>，<code>s3</code>是字面值”value”的副本</td>
+</tr>
+<tr>
+<td><code>string s4(n, &#39;c&#39;)</code></td>
+<td>把<code>s4</code>初始化为由连续<code>n</code>个字符<code>c</code>组成的串</td>
+</tr>
+</tbody></table>
+<ul>
+<li>拷贝初始化（copy initialization）：使用等号<code>=</code>将一个已有的对象拷贝到正在创建的对象。</li>
+<li>直接初始化（direct initialization）：通过括号给对象赋值。</li>
+</ul>
+<hr>
+<h5 id="string对象上的操作"><a href="#string对象上的操作" class="headerlink" title="string对象上的操作"></a>string对象上的操作</h5><p><code>string</code>的操作：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>os &lt;&lt; s</code></td>
+<td>将<code>s</code>写到输出流<code>os</code>当中，返回<code>os</code></td>
+</tr>
+<tr>
+<td><code>is &gt;&gt; s</code></td>
+<td>从<code>is</code>中读取字符串赋给<code>s</code>，字符串以空白分割，返回<code>is</code></td>
+</tr>
+<tr>
+<td><code>getline(is, s)</code></td>
+<td>从<code>is</code>中读取一行赋给<code>s</code>，返回<code>is</code></td>
+</tr>
+<tr>
+<td><code>s.empty()</code></td>
+<td><code>s</code>为空返回<code>true</code>，否则返回<code>false</code></td>
+</tr>
+<tr>
+<td><code>s.size()</code></td>
+<td>返回<code>s</code>中字符的个数</td>
+</tr>
+<tr>
+<td><code>s[n]</code></td>
+<td>返回<code>s</code>中第<code>n</code>个字符的引用，位置<code>n</code>从0计起</td>
+</tr>
+<tr>
+<td><code>s1+s2</code></td>
+<td>返回<code>s1</code>和<code>s2</code>连接后的结果</td>
+</tr>
+<tr>
+<td><code>s1=s2</code></td>
+<td>用<code>s2</code>的副本代替<code>s1</code>中原来的字符</td>
+</tr>
+<tr>
+<td><code>s1==s2</code></td>
+<td>如果<code>s1</code>和<code>s2</code>中所含的字符完全一样，则它们相等；<code>string</code>对象的相等性判断对字母的大小写敏感</td>
+</tr>
+<tr>
+<td><code>s1!=s2</code></td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+<td>利用字符在字典中的顺序进行比较，且对字母的大小写敏感</td>
+</tr>
+</tbody></table>
+<ul>
+<li>string io：<ul>
+<li>执行读操作<code>&gt;&gt;</code>：忽略掉开头的空白（包括空格、换行符和制表符）并从第一个真正的字符开始，直到遇到下一处<strong>空白</strong>为止。</li>
+<li><code>getline</code>：string 对象会从输入流中读取字符（包括空白符），直到遇见<strong>换行符</strong>为止。</li>
+</ul>
+</li>
+<li>字符串字面值和 string 是不同的类型。</li>
+</ul>
+<p>代码示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">// 读取未知数量的string对象</span><br><span class="line">int main() &#123;</span><br><span class="line">    string word;</span><br><span class="line">    while (cin &gt;&gt; word) &#123;</span><br><span class="line">        cout &lt;&lt; word &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">// 使用getline读取一整行</span><br><span class="line">int main() &#123;</span><br><span class="line">    string line;</span><br><span class="line">    while (getline(cin, line)) &#123;</span><br><span class="line">        if (!line.empty()) &#123; cout &lt;&lt; line &lt;&lt; endl; &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125; // 触发getline函数返回的那个换行符实际上被丢弃掉了，得到的string对象中并不包含该换行符。</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="字面值和string对象相加"><a href="#字面值和string对象相加" class="headerlink" title="字面值和string对象相加"></a>字面值和string对象相加</h5><p>标准库允许把<strong>字符字面值</strong>和<strong>字符串字面值</strong>转换成 <strong>string对象</strong>，所以在需要string对象的地方就可以使用这两种字面值来替代。<br> 当把 string 对象和字符字面值及字符串字面值混在一条语句中使用时，必须确保每个加法运算符（+）的两侧的运算对象至少有一个是 string。涉及连续加法的，最初运算的两个对象至少有一个是 string。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;string&gt;</span><br><span class="line">#include &lt;iostream&gt;</span><br><span class="line">using std::string;</span><br><span class="line">using std::cin;</span><br><span class="line">using std::cout;</span><br><span class="line">using std::endl;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    string s1 = &quot;hello&quot;;</span><br><span class="line">    string s2 = &quot;world&quot;;</span><br><span class="line">    string s3 = s1 + &quot;, &quot; + s2 + &quot;\n&quot;;</span><br><span class="line"></span><br><span class="line">    string s4 = s1 + &quot;, &quot;;  // 把一个string对象和一个字面值相加</span><br><span class="line">//    string s5 = &quot;hello&quot; + &quot;, &quot;;  两个运算符都不是string</span><br><span class="line">// Invalid operands to binary expression (&#x27;const char [6]&#x27; and &#x27;const char [3]&#x27;)</span><br><span class="line"></span><br><span class="line">    string s6 = s1 + &quot;hello&quot; + &quot;, &quot;;  // 每个加法运算否有一个运算对象是string</span><br><span class="line">//    string s7 = &quot;hello&quot; + &quot;, &quot; + s1;  // 字面量不能直接相加</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="处理string对象中的字符"><a href="#处理string对象中的字符" class="headerlink" title="处理string对象中的字符"></a>处理string对象中的字符</h5><p><strong>ctype.h vs. cctype</strong>：C++修改了c的标准库，名称为去掉<code>.h</code>，前面加<code>c</code>。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>isalnum(c)</code></td>
+<td>当<code>c</code>是字母或数字时为真</td>
+</tr>
+<tr>
+<td><code>isalpha(c)</code></td>
+<td>当<code>c</code>是字母时为真</td>
+</tr>
+<tr>
+<td><code>iscntrl(c)</code></td>
+<td>当<code>c</code>是控制字符时为真</td>
+</tr>
+<tr>
+<td><code>isdigit(c)</code></td>
+<td>当<code>c</code>是数字时为真</td>
+</tr>
+<tr>
+<td><code>isgraph(c)</code></td>
+<td>当<code>c</code>不是空格但可以打印时为真</td>
+</tr>
+<tr>
+<td><code>islower(c)</code></td>
+<td>当<code>c</code>是小写字母时为真</td>
+</tr>
+<tr>
+<td><code>isprint(c)</code></td>
+<td>当<code>c</code>是可打印字符时为真</td>
+</tr>
+<tr>
+<td><code>ispunct(c)</code></td>
+<td>当<code>c</code>是标点符号时为真</td>
+</tr>
+<tr>
+<td><code>isspace(c)</code></td>
+<td>当<code>c</code>是空白时为真（空格、横向制表符、纵向制表符、回车符、换行符、进纸符）</td>
+</tr>
+<tr>
+<td><code>isupper(c)</code></td>
+<td>当<code>c</code>是大写字母时为真</td>
+</tr>
+<tr>
+<td><code>isxdigit(c)</code></td>
+<td>当<code>c</code>是十六进制数字时为真</td>
+</tr>
+<tr>
+<td><code>tolower(c)</code></td>
+<td>当<code>c</code>是大写字母，输出对应的小写字母；否则原样输出<code>c</code></td>
+</tr>
+<tr>
+<td><code>toupper(c)</code></td>
+<td>当<code>c</code>是小写字母，输出对应的大写字母；否则原样输出<code>c</code></td>
+</tr>
+</tbody></table>
+<p>遍历字符串：使用<strong>范围for</strong>（range for）语句： <code>for (auto c: str)</code>，或者 <code>for (auto &amp;c: str)</code>使用引用直接改变字符串中的字符。 （C++11）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str(&quot;some string&quot;);</span><br><span class="line">    for (auto c:str) &#123;</span><br><span class="line">        cout &lt;&lt; c &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str(&quot;some string, hello!!&quot;);</span><br><span class="line">    decltype(str.size()) punct_cnt = 0;</span><br><span class="line">    for (auto c:str) &#123;</span><br><span class="line">        if (ispunct(c)) &#123;</span><br><span class="line">            ++punct_cnt;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; punct_cnt &lt;&lt; &quot; punctuation characters in &quot; &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>如果想要改变 string 对象中字符的值，必须把循环变量定义成引用类型。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str(&quot;some string, hello!!&quot;);</span><br><span class="line">    decltype(str.size()) punct_cnt = 0;</span><br><span class="line">    for (auto &amp;c:str) &#123;</span><br><span class="line">        c = toupper(c);</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>只处理一部分字符</p>
+<p>下标运算符（[ ]）接收的输入参数是 string：：size_type 类型的值，表示要访问的字符的位置，返回值是该位置上字符的引用。string 对象的下标必须大于等于0而小于 s.size（）。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str(&quot;some string.&quot;);</span><br><span class="line">    if (!str.empty()) &#123;</span><br><span class="line">        str[0] = toupper(str[0]);</span><br><span class="line">        cout &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>使用下标进行迭代</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">  	// 把str的第一个词改成大写形式</span><br><span class="line">    string str(&quot;some string, hello!!&quot;);</span><br><span class="line">    for (decltype(str.size()) index = 0; index != str.size() &amp;&amp; !isspace(str[index]); ++index)</span><br><span class="line">        str[index] = toupper(str[index]);</span><br><span class="line">    cout &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>使用下标执行随机访问</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    const string str(&quot;0123456789ABCDEF&quot;);</span><br><span class="line">    cout &lt;&lt; &quot;Enter a serial of numbers between 0 and 15 separated by spaces:&quot; &lt;&lt; endl;</span><br><span class="line">    string result;</span><br><span class="line">    string::size_type n;</span><br><span class="line">    while (cin &gt;&gt; n) &#123;</span><br><span class="line">        if (n &lt; str.size()) &#123;</span><br><span class="line">            result += str[n];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; result &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="标准库类型vector"><a href="#标准库类型vector" class="headerlink" title="标准库类型vector"></a>标准库类型vector</h4><p>标准库类型 vector 表示对象的集合，其中所有对象的类型都相同。集合中的每个对象都有一个与之对应的索引，索引用于访问对象。vector “容纳着”其他对象，所以它也常被称作容器（container）。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;vector&gt;</span><br><span class="line">using std::vector;</span><br></pre></td></tr></table></figure>
+
+<p>vector 是模板而非类型，由 vector 生成的类型必须包含 vector 中元素的类型，例如 <code>vector&lt;int&gt;</code>。</p>
+<hr>
+<h5 id="定义和初始化vector对象"><a href="#定义和初始化vector对象" class="headerlink" title="定义和初始化vector对象"></a>定义和初始化vector对象</h5><p>初始化<code>vector</code>对象的方法</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>vector&lt;T&gt; v1</code></td>
+<td><code>v1</code>是一个空<code>vector</code>，它潜在的元素是<code>T</code>类型的，执行默认初始化</td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v2(v1)</code></td>
+<td><code>v2</code>中包含有<code>v1</code>所有元素的副本</td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v2 = v1</code></td>
+<td>等价于<code>v2(v1)</code>，<code>v2</code>中包含<code>v1</code>所有元素的副本</td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v3(n, val)</code></td>
+<td><code>v3</code>包含了n个重复的元素，每个元素的值都是<code>val</code></td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v4(n)</code></td>
+<td><code>v4</code>包含了n个重复地执行了值初始化的对象</td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v5&#123;a, b, c...&#125;</code></td>
+<td><code>v5</code>包含了初始值个数的元素，每个元素被赋予相应的初始值</td>
+</tr>
+<tr>
+<td><code>vector&lt;T&gt; v5=&#123;a, b, c...&#125;</code></td>
+<td>等价于<code>v5&#123;a, b, c...&#125;</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><p>拷贝</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    vector&lt;int&gt; iv;   // 初试状态为空</span><br><span class="line">    vector&lt;int&gt; iv2(iv);   // 把iv的元素拷贝给iv2</span><br><span class="line">    vector&lt;int&gt; iv3 = iv2;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+<li><p>列表初始化： <code>vector&lt;string&gt; v&#123;&quot;a&quot;, &quot;an&quot;, &quot;the&quot;&#125;;</code> （C++11）</p>
+</li>
+<li><p>创建指定数量的元素</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; ivec(10, -1);  // 10个int类型的元素，每个都被初始化为-1</span><br><span class="line">vector&lt;string&gt; svec(10, &quot;hi&quot;);  // 10个string类型的元素，每个都被初始化为“hi”</span><br></pre></td></tr></table></figure></li>
+<li><p>值初始化</p>
+<p>可以只提供 vector 对象容纳的元素数量而不用略去初始值。此时库会创建一个值初始化的元素初值，并把它赋给容器中的所有元素。这个初值由 vector 对象中元素的类型决定。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; ivec(10);   // 10个元素都初始化为0</span><br><span class="line">vector&lt;string&gt; svec(10); // 10个元素都是空string对象</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>括号区分列表初始值还是元素数量：</p>
+<ul>
+<li><p>圆括号，提供的值是用来构造 vector 对象的</p>
+</li>
+<li><p>花括号，列表初始化的 vector 对象</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; v1(10); // v1有10个元素，每个的值都是0</span><br><span class="line">vector&lt;int&gt; v2&#123;10&#125;; // v2有1个元素，该元素是10</span><br><span class="line">vector&lt;int&gt; v3(10, 1); // v3有10个元素，每个值都是1</span><br><span class="line">vector&lt;int&gt; v4&#123;10, 1&#125;; // v4有2个元素，值分别是10和1</span><br></pre></td></tr></table></figure></li>
+<li><p>如果初始化时使用了花括号但是值又不能用来列表初始化，那使用值来构造 vector 对象</p>
+<p>列表初始化 vector 对象，花括号里的值必须与元素类型相同。不能用int初始化string对象，所以v7和v8提供的值不能作为元素的初始值，编译器尝试用默认值初始化vector对象。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;string&gt; v5&#123;&quot;hi&quot;&#125;; // v5有一个元素，列表初始化</span><br><span class="line">vector&lt;string&gt; v6(&quot;hi&quot;); // 错误，不能使用字符串字面值构建vector对象</span><br><span class="line">vector&lt;string&gt; v7&#123;10&#125;;  // v7有10个默认初始化的元素</span><br><span class="line">vector&lt;string&gt; v8&#123;10, &quot;hi&quot;&#125;; // v8有10个值为“hi”的元素</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>测试：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;vector&lt;int&gt;&gt; ivec;         // 在C++11当中合法</span><br><span class="line">vector&lt;string&gt; svec = ivec;       // 不合法，类型不一样</span><br><span class="line">vector&lt;string&gt; svec(10, &quot;null&quot;);  // 合法</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; v1;         // size:0,  no values.</span><br><span class="line">vector&lt;int&gt; v2(10);     // size:10, value:0</span><br><span class="line">vector&lt;int&gt; v3(10, 42); // size:10, value:42</span><br><span class="line">vector&lt;int&gt; v4&#123; 10 &#125;;     // size:1,  value:10</span><br><span class="line">vector&lt;int&gt; v5&#123; 10, 42 &#125;; // size:2,  value:10, 42</span><br><span class="line">vector&lt;string&gt; v6&#123; 10 &#125;;  // size:10, value:&quot;&quot;</span><br><span class="line">vector&lt;string&gt; v7&#123; 10, &quot;hi&quot; &#125;;  // size:10, value:&quot;hi&quot;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="向vector对象中添加元素等操作"><a href="#向vector对象中添加元素等操作" class="headerlink" title="向vector对象中添加元素等操作"></a>向vector对象中添加元素等操作</h5><p>高效快速地添加元素：先定义一个空的 vector 对象，再在运行时向其中添加具体值。</p>
+<p><code>v.push_back(e)</code> 在尾部增加元素。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;vector&gt;</span><br><span class="line"></span><br><span class="line">using namespace std;</span><br><span class="line">using std::vector;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    vector&lt;int&gt; v;</span><br><span class="line">    for (int i = 0; i &lt; 100; ++i) &#123;</span><br><span class="line">        v.push_back(i);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    string word;</span><br><span class="line">    vector&lt;string&gt; text;</span><br><span class="line">    while (cin &gt;&gt; word) &#123;</span><br><span class="line">        text.push_back(word);</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>vector</code>支持的操作：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v.emtpy()</code></td>
+<td>如果<code>v</code>不含有任何元素，返回真；否则返回假</td>
+</tr>
+<tr>
+<td><code>v.size()</code></td>
+<td>返回<code>v</code>中元素的个数</td>
+</tr>
+<tr>
+<td><code>v.push_back(t)</code></td>
+<td>向<code>v</code>的尾端添加一个值为<code>t</code>的元素</td>
+</tr>
+<tr>
+<td><code>v[n]</code></td>
+<td>返回<code>v</code>中第<code>n</code>个位置上元素的<strong>引用</strong></td>
+</tr>
+<tr>
+<td><code>v1 = v2</code></td>
+<td>用<code>v2</code>中的元素拷贝替换<code>v1</code>中的元素</td>
+</tr>
+<tr>
+<td><code>v1 = &#123;a,b,c...&#125;</code></td>
+<td>用列表中元素的拷贝替换<code>v1</code>中的元素</td>
+</tr>
+<tr>
+<td><code>v1 == v2</code></td>
+<td><code>v1</code>和<code>v2</code>相等当且仅当它们的元素数量相同且对应位置的元素值都相同</td>
+</tr>
+<tr>
+<td><code>v1 != v2</code></td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>&lt;</code>,<code>&lt;=</code>,<code>&gt;</code>, <code>&gt;=</code></td>
+<td>以字典顺序进行比较</td>
+</tr>
+</tbody></table>
+<ul>
+<li><p>范围<code>for</code>语句内不应该改变其遍历序列的大小。</p>
+</li>
+<li><p><code>vector</code>对象（以及<code>string</code>对象）的下标运算符，只能对确知已存在的元素执行下标操作，不能用于添加元素。</p>
+</li>
+<li><p>举例</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;  // for处理vector对象中的所有元素</span><br><span class="line">    vector&lt;int&gt; v&#123;1, 2, 3, 4, 5, 6, 7, 8, 9&#125;;</span><br><span class="line">    for (auto &amp;i :v) &#123;</span><br><span class="line">        i *= i;</span><br><span class="line">    &#125;</span><br><span class="line">    for (auto i:v) &#123;</span><br><span class="line">        cout &lt;&lt; i &lt;&lt; &quot; &quot;;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; v[8] &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+</ul>
+<hr>
+<h4 id="迭代器"><a href="#迭代器" class="headerlink" title="迭代器"></a>迭代器</h4><ul>
+<li>所有标准库容器都可以使用迭代器。</li>
+<li>类似于指针类型，迭代器也提供了对对象的间接访问。</li>
+</ul>
+<hr>
+<h5 id="使用迭代器"><a href="#使用迭代器" class="headerlink" title="使用迭代器"></a>使用迭代器</h5><ul>
+<li><code>vector&lt;int&gt;::iterator iter</code>。</li>
+<li><code>auto b = v.begin();</code>返回指向第一个元素的迭代器。</li>
+<li><code>auto e = v.end();</code>返回指向最后一个元素的下一个的迭代器。</li>
+<li>如果容器为空， <code>begin()</code>和 <code>end()</code>返回的是同一个迭代器，都是尾后迭代器。</li>
+<li>使用解引用符<code>*</code>访问迭代器指向的元素。</li>
+<li>养成使用迭代器和<code>!=</code>的习惯（泛型编程）。</li>
+<li><strong>容器</strong>：可以包含其他对象；但所有的对象必须类型相同。</li>
+<li><strong>迭代器（iterator）</strong>：每种标准容器都有自己的迭代器。<code>C++</code>倾向于用迭代器而不是下标遍历元素。</li>
+<li><strong>const_iterator</strong>：只能读取容器内元素不能改变。</li>
+<li><strong>箭头运算符</strong>： 解引用 + 成员访问，<code>it-&gt;mem</code>等价于 <code>(*it).mem</code></li>
+<li><strong>谨记</strong>：但凡是使用了迭代器的循环体，都不要向迭代器所属的容器添加元素。</li>
+</ul>
+<p>标准容器迭代器的运算符:</p>
+<table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>*iter</code></td>
+<td>返回迭代器<code>iter</code>所指向的<strong>元素的引用</strong></td>
+</tr>
+<tr>
+<td><code>iter-&gt;mem</code></td>
+<td>等价于<code>(*iter).mem</code></td>
+</tr>
+<tr>
+<td><code>++iter</code></td>
+<td>令<code>iter</code>指示容器中的下一个元素</td>
+</tr>
+<tr>
+<td><code>--iter</code></td>
+<td>令<code>iter</code>指示容器中的上一个元素</td>
+</tr>
+<tr>
+<td><code>iter1 == iter2</code></td>
+<td>判断两个迭代器是否相等</td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str(&quot;some thing&quot;);</span><br><span class="line">    if (str.begin() != str.end()) &#123;</span><br><span class="line">        auto it = str.begin();   // 声明了一个迭代器变量it</span><br><span class="line">        *it = toupper(*it);</span><br><span class="line">        cout &lt;&lt; *it &lt;&lt; endl;</span><br><span class="line">        cout &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    for (auto it = str.begin(); it != str.end() &amp;&amp; !isspace(*it); ++it) &#123;</span><br><span class="line">        *it = toupper(*it);</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; str &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>从其他语言转C++后，会对for循环中使用！&#x3D;而非&lt;进行判断有点儿奇怪，C++程序员习惯性地使用！&#x3D;，原因同更愿意使用迭代器而非下标的原因一样：这种编程风格在标准库提供的所有容器上都有效。只有 string 和 vector 等一些标准库类型有下标运算符，而并非全都如此。与之类似，所有标准库容器的迭代器都定义了&#x3D;&#x3D;和！&#x3D;，但是它们中的大多数都没有定义&lt;运算符。因此，只要养成使用迭代器和！&#x3D;的习惯，就不用太在意用的到底是哪种容器类型。</p>
+<p>拥有迭代器的标准库类型使用 iterator 和 const_iterator 来表示迭代器的类型：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;vector&gt;</span><br><span class="line">using std::vector;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    vector&lt;int&gt;::iterator it;  // it能读写vector&lt;int&gt;的元素</span><br><span class="line">    string::iterator it2;   // it能读写string对象中的字符</span><br><span class="line"></span><br><span class="line">    vector&lt;int&gt;::const_iterator it3;    // it3只能读元素，不能写元素</span><br><span class="line">    string::const_iterator it4;     // it4只能读字符，不能写字符</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    const vector&lt;string&gt; str&#123;&quot;some thing&quot;, &quot;two&quot;, &quot;&quot;, &quot;three&quot;&#125;;</span><br><span class="line">    for (auto it = str.cbegin(); it != str.cend() &amp;&amp; !it-&gt;empty(); ++it) &#123;</span><br><span class="line">        cout &lt;&lt; *it &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="迭代器运算"><a href="#迭代器运算" class="headerlink" title="迭代器运算"></a>迭代器运算</h5><p><code>vector</code>和<code>string</code>迭代器支持的运算：</p>
+<table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iter + n</code></td>
+<td>迭代器加上一个整数值仍得到一个迭代器，迭代器指示的新位置和原来相比向前移动了若干个元素。结果迭代器或者指示容器内的一个元素，或者指示容器尾元素的下一位置。</td>
+</tr>
+<tr>
+<td><code>iter - n</code></td>
+<td>迭代器减去一个整数值仍得到一个迭代器，迭代器指示的新位置比原来向后移动了若干个元素。结果迭代器或者指向容器内的一个元素，或者指示容器尾元素的下一位置。</td>
+</tr>
+<tr>
+<td><code>iter1 += n</code></td>
+<td>迭代器加法的复合赋值语句，将<code>iter1</code>加n的结果赋给<code>iter1</code></td>
+</tr>
+<tr>
+<td><code>iter1 -= n</code></td>
+<td>迭代器减法的复合赋值语句，将<code>iter2</code>减n的加过赋给<code>iter1</code></td>
+</tr>
+<tr>
+<td><code>iter1 - iter2</code></td>
+<td>两个迭代器相减的结果是它们之间的距离，也就是说，将运算符右侧的迭代器向前移动差值个元素后得到左侧的迭代器。参与运算的两个迭代器必须指向的是同一个容器中的元素或者尾元素的下一位置。</td>
+</tr>
+<tr>
+<td><code>&gt;</code>、<code>&gt;=</code>、<code>&lt;</code>、<code>&lt;=</code></td>
+<td>迭代器的关系运算符，如果某迭代器</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>difference_type</strong>：保证足够大以存储任何两个迭代器对象间的距离，可正可负。</li>
+</ul>
+<hr>
+<h4 id="数组"><a href="#数组" class="headerlink" title="数组"></a>数组</h4><p>数组是一种类似于标准库类型 vector 的数据结构，也是存放类型相同的对象的容器，这些对象本身没有名字，需要通过其所在位置访问，数组的大小固定。</p>
+<p>数组是一种复合类型，数组的声明形如a[d]，其中a是数组的名字，d是数组的维度，维度必须是一个常量表达式。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">constexpr unsigned sz = 10;</span><br><span class="line">int arr[10];  // 含10个证书的数组</span><br><span class="line">int *parr[sz];	// 含10个整型指正的数组</span><br></pre></td></tr></table></figure>
+
+<p>定义数组的时候必须指定数组的类型，不允许用 auto 由初始值的列表推断类型。和 vector 一样，数组的元素应为对象，不存在引用的数组。</p>
+<p>显式初始化数组元素：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">constexpr unsigned sz = 3;</span><br><span class="line">int a1[sz] = &#123;1, 2, 3&#125;;</span><br><span class="line">int a2[] = &#123;1, 2, 3&#125;;</span><br><span class="line">int a3[5] = &#123;1, 2, 3&#125;;</span><br><span class="line">string a4[3] = &#123;&quot;one&quot;, &quot;two&quot;&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>字符串字面值对数组初始化：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">char a1[] = &#123;&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;&#125;;</span><br><span class="line">char a2[] = &#123;&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;\0&#x27;&#125;;  // a2,a3的维度都是4，a1维度为3</span><br><span class="line">char a3[] = &quot;abc&quot;;</span><br></pre></td></tr></table></figure>
+
+<p>数组的内容不能被拷贝给其他数组作为其初始值，也不能用数组为其他数组赋值。</p>
+<p>测试：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">// 假设txt_size是一个无参函数，它的返回值是int。</span><br><span class="line">unsigned buf_size = 1024;</span><br><span class="line">(a) int ia[buf_size];   // 非法，维度必须是一个常量表达式。</span><br><span class="line">(b) int ia[4 * 7 - 14];	 // 合法。</span><br><span class="line">(c) int ia[txt_size()];	 // 非法。txt_size() 的值必须要到运行时才能得到。</span><br><span class="line">(d) char st[11] = &quot;fundamental&quot;;  // 非法。数组的大小应该是12。</span><br><span class="line"></span><br><span class="line">string sa[10];</span><br><span class="line">int ia[10];</span><br><span class="line">int main() &#123;</span><br><span class="line">	string sa2[10];</span><br><span class="line">	int ia2[10];</span><br><span class="line">&#125;</span><br><span class="line">// 数组的元素会被默认初始化。</span><br><span class="line">// sa的元素值全部为空字符串，ia 的元素值全部为0。</span><br><span class="line">// sa2的元素值全部为空字符串，ia2的元素值全部未定义。</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="复杂的数组声明"><a href="#复杂的数组声明" class="headerlink" title="复杂的数组声明"></a>复杂的数组声明</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">int *ptrs[10]; // ptrs是含有10个整型指针的数组</span><br><span class="line">int (*Parray)[10] = &amp;arr;  // Parray指向一个含有10个整数的数组</span><br><span class="line">int (&amp;arrRef)[10] = arr;  // arrRef引用一个含有10个整数的数组</span><br><span class="line">int *(&amp;arry)[10] = ptrs;  // arry是数组的引用，该数组含有10个指针</span><br></pre></td></tr></table></figure>
+
+<p>默认情况下，类型修饰符从右向左依次绑定。对于 ptrs 来说，从右向左理解比较简单：首先定义的是一个大小为10的数组，它的名字是 ptrs，然后数组中存放的是指向 int 的指针。</p>
+<p>对于 Parray，由内向外的顺序可以更好地理解 Parray 的含义：首先是圆括号括起来的部分，＊Parray 意味着 Parray 是个指针，接下来观察右边，可知道 Parray 是个指向大小为10的数组的指针，最后观察左边，知道数组中的元素是 int，于是最终的含义：Parray 是一个指针，它指向一个 int 数组，数组中包含10个元素。同理，（&amp;arrRef）表示 arrRef 是一个引用，它引用的对象是一个大小为10的数组，数组中元素的类型是 int。</p>
+<p>对于 arry，由内向外的顺序阅读，首先 arry 是一个引用，然后观察右边，arry 引用的对象是一个大小为10的数组，最后观察左边，数组的元素类型是指向 int 指针。这样，arry 就是一个含有10个 int 型指针的数组的引用。</p>
+<p>小结：<strong>理解数组声明的含义，最好从数组的名字开始、按照由内向外的顺序阅读。</strong></p>
+<hr>
+<h5 id="访问数组元素"><a href="#访问数组元素" class="headerlink" title="访问数组元素"></a>访问数组元素</h5><ul>
+<li>数组下标的类型：<code>size_t</code></li>
+<li>字符数组的特殊性：结尾处有一个空字符，如 <code>char a[] = &quot;hello&quot;;</code></li>
+<li>用数组初始化 <code>vector</code>： <code>int a[] = &#123;1,2,3,4,5&#125;; vector&lt;int&gt; v(begin(a), end(a));</code></li>
+</ul>
+<hr>
+<h5 id="指针和数组"><a href="#指针和数组" class="headerlink" title="指针和数组"></a>指针和数组</h5><ul>
+<li>使用数组时，编译器一般会把它转换成指针</li>
+<li>对数组的元素使用取地址符就能得到指向该元素的指针</li>
+<li>标准库类型限定使用的下标必须是无符号类型，而内置的下标可以处理负值</li>
+<li><strong>指针访问数组</strong>：在表达式中使用数组名时，名字会自动转换成指向数组的第一个元素的指针</li>
+<li>vector 和 string 的迭代器支持的运算，数组的指针全都支持</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;iostream&gt;</span><br><span class="line">#include &lt;string&gt;</span><br><span class="line"></span><br><span class="line">using std::string;</span><br><span class="line">using std::cin;</span><br><span class="line">using std::cout;</span><br><span class="line">using std::endl;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    string nums[] = &#123;&quot;one&quot;, &quot;two&quot;, &quot;three&quot;&#125;;</span><br><span class="line">    string *p = &amp;nums[0];  // p指向数组nums的第一个元素</span><br><span class="line">    cout &lt;&lt; &quot;*p:&quot; &lt;&lt; *p &lt;&lt; endl;  // *p:one</span><br><span class="line"></span><br><span class="line">    string *p2 = nums;</span><br><span class="line">    // p2 = &amp;nums[0]; 等价</span><br><span class="line">    cout &lt;&lt; &quot;*p2:&quot; &lt;&lt; *p2 &lt;&lt; endl;  // *p2:one</span><br><span class="line"></span><br><span class="line">    auto p3(nums);  // p3是一个整型指针，指向nums的第一个元素</span><br><span class="line">    cout &lt;&lt; *p3 &lt;&lt; endl;</span><br><span class="line">    auto p4(&amp;nums[0]); // 等价于</span><br><span class="line">    cout &lt;&lt; *p4 &lt;&lt; endl;</span><br><span class="line"></span><br><span class="line">    // 指针也是迭代器</span><br><span class="line">    int array[] = &#123;0, 1, 2, 3, 4, 5&#125;;</span><br><span class="line">    int *ptr = array;</span><br><span class="line">    cout &lt;&lt; *(++ptr) &lt;&lt; endl;</span><br><span class="line"></span><br><span class="line">    int *endptr = &amp;array[6]; // 尾后指针也不指向具体的元素，不能对尾后指针执行解引用或递增操作。</span><br><span class="line">    for (int *i = array; i != endptr; ++i) &#123;</span><br><span class="line">        cout &lt;&lt; *i &lt;&lt; &quot; &quot;;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="标准库函数-begin-和-end"><a href="#标准库函数-begin-和-end" class="headerlink" title="标准库函数 begin 和 end"></a>标准库函数 begin 和 end</h5><p>尾后指针不能执行解引用和递增操作。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;iostream&gt;</span><br><span class="line">#include &lt;string&gt;</span><br><span class="line">using std::cout;</span><br><span class="line">using std::endl;</span><br><span class="line">using std::begin;</span><br><span class="line">using std::end;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int iarr[] = &#123;0, 1, 2, 3, 4, 5&#125;;</span><br><span class="line">    int *beg = begin(iarr);  // 指向iarr首元素的指针</span><br><span class="line">    int *last = end(iarr);  // 指向iarr尾元素的下一位置的指针</span><br><span class="line">    cout &lt;&lt; *beg &lt;&lt; endl;</span><br><span class="line">    cout &lt;&lt; *(--last) &lt;&lt; endl;</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="指针运算"><a href="#指针运算" class="headerlink" title="指针运算"></a>指针运算</h5><p>两个指针相减的结果的类型是一种名为 <code>ptrdiff_t</code> 的标准库类型，和 <code>size_t</code> 一样，<code>ptrdiff_t</code> 也是一种定义在 <code>cstddef</code> 头文件中的机器相关的类型。因为差值可能为负值，所以 <code>ptrdiff_t</code> 是一种带符号类型。</p>
+<p>如果两个指针分别指向不相关的对象，则不能比较它们。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    int iarr[] = &#123;0, 1, 2, 3, 4, 5, -1&#125;;</span><br><span class="line">    int *beg = begin(iarr);</span><br><span class="line">    int *last = end(iarr);</span><br><span class="line">    auto n = end(iarr) - begin(iarr);</span><br><span class="line">    cout &lt;&lt; n &lt;&lt; endl;  // 7</span><br><span class="line"></span><br><span class="line">    constexpr size_t sz = 5;</span><br><span class="line">    int *ptr = iarr + sz;</span><br><span class="line">    cout &lt;&lt; *ptr &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>虽然标准库类型 string 和 vector 也能执行下标运算，但是与数组不同。标准库类型限定使用的下标必须是无符号类型，而内置的下标运算无此要求。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    int iarr[] = &#123;0, 2, 4, 6, 8&#125;;</span><br><span class="line">    int *p = &amp;iarr[2];  // 指向索引为2的元素</span><br><span class="line">    int j = p[1];  // 等价于 *(p+1), 就是iarr[3]</span><br><span class="line">    int k = p[-2]; // 等价于 *(p-2), 就是iarr[0]</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="C标准String函数"><a href="#C标准String函数" class="headerlink" title="C标准String函数"></a>C标准String函数</h5><ul>
+<li>从C继承来的字符串</li>
+<li>用空字符结束：<code>\0</code></li>
+<li>对大多数应用来说，使用标准库<code>string</code>比使用C风格字符串更安全、更高效</li>
+<li>获取 <code>string</code> 中的 <code>cstring</code> ： <code>const char *str = s.c_str();</code></li>
+</ul>
+<p>C标准库String函数，定义在<code>&lt;cstring&gt;</code> 中：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>介绍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>strlen(p)</code></td>
+<td>返回<code>p</code>的长度，空字符不计算在内</td>
+</tr>
+<tr>
+<td><code>strcmp(p1, p2)</code></td>
+<td>比较<code>p1</code>和<code>p2</code>的相等性。如果<code>p1==p2</code>，返回0；如果<code>p1&gt;p2</code>，返回一个正值； 若<code>p1&lt;p2</code>，返回一个负值。</td>
+</tr>
+<tr>
+<td><code>strcat(p1, p2)</code></td>
+<td>将<code>p2</code>附加到<code>p1</code>之后，返回<code>p1</code></td>
+</tr>
+<tr>
+<td><code>strcpy(p1, p2)</code></td>
+<td>将<code>p2</code>拷贝给<code>p1</code>，返回<code>p1</code></td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    char ok[] = &#123;&#x27;c&#x27;, &#x27;p&#x27;, &#x27;p&#x27;, &#x27;\0&#x27;&#125;;</span><br><span class="line">    cout &lt;&lt; strlen(ok) &lt;&lt; endl;  // 3</span><br><span class="line"></span><br><span class="line">    char err[] = &#123;&#x27;c&#x27;, &#x27;p&#x27;, &#x27;p&#x27;&#125;;</span><br><span class="line">    cout &lt;&lt; strlen(err) &lt;&lt; endl;  // 严重错误，err没有以空字符结尾</span><br><span class="line">	// 虽然err也是一个字符数组但不是以空字符结尾，因此程序将产生未定义的结果。strlen函数将有可能沿着err在内存中的位置不断向前寻找，直到遇到空字符才停下来。</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="比较字符串"><a href="#比较字符串" class="headerlink" title="比较字符串"></a>比较字符串</h5><p>比较标准库 string 对象的时候，</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;iostream&gt;</span><br><span class="line">#include &lt;string&gt;</span><br><span class="line">using std::cout;</span><br><span class="line">using std::endl;</span><br><span class="line">using std::strcmp;</span><br><span class="line"></span><br><span class="line">bool compare(const string &amp;s1, const string &amp;s2) &#123;</span><br><span class="line">    if (s1 &lt; s2) &#123;</span><br><span class="line">        cout &lt;&lt; &quot;s2 more larger.&quot; &lt;&lt; endl;</span><br><span class="line">    &#125; else &#123;</span><br><span class="line">        cout &lt;&lt; &quot;s1 more larger.&quot; &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return true;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    // 用普通的关系运算符和相等性运算符:</span><br><span class="line">    string s1 = &quot;a string&quot;;</span><br><span class="line">    string s2 = &quot;a diff string&quot;;</span><br><span class="line">    compare(s1, s2);</span><br><span class="line"></span><br><span class="line">    // 如果把这些运算符用在两个C风格字符串上，实际比较的将是指针而非字符串本身:</span><br><span class="line">    const char c1[] = &quot;a string example&quot;;</span><br><span class="line">    const char c2[] = &quot;a diff string&quot;;</span><br><span class="line">    compare(c1, c2);  // 未定义的：试图比较两个无关的地址</span><br><span class="line"></span><br><span class="line">    // 比较两个C风格字符串，和两个string对象的比较s1&lt;s2效果一样</span><br><span class="line">    cout &lt;&lt; strcmp(c1, c2) &lt;&lt; endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>第二种比较，当使用数组时其实真正用的是指向数组首元素的指针。因此，上面的 if 条件实际上比较的是两个<code>const char *</code> 的值。这两个指针指向的并非同一对象，所以将得到未定义的结果。</p>
+<p>若比较两个C风格字符串需要调用 <code>strcmp</code> 函数，此时比较的就不再是指针了。如果两个字符串相等时返回0；如果前面的字符串较大，返回正值；如果后面的字符串较大，返回负值：</p>
+<p>连接或拷贝C风格字符串也与标准库string对象的同类操作差别很大：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">string s1 = &quot;a string&quot;;</span><br><span class="line">string s2 = &quot;a diff string&quot;;</span><br><span class="line">string s12 = s1 + s2;</span><br><span class="line"></span><br><span class="line">const char c1[] = &quot;a string&quot;;</span><br><span class="line">const char c2[] = &quot;a diff string&quot;;</span><br><span class="line">// string c12 = c1 + &quot; &quot; + c2;  // 非法</span><br></pre></td></tr></table></figure>
+
+<p>推荐使用标准库 string ，要比使用C风格字符串更安全、更高效。</p>
+<hr>
+<h5 id="使用数组初始化-vector-对象"><a href="#使用数组初始化-vector-对象" class="headerlink" title="使用数组初始化 vector 对象"></a>使用数组初始化 vector 对象</h5><p>允许使用数组来初始化 vector 对象。不允许使用一个数组为另一个内置类型的数组赋初值，也不允许使用 vector 对象初始化数组。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    int iarr[]&#123;1, 2, 3, 4, 5, 6&#125;;</span><br><span class="line">    vector&lt;int&gt; invec(begin(iarr), end(iarr));</span><br><span class="line">    for (auto v:invec) &#123;</span><br><span class="line">        cout &lt;&lt; v &lt;&lt; &quot; &quot;;</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;int&gt; ivec2(iarr + 1, iarr + 4);</span><br><span class="line">    for (auto v:ivec2) &#123;</span><br><span class="line">        cout &lt;&lt; v &lt;&lt; &quot; &quot;;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>建议：尽量使用标准库类型而非数组。</p>
+<p>使用指针和数组很容易出错。一部分原因是概念上的问题：指针常用于底层操作，因此容易引发一些与烦琐细节有关的错误。其他问题则源于语法错误，特别是声明指针时的语法错误。</p>
+<p>现代的C++程序应当尽量使用 vector 和迭代器，避免使用内置数组和指针；应该尽量使用 string，避免使用C风格的基于数组的字符串。</p>
+<hr>
+<h4 id="多维数组"><a href="#多维数组" class="headerlink" title="多维数组"></a>多维数组</h4><p>严格来说，C++语言中没有多维数组，通常所说的多维数组其实是<strong>数组的数组</strong>。</p>
+<p>对于二维数组来说，常把第一个维度称作行，第二个维度称作列。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    int ia[3][4]&#123;&#123;0, 1, 2,  3&#125;,</span><br><span class="line">                 &#123;4, 5, 6,  7&#125;,</span><br><span class="line">                 &#123;8, 9, 10, 11&#125;&#125;;</span><br><span class="line">    // 等价于</span><br><span class="line">    int ia2[3][4]&#123;0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11&#125;;</span><br><span class="line"></span><br><span class="line">    // 显式地初始化每行的首元素</span><br><span class="line">    int ia3[3][4]&#123;&#123;0&#125;,</span><br><span class="line">                  &#123;4&#125;,</span><br><span class="line">                  &#123;8&#125;&#125;;</span><br><span class="line">    // 显式地初始化第一行</span><br><span class="line">    int ia4[3][4]&#123;1, 2, 3, 4&#125;;</span><br><span class="line"></span><br><span class="line">    // 把row定义成一个含有4个整数的数组的引用，然后将其绑定到ia的第2行</span><br><span class="line">    int (&amp;row)[4] = ia[1];</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h5 id="使用范围-for语句处理多维数组"><a href="#使用范围-for语句处理多维数组" class="headerlink" title="使用范围 for语句处理多维数组"></a>使用范围 for语句处理多维数组</h5><p>使用范围for语句处理多维数组，除了最内层的循环外，其他所有循环的控制变量都应该是引用类型。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    constexpr size_t rowCnt = 3, conCnt = 4;</span><br><span class="line">    int ia[rowCnt][conCnt];</span><br><span class="line">    for (size_t i = 0; i != rowCnt; ++i) &#123;</span><br><span class="line">        for (size_t j = 0; j != conCnt; ++j) &#123;</span><br><span class="line">            ia[i][j] = i * conCnt + j;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    // 简化：</span><br><span class="line">    size_t cnt = 0;</span><br><span class="line">    for (auto &amp;row:ia) &#123;</span><br><span class="line">        for (auto &amp;col:row) &#123;</span><br><span class="line">            col = cnt;</span><br><span class="line">            ++cnt;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>将外层循环的控制变量声明成了引用类型，这是为了避免数组被自动转成指针。</p>
+<p>假设不用引用类型，程序将无法通过编译。因为，像之前一样第一个循环遍历ia的所有元素，注意这些元素实际上是大小为4的数组。因为row不是引用类型，所以编译器初始化row时会自动将这些数组形式的元素（和其他类型的数组一样）转换成指向该数组内首元素的指针。这样得到的row的类型就是int＊，显然内层的循环就不合法了，编译器将试图在一个int＊内遍历，这显然和程序的初衷相去甚远。</p>
+<hr>
+<h5 id="指针和多维数组"><a href="#指针和多维数组" class="headerlink" title="指针和多维数组"></a>指针和多维数组</h5><p>当程序使用多维数组的名字时，也会自动将其转换成指向数组首元素的指针。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int iarr[3][4] = &#123;&#123;0, 1, 2,  3&#125;,</span><br><span class="line">                  &#123;4, 5, 6,  7&#125;,</span><br><span class="line">                  &#123;8, 9, 10, 11&#125;&#125;;</span><br><span class="line">int (*p)[4] = iarr;  // p指向含有4个整数的数组，iarr的首行</span><br><span class="line">p = &amp;iarr[2];   // p指向iarr的第3行</span><br></pre></td></tr></table></figure>
+
+<p><code>(*p)</code>意味着p是一个指针，接着观察右边，指针p所指的是一个维度为4的数组；再观察左边，数组中的元素是整数，因此，p就是指向含有4个整数的数组的指针。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    int iarr[3][4] = &#123;&#123;0, 1, 2,  3&#125;,</span><br><span class="line">                      &#123;4, 5, 6,  7&#125;,</span><br><span class="line">                      &#123;8, 9, 10, 11&#125;&#125;;</span><br><span class="line">    for (auto p = begin(iarr); p != end(iarr); ++p) &#123;</span><br><span class="line">        for (auto q = begin(*p); q != end(*p); ++q) &#123;</span><br><span class="line">            cout &lt;&lt; *q &lt;&lt; &quot; &quot;;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h5><p>string 和 vector 是两种最重要的标准库类型。 string 对象是一个可变的字符序列，vector 对象是一组同类型对象的容器。</p>
+<p>迭代器允许运行对容器中的对象进行间接访问，对于 string 对象和 vector 对象来说，可以通过迭代器访问元素或者在元素间移动。</p>
+<p>指针。这样得到的row的类型就是int＊，显然内层的循环就不合法了，编译器将试图在一个int＊内遍历，这显然和程序的初衷相去甚远。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/notes/" rel="tag"># notes</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2021/01/30/85afa675/" rel="prev" title="《C++ Primer》(第5版) Chapter02-Variables and Basic Types">
+                  <i class="fa fa-angle-left"></i> 《C++ Primer》(第5版) Chapter02-Variables and Basic Types
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2021/05/03/253e1df0/" rel="next" title="《C++ Primer》(第5版) Chapter04-Expressions">
+                  《C++ Primer》(第5版) Chapter04-Expressions <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

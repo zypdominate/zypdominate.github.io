@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL必知必会03：创建和修改数据表">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/02/27/fffb00b2/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8626a7926ad9b858be873bfb453de112.png">
+<meta property="article:published_time" content="2022-02-27T05:03:55.000Z">
+<meta property="article:modified_time" content="2022-02-27T05:03:55.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/8626a7926ad9b858be873bfb453de112.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/02/27/fffb00b2/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/02/27/fffb00b2/","path":"posts/2022/02/27/fffb00b2/","title":"MySQL必知必会03：创建和修改数据表"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL必知必会03：创建和修改数据表 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E6%95%B0%E6%8D%AE%E8%A1%A8"><span class="nav-text">创建数据表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%A6%E6%9D%9F"><span class="nav-text">约束</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%9D%9E%E7%A9%BA%E7%BA%A6%E6%9D%9F"><span class="nav-text">非空约束</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%94%AF%E4%B8%80%E6%80%A7%E7%BA%A6%E6%9D%9F"><span class="nav-text">唯一性约束</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%87%AA%E5%A2%9E%E7%BA%A6%E6%9D%9F"><span class="nav-text">自增约束</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E8%A1%A8"><span class="nav-text">修改表</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B7%BB%E5%8A%A0%E5%AD%97%E6%AE%B5"><span class="nav-text">添加字段</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E5%AD%97%E6%AE%B5"><span class="nav-text">修改字段</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/06/14/f0c172ab/" rel="bookmark">
+        <time class="popular-posts-time">2025-06-14</time>
+        <br>
+      Flask 埋点测试系统操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/225c17c6/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会01：一个完整的存储过程
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/01/25/b00a8316/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-25</time>
+        <br>
+      MySQL安装和图形化工具Workbench
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2018/08/18/8674/" rel="bookmark">
+        <time class="popular-posts-time">2018-08-18</time>
+        <br>
+      本地远程连接云服务器的Mysql
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/320fcbec/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会02：字段类型选择
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/02/27/fffb00b2/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL必知必会03：创建和修改数据表 | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL必知必会03：创建和修改数据表
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-02-27 13:03:55" itemprop="dateCreated datePublished" datetime="2022-02-27T13:03:55+08:00">2022-02-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>8.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>14 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<h3 id="创建数据表"><a href="#创建数据表" class="headerlink" title="创建数据表"></a>创建数据表</h3><p>MySQL 创建表的语法结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">create table &lt;表名&gt;</span><br><span class="line">(</span><br><span class="line">字段名1 数据类型 [字段级别约束] [默认值]，</span><br><span class="line">字段名2 数据类型 [字段级别约束] [默认值]，</span><br><span class="line">......</span><br><span class="line">[表级别约束]</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>“约束”限定了表中数据应该满足的条件。MySQL 会根据这些限定条件，对表的操作进行监控，阻止破坏约束条件的操作执行，并提示错误，从而确保表中数据的唯一性、合法性和完整性。这是创建表时不可缺少的一部分。</p>
+<p>案例，需要创建满足下面这个需求的数据库：</p>
+<p><img data-src="https://i-blog.csdnimg.cn/blog_migrate/8626a7926ad9b858be873bfb453de112.png" alt="在这里插入图片描述"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">create table demo.importhead</span><br><span class="line">(</span><br><span class="line">listnumber INT,</span><br><span class="line">supplierid INT,</span><br><span class="line">stocknumber INT,</span><br><span class="line">-- 在字段importype定义为INT类型的后面，按照MySQL创建表的语法，加了默认值1</span><br><span class="line">importtype INT DEFAULT 1,</span><br><span class="line">quantity DECIMAL(10,3),</span><br><span class="line">importvalue DECIMAL(10,2),</span><br><span class="line">recorder INT,</span><br><span class="line">recordingdate DATETIME</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>在创建表的时候，字段名称要避开 MySQL 的<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/keywords.html#keywords-removed-in-current-series">系统关键字</a>，原因是 MySQL 系统保留的关键字都有特定的含义，如果作为字段名称出现在 SQL 语句中，MySQL 会把这个字段名称理解为系统关键字，从而导致 SQL 语句无法正常运行。比如，刚刚我们把进货金额设置为“importvalue”，而不是“value”，就是因为，“value”是 MySQL 的系统关键字。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">INSERT INTO demo.importhead</span><br><span class="line">(</span><br><span class="line">-- 这里没有插入字段importtype的值，有默认值</span><br><span class="line">listnumber, supplierid, stocknumber, quantity, importvalue, recorder, recordingdate</span><br><span class="line">)</span><br><span class="line">VALUES</span><br><span class="line">(</span><br><span class="line">3456, 1, 1, 10, 100, 1, &#x27;2020-12-10&#x27;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">INSERT INTO demo.importhead</span><br><span class="line">(</span><br><span class="line">-- 插入字段importtype的值</span><br><span class="line">listnumber, supplierid, stocknumber, importtype, quantity, importvalue, recorder, recordingdate</span><br><span class="line">)</span><br><span class="line">VALUES</span><br><span class="line">(</span><br><span class="line">2345, 1, 1, 2, 10, 100, 1, &#x27;2020-12-21&#x27;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.importhead;</span><br><span class="line">+------------+------------+-------------+------------+----------+-------------+----------+---------------------+</span><br><span class="line">| listnumber | supplierid | stocknumber | importtype | quantity | importvalue | recorder | recordingdate       |</span><br><span class="line">+------------+------------+-------------+------------+----------+-------------+----------+---------------------+</span><br><span class="line">|       3456 |          1 |           1 |          1 |   10.000 |      100.00 |        1 | 2020-12-10 00:00:00 |</span><br><span class="line">|       2345 |          1 |           1 |          2 |   10.000 |      100.00 |        1 | 2020-12-21 00:00:00 |</span><br><span class="line">|       1234 |          1 |           1 |          3 |    5.000 |       50.00 |        1 | 2020-12-30 00:00:00 |</span><br><span class="line">+------------+------------+-------------+------------+----------+-------------+----------+---------------------+</span><br><span class="line">3 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="约束"><a href="#约束" class="headerlink" title="约束"></a>约束</h3><p>给字段设置默认值的做法，就是默认约束。设置了默认约束，插入数据的时候，如果不明确给字段赋值，那么系统会把设置的默认值自动赋值给字段。除了默认约束，还有主键约束、外键约束、非空约束、唯一性约束和自增约束。</p>
+<h4 id="非空约束"><a href="#非空约束" class="headerlink" title="非空约束"></a>非空约束</h4><p>非空约束表示字段值不能为空，如果创建表的时候，指明某个字段非空，那么添加数据的时候，这个字段必须有值，否则系统就会提示错误。</p>
+<h4 id="唯一性约束"><a href="#唯一性约束" class="headerlink" title="唯一性约束"></a>唯一性约束</h4><p>唯一性约束表示这个字段的值不能重复，否则系统会提示错误。跟主键约束相比，唯一性约束要更加弱一些。</p>
+<p>在一个表中，可以指定多个字段满足唯一性约束，而主键约束则只能有一个，这也是 MySQL 系统决定的。另外，满足主键约束的字段，自动满足非空约束，但是满足唯一性约束的字段，则可以是空值。</p>
+<h4 id="自增约束"><a href="#自增约束" class="headerlink" title="自增约束"></a>自增约束</h4><p>自增约束可以让 MySQL 自动给字段赋值，且保证不会重复，非常有用，只是不容易用好。</p>
+<p>在数据表中，只有整数类型的字段（包括 TINYINT、SMALLINT、MEDIUMINT、INT 和 BIGINT），才可以定义自增约束。自增约束的字段，每增加一条数据，值自动增加 1。</p>
+<p>可以给自增约束的字段赋值，这个时候，MySQL 会重置自增约束字段的自增基数，下次添加数据的时候，自动以自增约束字段的最大值加 1 为新的字段值。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; describe goodsmaster;</span><br><span class="line">+------------+--------------+------+-----+---------+----------------+</span><br><span class="line">| Field      | Type         | Null | Key | Default | Extra          |</span><br><span class="line">+------------+--------------+------+-----+---------+----------------+</span><br><span class="line">| barcode    | text         | YES  |     | NULL    |                |</span><br><span class="line">| goodname   | text         | YES  |     | NULL    |                |</span><br><span class="line">| price      | decimal(5,2) | YES  |     | NULL    |                |</span><br><span class="line">| itemnumber | int          | NO   | PRI | NULL    | auto_increment |</span><br><span class="line">+------------+--------------+------+-----+---------+----------------+</span><br><span class="line">4 rows in set (0.02 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; insert into demo.goodsmaster (itemnumber, barcode, goodname, price) values (100, &#x27;0005&#x27;, &#x27;test_auto_incre&#x27;, 1.1);</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.goodsmaster;</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">| barcode | goodname        | price | itemnumber |</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">| 001     | book            |  0.47 |          1 |</span><br><span class="line">| 002     | pen             |  0.44 |          2 |</span><br><span class="line">| 003     | rubber          |  0.19 |          3 |</span><br><span class="line">| 0005    | test_auto_incre |  1.10 |        100 |</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">4 rows in set (0.00 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; insert into demo.goodsmaster (barcode, goodname, price) values (&#x27;0006&#x27;, &#x27;pencil&#x27;, 0.5);</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.goodsmaster;</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">| barcode | goodname        | price | itemnumber |</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">| 001     | book            |  0.47 |          1 |</span><br><span class="line">| 002     | pen             |  0.44 |          2 |</span><br><span class="line">| 003     | rubber          |  0.19 |          3 |</span><br><span class="line">| 0005    | test_auto_incre |  1.10 |        100 |</span><br><span class="line">| 0006    | pencil          |  0.50 |        101 |</span><br><span class="line">+---------+-----------------+-------+------------+</span><br><span class="line">5 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="修改表"><a href="#修改表" class="headerlink" title="修改表"></a>修改表</h3><p>创建一个进货单历史表（importheadhist），用来存储验收过的进货数据。这个表的结构跟进货单表类似，只是多了 2 个字段，分别是验收人（confirmer）和验收时间（confirmdate）。针对这种情况，很容易想到可以通过复制表结构，然后在这个基础上通过修改表结构，来创建新的表。</p>
+<p>首先，把原来的表结构复制一下，<code>create table demo.importheadhist like demo.importhead;</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create table demo.importheadhist like demo.importhead;</span><br><span class="line">Query OK, 0 rows affected (0.08 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; describe importheadhist;</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field         | Type          | Null | Key | Default | Extra |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid    | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber   | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype    | int           | YES  |     | 1       |       |</span><br><span class="line">| quantity      | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue   | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder      | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">8 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>一个跟 demo.importhead 有相同表结构的空表 demo.importheadhist，就被创建出来了。这个新创建出来的表，还不是我们需要的表，我们需要对这个表进行修改，通过添加字段和修改字段，来获得我们需要的“进货单历史表”。</p>
+<h4 id="添加字段"><a href="#添加字段" class="headerlink" title="添加字段"></a>添加字段</h4><p>给这个新的表增加 2 个字段：confirmer 和 confirmdate，</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.importheadhist add confirmer int;</span><br><span class="line">Query OK, 0 rows affected (0.04 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; alter table demo.importheadhist add confirmdate datetime;</span><br><span class="line">Query OK, 0 rows affected (0.03 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; describe importheadhist;</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field         | Type          | Null | Key | Default | Extra |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid    | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber   | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype    | int           | YES  |     | 1       |       |</span><br><span class="line">| quantity      | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue   | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder      | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate | datetime      | YES  |     | NULL    |       |</span><br><span class="line">| confirmer     | int           | YES  |     | NULL    |       |</span><br><span class="line">| confirmdate   | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">10 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>查看表的结构，在字段的最后，多了两个字段：数据类型是 INT 的 “confirmer”，类型是 DATETIME 的 “confirmdate”。</p>
+<h4 id="修改字段"><a href="#修改字段" class="headerlink" title="修改字段"></a>修改字段</h4><p>把字段名称“quantity”改成“importquantity”，并且把字段类型改为 DOUBLE：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.importheadhist change quantity importquantity double;</span><br><span class="line">Query OK, 0 rows affected (0.14 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; describe importheadhist;</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field          | Type          | Null | Key | Default | Extra |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber     | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid     | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype     | int           | YES  |     | 1       |       |</span><br><span class="line">| importquantity | double        | YES  |     | NULL    |       |</span><br><span class="line">| importvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder       | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate  | datetime      | YES  |     | NULL    |       |</span><br><span class="line">| confirmer      | int           | YES  |     | NULL    |       |</span><br><span class="line">| confirmdate    | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">10 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>如果不想改变字段名称，只想改变字段类型，例如，把字段“importquantity”类型改成 DECIMAL(10,3)：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.importheadhist modify importquantity decimal(10, 3);</span><br><span class="line">Query OK, 0 rows affected (0.13 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; describe importheadhist;</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field          | Type          | Null | Key | Default | Extra |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber     | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid     | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype     | int           | YES  |     | 1       |       |</span><br><span class="line">| importquantity | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder       | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate  | datetime      | YES  |     | NULL    |       |</span><br><span class="line">| confirmer      | int           | YES  |     | NULL    |       |</span><br><span class="line">| confirmdate    | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">10 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>在字段 supplierid 之后，添加一个字段 suppliername，数据类型是 TEXT：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.importheadhist add suppliername text after supplierid;</span><br><span class="line">Query OK, 0 rows affected (0.08 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; describe importheadhist;</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field          | Type          | Null | Key | Default | Extra |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber     | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid     | int           | YES  |     | NULL    |       |</span><br><span class="line">| suppliername   | text          | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype     | int           | YES  |     | 1       |       |</span><br><span class="line">| importquantity | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder       | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate  | datetime      | YES  |     | NULL    |       |</span><br><span class="line">| confirmer      | int           | YES  |     | NULL    |       |</span><br><span class="line">| confirmdate    | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br></pre></td></tr></table></figure>
+
+<hr>
+<p>小结</p>
+<p>约束，包括默认约束、非空约束、唯一性约束和自增约束等。</p>
+<ul>
+<li>默认值约束：就是给字段设置一个默认值</li>
+<li>非空约束：就是声明字段不能为空值</li>
+<li>唯一性约束：就是声明字段不能重复</li>
+<li>自增约束：就是声明字段值能够自动加 1，且不会重复</li>
+</ul>
+<p>在修改表时，可以通过修改已经存在的表创建新表，也可以通过添加字段、修改字段的方式来修改数据表。</p>
+<p>常用的创建表的 SQL 语句：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">create table</span><br><span class="line">(</span><br><span class="line">字段名 字段类型 primary key</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">create table</span><br><span class="line">(</span><br><span class="line">字段名 字段类型 not NULL</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">create table</span><br><span class="line">(</span><br><span class="line">字段名 字段类型 unique</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">create table</span><br><span class="line">(</span><br><span class="line">字段名 字段类型 default 值</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">-- 这里要注意自增类型的条件，字段类型必须是整数类型。</span><br><span class="line">create table</span><br><span class="line">(</span><br><span class="line">字段名 字段类型 auto_increment</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">-- 在一个已经存在的表基础上，创建一个新表</span><br><span class="line">create table demo.importheadhist like demo.importhead;</span><br><span class="line"></span><br><span class="line">-- 修改表的相关语句</span><br><span class="line">alter table 表名 change 旧字段名 新字段名 数据类型;</span><br><span class="line">alter table 表名 add column 字段名 字段类型 first|after 字段名;</span><br><span class="line">alter table 表名 modify 字段名 字段类型 first|after 字段名;</span><br></pre></td></tr></table></figure>
+
+<p>参考：<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/create-table.html">创建表</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/320fcbec/" rel="prev" title="MySQL必知必会02：字段类型选择">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会02：字段类型选择
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/b14f43c8/" rel="next" title="MySQL必知必会04：操作表中的数据">
+                  MySQL必知必会04：操作表中的数据 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="学习 Kubernetes 最基础知识">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kubernetes 入门">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2023/02/05/c602112e/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="学习 Kubernetes 最基础知识">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e46178ca8b61d4a6ca599a0b4a20073c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8491c6b2c0293ddf8f44830762526f58.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/804419862a38a9642ff75c76570bff5a.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e7c616826c1c786e72d98a741e1ef8db.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b6fc16d119c00e5f94262e40ac3dcf93.jpeg">
+<meta property="article:published_time" content="2023-02-05T11:36:11.000Z">
+<meta property="article:modified_time" content="2023-02-05T11:36:11.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="tooling">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/e46178ca8b61d4a6ca599a0b4a20073c.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2023/02/05/c602112e/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2023/02/05/c602112e/","path":"posts/2023/02/05/c602112e/","title":"Kubernetes 入门"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Kubernetes 入门 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#Kubernetes"><span class="nav-text">Kubernetes</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#minikube"><span class="nav-text">minikube</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%90%AD%E5%BB%BA%E7%8E%AF%E5%A2%83"><span class="nav-text">搭建环境</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81-minikube-%E7%8E%AF%E5%A2%83"><span class="nav-text">验证 minikube 环境</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%BE%E4%BE%8B%E8%BF%90%E8%A1%8C-Nginx-%E5%BA%94%E7%94%A8"><span class="nav-text">举例运行 Nginx 应用</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Kubernetes%E5%B7%A5%E4%BD%9C%E6%9C%BA%E5%88%B6"><span class="nav-text">Kubernetes工作机制</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#master-node"><span class="nav-text">master node</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#worker-node"><span class="nav-text">worker node</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-text">工作流程</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%92%E4%BB%B6-Addon"><span class="nav-text">插件 Addon</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#YAML"><span class="nav-text">YAML</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A3%B0%E6%98%8E%E5%BC%8F%E4%B8%8E%E5%91%BD%E4%BB%A4%E5%BC%8F"><span class="nav-text">声明式与命令式</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#yaml-%E8%AF%AD%E6%B3%95"><span class="nav-text">yaml 语法</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#API-%E5%AF%B9%E8%B1%A1"><span class="nav-text">API 对象</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BC%96%E5%86%99yaml"><span class="nav-text">编写yaml</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Pod"><span class="nav-text">Pod</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5"><span class="nav-text">概念</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#YAML-%E6%8F%8F%E8%BF%B0-Pod"><span class="nav-text">YAML 描述 Pod</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#kubectl-%E6%93%8D%E4%BD%9C-Pod"><span class="nav-text">kubectl 操作 Pod</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/12/10/19377/" rel="bookmark">
+        <time class="popular-posts-time">2025-12-10</time>
+        <br>
+      Docker 从入门到掌握，必知必会
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2023/02/05/cd8d6181/" rel="bookmark">
+        <time class="popular-posts-time">2023-02-05</time>
+        <br>
+      Docker 入门
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2020/10/15/6122/" rel="bookmark">
+        <time class="popular-posts-time">2020-10-15</time>
+        <br>
+      Docker 中安装 Elasticsearch + Kibana + Filebeat
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2023/02/05/c602112e/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Kubernetes 入门 | Magnolia's Blog">
+      <meta itemprop="description" content="学习 Kubernetes 最基础知识">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Kubernetes 入门
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2023-02-05 19:36:11" itemprop="dateCreated datePublished" datetime="2023-02-05T19:36:11+08:00">2023-02-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/Docker/" itemprop="url" rel="index"><span itemprop="name">Docker</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>17k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>28 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">学习 Kubernetes 最基础知识</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h3 id="Kubernetes"><a href="#Kubernetes" class="headerlink" title="Kubernetes"></a>Kubernetes</h3><p>容器技术的核心概念是容器、镜像、仓库，使用这三大基本要素可以轻松地完成应用的打包、分发工作，实现“一次开发，到处运行”。</p>
+<p>在服务器集群里大规模实施的时候，却会发现容器技术的创新只是解决了运维部署工作中一个很小的问题。现实生产环境的复杂程度实在是太高了，除了最基本的安装，还会有各式各样的需求，比如服务发现、负载均衡、状态监控、健康检查、扩容缩容、应用迁移、高可用等等。</p>
+<p>容器之上的管理、调度工作，就是这些年最流行的词汇：“<strong>容器编排</strong>”（Container Orchestration）。</p>
+<p>Kubernetes 就是一个<strong>生产级别的容器编排平台和集群管理系统</strong>，不仅能够创建、调度容器，还能够监控、管理服务器，它凝聚了 Google 等大公司和开源社区的集体智慧，从而让中小型公司也可以具备轻松运维海量计算节点——也就是“云计算”的能力。</p>
+<h3 id="minikube"><a href="#minikube" class="headerlink" title="minikube"></a>minikube</h3><p>快速搭建 Kubernetes 环境的工具，在官网（<a target="_blank" rel="noopener" href="https://kubernetes.io/zh/docs/tasks/tools/%EF%BC%89%E4%B8%8A%E6%8E%A8%E8%8D%90%E7%9A%84%E6%9C%89%E4%B8%A4%E4%B8%AA%EF%BC%9A**kind">https://kubernetes.io/zh/docs/tasks/tools/）上推荐的有两个：**kind</a>** 和 <strong>minikube</strong>（“迷你”版本的 Kubernetes），它们都可以在本机上运行完整的 Kubernetes 环境。</p>
+<h4 id="搭建环境"><a href="#搭建环境" class="headerlink" title="搭建环境"></a>搭建环境</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64</span><br><span class="line">sudo install minikube-linux-amd64 /usr/local/bin/minikube</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">root@yuping:/home/yuping# minikube version</span><br><span class="line">minikube version: v1.28.0</span><br><span class="line">commit: 986b1ebd987211ed16f8cc10aed7d2c42fc8392f</span><br></pre></td></tr></table></figure>
+
+<p>minikube 只能够搭建 Kubernetes 环境，要操作 Kubernetes，还需要另一个专门的客户端工具 <strong>kubectl</strong> 。</p>
+<p>kubectl 的作用有点类似之前我们学习容器技术时候的工具“docker”，它也是一个命令行工具，作用也比较类似，同样是与 Kubernetes 后台服务通信，把我们的命令转发给 Kubernetes，实现容器和集群的管理功能。</p>
+<p>kubectl 是一个与 Kubernetes、minikube 彼此独立的项目，所以不包含在 minikube 里，但 minikube 提供了安装它的简化方式，执行下面的这条命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">minikube kubectl</span><br></pre></td></tr></table></figure>
+
+<p>在 minikube 环境里，会用到两个客户端：minikube 管理 Kubernetes 集群环境，kubectl 操作实际的 Kubernetes 功能，和 Docker 比起来有点复杂。</p>
+<h4 id="验证-minikube-环境"><a href="#验证-minikube-环境" class="headerlink" title="验证 minikube 环境"></a>验证 minikube 环境</h4><p>如果在 root 账号下执行需要<code>--force</code>，并切换到国内镜像，易于下载</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">minikube start --kubernetes-version=v1.23.3 --image-mirror-country=&#x27;cn&#x27; --force</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube start --kubernetes-version=v1.23.3</span><br><span class="line">😄  Ubuntu 22.04 上的 minikube v1.28.0</span><br><span class="line">🆕  Kubernetes 1.25.3 is now available. If you would like to upgrade, specify: --kubernetes-version=v1.25.3</span><br><span class="line">✨  根据现有的配置文件使用 docker 驱动程序</span><br><span class="line">👍  Starting control plane node minikube in cluster minikube</span><br><span class="line">🚜  Pulling base image ...</span><br><span class="line">🏃  Updating the running docker &quot;minikube&quot; container ...</span><br><span class="line">❗  This container is having trouble accessing https://k8s.gcr.io</span><br><span class="line">💡  To pull new external images, you may need to configure a proxy: https://minikube.sigs.k8s.io/docs/reference/networking/proxy/</span><br><span class="line">🐳  正在 Docker 20.10.20 中准备 Kubernetes v1.23.3…</span><br><span class="line">🔎  Verifying Kubernetes components...</span><br><span class="line">    ▪ Using image docker.io/kubernetesui/dashboard:v2.7.0</span><br><span class="line">    ▪ Using image docker.io/kubernetesui/metrics-scraper:v1.0.8</span><br><span class="line">    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5</span><br><span class="line">💡  Some dashboard features require the metrics-server addon. To enable all features please run:</span><br><span class="line"></span><br><span class="line">	minikube addons enable metrics-server</span><br><span class="line"></span><br><span class="line">🌟  Enabled addons: storage-provisioner, default-storageclass, dashboard</span><br><span class="line">💡  kubectl not found. If you need it, try: &#x27;minikube kubectl -- get pods -A&#x27;</span><br><span class="line">🏄  Done! kubectl is now configured to use &quot;minikube&quot; cluster and &quot;default&quot; namespace by default</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube status</span><br><span class="line">minikube</span><br><span class="line">type: Control Plane</span><br><span class="line">host: Running</span><br><span class="line">kubelet: Running</span><br><span class="line">apiserver: Running</span><br><span class="line">kubeconfig: Configured</span><br><span class="line"></span><br><span class="line">yuping@yuping:~$ minikube node list</span><br><span class="line">minikube	192.168.49.2</span><br></pre></td></tr></table></figure>
+
+<p>也可以用 ssh 登录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube ssh</span><br><span class="line">docker@minikube:~$</span><br><span class="line">docker@minikube:~$ uname -a</span><br><span class="line">Linux minikube 5.15.0-58-generic #64-Ubuntu SMP Thu Jan 5 11:43:13 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux</span><br><span class="line">docker@minikube:~$ exit</span><br><span class="line">logout</span><br><span class="line">ssh: Process exited with status 127</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube kubectl -- version</span><br><span class="line">Client Version: version.Info&#123;Major:&quot;1&quot;, Minor:&quot;23&quot;, GitVersion:&quot;v1.23.3&quot;, GitCommit:&quot;816c97ab8cff8a1c72eccca1026f7820e93e0d25&quot;, GitTreeState:&quot;clean&quot;, BuildDate:&quot;2022-01-25T21:25:17Z&quot;, GoVersion:&quot;go1.17.6&quot;, Compiler:&quot;gc&quot;, Platform:&quot;linux/amd64&quot;&#125;</span><br><span class="line">Server Version: version.Info&#123;Major:&quot;1&quot;, Minor:&quot;23&quot;, GitVersion:&quot;v1.23.3&quot;, GitCommit:&quot;816c97ab8cff8a1c72eccca1026f7820e93e0d25&quot;, GitTreeState:&quot;clean&quot;, BuildDate:&quot;2022-01-25T21:19:12Z&quot;, GoVersion:&quot;go1.17.6&quot;, Compiler:&quot;gc&quot;, Platform:&quot;linux/amd64&quot;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>虚拟机重启后，需要重新开启 minikube：<code>minikube start --kubernetes-version=v1.23.3</code>。</p>
+<p>简化命令</p>
+<p>原因：使用 minikube 自带的 kubectl 有一点形式上的限制，要在前面加上 minikube 的前缀，后面再有个 –</p>
+<p>编辑 <code>~/.bashrc</code>文件：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">alias kubectl=&quot;minikube kubectl --&quot;</span><br><span class="line">source &lt;(kubectl completion bash)</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ source ~/.bashrc</span><br><span class="line">yuping@yuping:~$ kubectl version --short</span><br><span class="line">Client Version: v1.23.3</span><br><span class="line">Server Version: v1.23.3</span><br></pre></td></tr></table></figure>
+
+<h4 id="举例运行-Nginx-应用"><a href="#举例运行-Nginx-应用" class="headerlink" title="举例运行 Nginx 应用"></a>举例运行 Nginx 应用</h4><p>在 Kubernetes 里<strong>运行一个 Nginx 应用，命令与 Docker 一样，也是run，不过形式上有点区别，需要用 –image 指定镜像</strong>，然后 Kubernetes 会自动拉取并运行：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ kubectl run ngx --image=nginx:alpine</span><br><span class="line">pod/ngx created</span><br><span class="line">yuping@yuping:~$ kubectl get pod</span><br><span class="line">NAME   READY   STATUS              RESTARTS   AGE</span><br><span class="line">ngx    0/1     ContainerCreating   0          22s</span><br><span class="line">yuping@yuping:~$ kubectl get pod</span><br><span class="line">NAME   READY   STATUS    RESTARTS   AGE</span><br><span class="line">ngx    1/1     Running   0          47s</span><br></pre></td></tr></table></figure>
+
+<p><strong>Pod</strong>，可以暂时把它理解成是“穿了马甲”的容器，查看 Pod 列表：<code>kubectl get pod</code>，效果类似 <code>docker ps</code>。可以看到在 Kubernetes 集群里就有了一个名字叫 ngx 的 Pod 正在运行，表示这个单节点 minikube 环境已经搭建成功。</p>
+<hr>
+<h3 id="Kubernetes工作机制"><a href="#Kubernetes工作机制" class="headerlink" title="Kubernetes工作机制"></a>Kubernetes工作机制</h3><p>Kubernetes 能够在集群级别管理应用和服务器，可以认为是一种集群操作系统。它使用“控制面 &#x2F; 数据面”的基本架构，Master 节点实现管理控制功能，Worker 节点运行具体业务。大致如下<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/e46178ca8b61d4a6ca599a0b4a20073c.png" alt="   "></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ kubectl get node</span><br><span class="line">NAME       STATUS   ROLES                  AGE    VERSION</span><br><span class="line">minikube   Ready    control-plane,master   161m   v1.23.3</span><br></pre></td></tr></table></figure>
+
+<p>当前的 minikube 集群里只有一个 Master，这是因为 Master 和 Node 的划分不是绝对的。当集群的规模较小，工作负载较少的时候，Master 也可以承担 Node 的工作，就像搭建的 minikube 环境，它就只有一个节点，这个节点既是 Master 又是 Node。</p>
+<p>Kubernetes 采用了现今流行的“<strong>控制面 &#x2F; 数据面</strong>”架构，集群里的计算机被称为“<strong>节点</strong>”（Node），可以是实机也可以是虚机，少量的节点用作控制面来执行集群的管理维护工作，其他的大部分节点都被划归数据面，用来跑业务应用。</p>
+<h4 id="master-node"><a href="#master-node" class="headerlink" title="master node"></a>master node</h4><p>Master 里有 4 个组件，分别是 <strong>apiserver</strong>、<strong>etcd</strong>、<strong>scheduler</strong>、<strong>controller-manager</strong>。</p>
+<ul>
+<li>apiserver 是 Master 节点——同时也是整个 Kubernetes 系统的唯一入口，它对外公开了一系列的 RESTful API，并且加上了验证、授权等功能，所有其他组件都只能和它直接通信，可以说是 Kubernetes 里的联络员</li>
+<li>etcd 是一个高可用的分布式 Key-Value 数据库，用来持久化存储系统里的各种资源对象和状态，相当于 Kubernetes 里的配置管理员。注意它只与 apiserver 有直接联系，也就是说任何其他组件想要读写 etcd 里的数据都必须经过 apiserver</li>
+<li>scheduler 负责容器的编排工作，检查节点的资源状态，把 Pod 调度到最适合的节点上运行，相当于部署人员。因为节点状态和 Pod 信息都存储在 etcd 里，所以 scheduler 必须通过 apiserver 才能获得</li>
+<li>controller-manager 负责维护容器和节点等资源的状态，实现故障检测、服务迁移、应用伸缩等功能，相当于监控运维人员。同样地，它也必须通过 apiserver 获得存储在 etcd 里的信息，才能够实现对资源的各种操作<img data-src="https://i-blog.csdnimg.cn/blog_migrate/8491c6b2c0293ddf8f44830762526f58.jpeg" alt="在这里插入图片描述">4 个组件也都被容器化了，运行在集群的 Pod 里，用 kubectl 来查看它们的状态</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ kubectl get pod -n kube-system</span><br><span class="line">NAME                               READY   STATUS    RESTARTS       AGE</span><br><span class="line">coredns-64897985d-snnsv            1/1     Running   0              176m</span><br><span class="line">etcd-minikube                      1/1     Running   0              176m</span><br><span class="line">kube-apiserver-minikube            1/1     Running   0              176m</span><br><span class="line">kube-controller-manager-minikube   1/1     Running   0              176m</span><br><span class="line">kube-proxy-rqjdt                   1/1     Running   0              176m</span><br><span class="line">kube-scheduler-minikube            1/1     Running   0              176m</span><br><span class="line">storage-provisioner                1/1     Running   1 (176m ago)   176m</span><br></pre></td></tr></table></figure>
+
+<h4 id="worker-node"><a href="#worker-node" class="headerlink" title="worker node"></a>worker node</h4><p>Master 里的 apiserver、scheduler 等组件需要获取节点的各种信息才能够作出管理决策，这些信息来自 Node 里的 3 个组件了，分别是 <strong>kubelet</strong>、<strong>kube-proxy</strong>、<strong>container-runtime</strong>。</p>
+<ul>
+<li>kubelet 是 Node 的代理，负责管理 Node 相关的绝大部分操作，Node 上只有它能够与 apiserver 通信，实现状态报告、命令下发、启停容器等功能，相当于是 Node 上的一个“小管家”</li>
+<li>kube-proxy 的作用有点特别，它是 Node 的网络代理，只负责管理容器的网络通信，简单来说就是为 Pod 转发 TCP&#x2F;UDP 数据包，相当于是专职的“小邮差”</li>
+<li>container-runtime 是容器和镜像的实际使用者，在 kubelet 的指挥下创建容器，管理 Pod 的生命周期，是真正干活的“苦力”<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/804419862a38a9642ff75c76570bff5a.jpeg" alt="   "></li>
+</ul>
+<p>只有 kube-proxy 被容器化了，而 kubelet 因为必须要管理整个节点，容器化会限制它的能力，所以它必须在 container-runtime 之外运行。</p>
+<p>使用 minikube ssh 命令登录到节点后，可以用 docker ps 看到 kube-proxy：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube ssh</span><br><span class="line">Last login: Wed Jan 25 05:15:15 2023 from 192.168.49.1</span><br><span class="line">docker@minikube:~$</span><br><span class="line">docker@minikube:~$ docker ps |grep kube-proxy</span><br><span class="line">db2216cd1354   9b7cc9982109           &quot;/usr/local/bin/kube…&quot;   3 hours ago         Up 3 hours                   k8s_kube-proxy_kube-proxy-rqjdt_kube-system_b657daa6-3240-4913-ae21-ab510b4857a3_0</span><br><span class="line">cfc83d2306aa   k8s.gcr.io/pause:3.6   &quot;/pause&quot;                 3 hours ago         Up 3 hours                   k8s_POD_kube-proxy-rqjdt_kube-system_b657daa6-3240-4913-ae21-ab510b4857a3_0</span><br><span class="line"></span><br><span class="line">#  而 kubelet 用 docker ps 是找不到的，需要用操作系统的 ps 命令：</span><br><span class="line">docker@minikube:~$ docker ps |grep kubelet</span><br><span class="line">docker@minikube:~$ ps -ef|grep kubelet</span><br><span class="line">root        1695    1599  3 03:31 ?        00:06:17 kube-apiserver --advertise-address=192.168.49.2 --allow-privileged=true --authorization-mode=Node,RBAC --client-ca-file=/var/lib/minikube/certs/ca.crt --enable-admission-plugins=NamespaceLifecycle,LimitRanger,ServiceAccount,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota --enable-bootstrap-token-auth=true --etcd-cafile=/var/lib/minikube/certs/etcd/ca.crt --etcd-certfile=/var/lib/minikube/certs/apiserver-etcd-client.crt --etcd-keyfile=/var/lib/minikube/certs/apiserver-etcd-client.key --etcd-servers=https://127.0.0.1:2379 --kubelet-client-certificate=/var/lib/minikube/certs/apiserver-kubelet-client.crt --kubelet-client-key=/var/lib/minikube/certs/apiserver-kubelet-client.key --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname --proxy-client-cert-file=/var/lib/minikube/certs/front-proxy-client.crt --proxy-client-key-file=/var/lib/minikube/certs/front-proxy-client.key --requestheader-allowed-names=front-proxy-client --requestheader-client-ca-file=/var/lib/minikube/certs/front-proxy-ca.crt --requestheader-extra-headers-prefix=X-Remote-Extra- --requestheader-group-headers=X-Remote-Group --requestheader-username-headers=X-Remote-User --secure-port=8443 --service-account-issuer=https://kubernetes.default.svc.cluster.local --service-account-key-file=/var/lib/minikube/certs/sa.pub --service-account-signing-key-file=/var/lib/minikube/certs/sa.key --service-cluster-ip-range=10.96.0.0/12 --tls-cert-file=/var/lib/minikube/certs/apiserver.crt --tls-private-key-file=/var/lib/minikube/certs/apiserver.key</span><br><span class="line">root        1933       1  1 03:31 ?        00:03:34 /var/lib/minikube/binaries/v1.23.3/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --container-runtime=docker --hostname-override=minikube --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.49.2</span><br></pre></td></tr></table></figure>
+
+<h4 id="工作流程"><a href="#工作流程" class="headerlink" title="工作流程"></a>工作流程</h4><p>Kubernetes 的大致工作流程：</p>
+<ol>
+<li>每个 Node 上的 kubelet 会定期向 apiserver 上报节点状态，apiserver 再存到 etcd 里</li>
+<li>每个 Node 上的 kube-proxy 实现了 TCP&#x2F;UDP 反向代理，让容器对外提供稳定的服务</li>
+<li>scheduler 通过 apiserver 得到当前的节点状态，调度 Pod，然后 apiserver 下发命令给某个 Node 的 kubelet，kubelet 调用 container-runtime 启动容器</li>
+<li>controller-manager 也通过 apiserver 得到实时的节点状态，监控可能的异常情况，再使用相应的手段去调节恢复。</li>
+</ol>
+<hr>
+<h4 id="插件-Addon"><a href="#插件-Addon" class="headerlink" title="插件 Addon"></a>插件 Addon</h4><p>查看插件列表</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~$ minikube addons list</span><br><span class="line">|-----------------------------|----------|--------------|--------------------------------|</span><br><span class="line">|         ADDON NAME          | PROFILE  |    STATUS    |           MAINTAINER           |</span><br><span class="line">|-----------------------------|----------|--------------|--------------------------------|</span><br><span class="line">| ambassador                  | minikube | disabled     | 3rd party (Ambassador)         |</span><br><span class="line">| auto-pause                  | minikube | disabled     | Google                         |</span><br><span class="line">| cloud-spanner               | minikube | disabled     | Google                         |</span><br><span class="line">| csi-hostpath-driver         | minikube | disabled     | Kubernetes                     |</span><br><span class="line">| dashboard                   | minikube | disabled     | Kubernetes                     |</span><br><span class="line">| default-storageclass        | minikube | enabled ✅   | Kubernetes                     |</span><br><span class="line">| efk                         | minikube | disabled     | 3rd party (Elastic)            |</span><br><span class="line">| freshpod                    | minikube | disabled     | Google                         |</span><br><span class="line">| gcp-auth                    | minikube | disabled     | Google                         |</span><br></pre></td></tr></table></figure>
+
+<p>举例：</p>
+<ul>
+<li>DNS，它在 Kubernetes 集群里实现了域名解析服务，能够让我们以域名而不是 IP 地址的方式来互相通信，是服务发现和负载均衡的基础。由于它对微服务、服务网格等架构至关重要，所以基本上是 Kubernetes 的必备插件。</li>
+<li>Dashboard 就是仪表盘，为 Kubernetes 提供了一个图形化的操作界面，非常直观友好，虽然大多数 Kubernetes 工作都是使用命令行 kubectl，但有的时候在 Dashboard 上查看信息也是挺方便的。</li>
+</ul>
+<p>只要在 minikube 环境里执行一条简单的命令，就可以自动用浏览器打开 Dashboard 页面，而且还支持中文：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">uping@yuping:~$ minikube dashboard</span><br><span class="line">🤔  正在验证 dashboard 运行情况 ...</span><br><span class="line">🚀  Launching proxy ...</span><br><span class="line">🤔  正在验证 proxy 运行状况 ...</span><br><span class="line">🎉  Opening http://127.0.0.1:42781/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/ in your default browser...</span><br><span class="line">Gtk-Message: 15:06:43.935: Not loading module &quot;atk-bridge&quot;: The functionality is provided by GTK natively. Please try to not load it.</span><br></pre></td></tr></table></figure>
+
+<p>小结：<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/e7c616826c1c786e72d98a741e1ef8db.jpeg" alt="   "></p>
+<hr>
+<h3 id="YAML"><a href="#YAML" class="headerlink" title="YAML"></a>YAML</h3><h4 id="声明式与命令式"><a href="#声明式与命令式" class="headerlink" title="声明式与命令式"></a>声明式与命令式</h4><p>Docker 命令和 Dockerfile 就属于“命令式”，大多数编程语言也属于命令式，特点是交互性强，注重顺序和过程，必须“告诉”计算机每步该做什么，所有的步骤都列清楚。</p>
+<p>“声明式”，在 Kubernetes 出现之前比较少见，它与“命令式”完全相反，不关心具体的过程，更注重结果。不需要“教”计算机该怎么做，只要告诉它一个目标状态，它自己就会想办法去完成任务，相比起来自动化、智能化程度更高。</p>
+<h4 id="yaml-语法"><a href="#yaml-语法" class="headerlink" title="yaml 语法"></a>yaml 语法</h4><p>YAML 的官网（<a target="_blank" rel="noopener" href="https://yaml.org/%EF%BC%89">https://yaml.org/）</a></p>
+<p><strong>YAML 是 JSON 的超集</strong>，支持整数、浮点数、布尔、字符串、数组和对象等数据类型。任何合法的 JSON 文档也都是 YAML 文档。</p>
+<ul>
+<li>使用空白与缩进表示层次（有点类似 Python），可以不使用花括号和方括号</li>
+<li>可以使用 # 书写注释，比起 JSON 是很大的改进</li>
+<li>对象（字典）的格式与 JSON 基本相同，但 Key 不需要使用双引号</li>
+<li>数组（列表）是使用 - 开头的清单形式（有点类似 MarkDown）</li>
+<li>表示对象的 : 和表示数组的 - 后面都必须要有空格</li>
+<li>可以使用 — 在一个文件里分隔多个 YAML 对象，也就是说<strong>一个 yaml 中可定义多个 pod</strong></li>
+</ul>
+<h4 id="API-对象"><a href="#API-对象" class="headerlink" title="API 对象"></a>API 对象</h4><p>Kubernetes 归纳总结了 Google 多年的经验，在理论层面抽象出了很多个概念，用来描述系统的管理运维工作，这些概念就叫做“<strong>API 对象</strong>”，来源于 Kubernetes 组件 <strong>apiserver</strong>。</p>
+<p>使用 kubectl api-resources 来查看当前 Kubernetes 版本支持的所有对象：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl api-resources</span><br></pre></td></tr></table></figure>
+
+<p>加上一个参数 –v&#x3D;9，它会显示出详细的命令执行过程，清楚地看到发出的 HTTP 请求，比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl get pod --v=9</span><br></pre></td></tr></table></figure>
+
+<p>举例：ngx-pod.yml</p>
+<p>运行 Nginx 的命令 <code>kubectl run</code>，和 Docker 一样是“命令式”的：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl run ngx --image=nginx:alpine</span><br></pre></td></tr></table></figure>
+
+<p>改写成“声明式”的 YAML:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">apiVersion: v1</span><br><span class="line">kind: Pod</span><br><span class="line">metadata:</span><br><span class="line">  name: ngx-pod</span><br><span class="line">  labels:</span><br><span class="line">    env: demo</span><br><span class="line">    owner: yuping</span><br><span class="line">spec:</span><br><span class="line">  containers:</span><br><span class="line">  - image: nginx:alpine</span><br><span class="line">    name: ngx</span><br><span class="line">    ports:</span><br><span class="line">    - containerPort: 80</span><br></pre></td></tr></table></figure>
+
+<p>因为 API 对象采用标准的 HTTP 协议，为了方便理解，借鉴一下 HTTP 的报文格式，把 API 对象的描述分成“header”和“body”两部分，“header”包含的是 API 对象的基本信息，有三个字段：<strong>apiVersion</strong>、<strong>kind</strong>、<strong>metadata</strong>。</p>
+<ul>
+<li>apiVersion 表示操作这种资源的 API 版本号，由于 Kubernetes 的迭代速度很快，不同的版本创建的对象会有差异，为了区分这些版本就需要使用 apiVersion 这个字段，比如 v1、v1alpha1、v1beta1 等等</li>
+<li>kind 表示资源对象的类型，这个应该很好理解，比如 Pod、Node、Job、Service 等等</li>
+<li>metadata 这个字段顾名思义，表示的是资源的一些“元信息”，也就是用来标记对象，方便 Kubernetes 管理的一些信息</li>
+</ul>
+<p>和 HTTP 协议一样，“header”里的 apiVersion、kind、metadata 这三个字段是任何对象都必须有的，而“body”部分则会与对象特定相关，每种对象会有不同的规格定义，在 YAML 里就表现为 spec 字段（即 specification），表示我们对对象的“期望状态”（desired status）。</p>
+<p>使用 kubectl apply、kubectl delete，再加上参数 -f，创建或者删除对象：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">kubectl apply -f ngx-pod.yml</span><br><span class="line">kubectl delete -f ngx-pod.yml</span><br></pre></td></tr></table></figure>
+
+<h4 id="编写yaml"><a href="#编写yaml" class="headerlink" title="编写yaml"></a>编写yaml</h4><p>查询 Kubernetes 的官方参考文档（<a target="_blank" rel="noopener" href="https://kubernetes.io/docs/reference/kubernetes-api/%EF%BC%89">https://kubernetes.io/docs/reference/kubernetes-api/）</a></p>
+<p>技巧1</p>
+<p><code>kubectl api-resources</code> 显示出资源对象相应的 API 版本和类型，比如 Pod 的版本是“v1”，Ingress 的版本是“networking.k8s.io&#x2F;v1”，照着它写。</p>
+<p>技巧2，<code>kubectl explain</code>，它相当于是 Kubernetes 自带的 API 文档，会给出对象字段的详细说明。比如想要看 Pod 里的字段该怎么写，就可以这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">kubectl explain pod</span><br><span class="line">kubectl explain pod.metadata</span><br><span class="line">kubectl explain pod.spec</span><br><span class="line">kubectl explain pod.spec.containers</span><br></pre></td></tr></table></figure>
+
+<p>技巧3</p>
+<p>kubectl 的两个特殊参数 <strong>–dry-run&#x3D;client</strong> <strong>和</strong> <strong>-o yaml</strong>，前者是空运行，后者是生成 YAML 格式，结合起来使用就会让 kubectl 不会有实际的创建动作，而只生成 YAML 文件。例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl run ngx --image=nginx:alpine --dry-run=client -o yaml</span><br><span class="line">apiVersion: v1</span><br><span class="line">kind: Pod</span><br><span class="line">metadata:</span><br><span class="line">  creationTimestamp: null</span><br><span class="line">  labels:</span><br><span class="line">    run: ngx</span><br><span class="line">  name: ngx</span><br><span class="line">spec:</span><br><span class="line">  containers:</span><br><span class="line">  - image: nginx:alpine</span><br><span class="line">    name: ngx</span><br><span class="line">    resources: &#123;&#125;</span><br><span class="line">  dnsPolicy: ClusterFirst</span><br><span class="line">  restartPolicy: Always</span><br><span class="line">status: &#123;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>或者</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">export out=&quot;--dry-run=client -o yaml&quot;</span><br><span class="line">kubectl run ngx --image=nginx:alpine $out</span><br></pre></td></tr></table></figure>
+
+<p>或者重定向到一个文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl run ngx --image=nginx:alpine --dry-run=client -o yaml  &gt;&gt; generate_file.yaml</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="Pod"><a href="#Pod" class="headerlink" title="Pod"></a>Pod</h3><h4 id="概念"><a href="#概念" class="headerlink" title="概念"></a>概念</h4><p>Pod 是一种包含了很多组件、成员的一种结构。</p>
+<p>背景：多个容器需要协作时，相互的隔离性，对于某些相互作用，带有一定的不便。</p>
+<p><strong>为了解决这样多应用联合运行的问题，同时还要不破坏容器的隔离，就需要在容器外面再建立一个“收纳舱”</strong>，让多个容器既保持相对独立，又能够小范围共享网络、存储等资源，而且永远是“绑在一起”的状态。</p>
+<p>在 Pod 的 YAML 里，“spec.containers”字段其实是一个数组，里面允许定义多个容器。</p>
+<p>Pod 是对容器的“打包”，里面的容器是一个整体，一起调度、一起运行，不会出现分离的情况，且 Pod 属于 Kubernetes，可以在不触碰下层容器的情况下任意定制修改。</p>
+<p>Kubernetes 让 Pod 去编排处理容器，把 Pod 作为应用调度部署的<strong>最小单位</strong>，基于 Pod 可以构建出更多更复杂的业务形态。</p>
+<p>以 Pod 为中心的 Kubernetes 资源对象关系图：<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/b6fc16d119c00e5f94262e40ac3dcf93.jpeg" alt="在这里插入图片描述"></p>
+<h4 id="YAML-描述-Pod"><a href="#YAML-描述-Pod" class="headerlink" title="YAML 描述 Pod"></a>YAML 描述 Pod</h4><p>Pod 也是 API 对象，所以它也必然具有 <strong>apiVersion</strong>、<strong>kind</strong>、<strong>metadata、spec</strong> 这四个基本组成部分。</p>
+<p>“apiVersion”和“kind”这两个字段很简单，对于 Pod 来说分别是固定的值 v1 和 Pod，而一般来说，“metadata”里应该有 name 和 labels 这两个字段。</p>
+<p>举例</p>
+<p>下面这段 YAML 代码就描述了一个简单的 Pod，名字是“busy-pod”，再附加上一些标签：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">apiVersion: v1</span><br><span class="line">kind: Pod</span><br><span class="line">metadata:</span><br><span class="line">  name: busy-pod</span><br><span class="line">  labels:</span><br><span class="line">    owner: chrono</span><br><span class="line">    env: demo</span><br><span class="line">    region: north</span><br><span class="line">    tier: back</span><br></pre></td></tr></table></figure>
+
+<p>“spec”字段由于需要管理、维护 Pod 这个 Kubernetes 的基本调度单元，里面有非常多的关键信息。</p>
+<p>里面的“containers”是一个数组，里面的每一个元素又是一个 container 对象，也就是容器。</p>
+<p>编写“busy-pod”的 spec 部分，添加 env、command、args 等字段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">spec:</span><br><span class="line">  containers:</span><br><span class="line">  - image: busybox:latest</span><br><span class="line">    name: busy</span><br><span class="line">    imagePullPolicy: IfNotPresent</span><br><span class="line">    env:</span><br><span class="line">      - name: os</span><br><span class="line">        value: &quot;ubuntu&quot;</span><br><span class="line">      - name: debug</span><br><span class="line">        value: &quot;on&quot;</span><br><span class="line">    command:</span><br><span class="line">      - /bin/echo</span><br><span class="line">    args:</span><br><span class="line">      - &quot;$(os), $(debug)&quot;</span><br></pre></td></tr></table></figure>
+
+<p>这里为 Pod 指定使用镜像 busybox:latest，拉取策略是 IfNotPresent ，然后定义了 os 和 debug 两个环境变量，启动命令是 &#x2F;bin&#x2F;echo，参数里输出刚才定义的环境变量。</p>
+<p>YAML 在 spec.containers 字段里用“声明式”把容器的运行状态描述得非常清晰准确，要比 docker run 那长长的命令行要整洁的多，对人、对机器都非常友好。</p>
+<h4 id="kubectl-操作-Pod"><a href="#kubectl-操作-Pod" class="headerlink" title="kubectl 操作 Pod"></a>kubectl 操作 Pod</h4><p>前面提到，使用 kubectl apply、kubectl delete，再加上参数 -f，创建或者删除对象：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">kubectl apply -f ngx-pod.yml</span><br><span class="line">kubectl delete -f ngx-pod.yml</span><br></pre></td></tr></table></figure>
+
+<ol>
+<li><p>先启动 minikube</p>
+<p><code>minikube start --kubernetes-version=v1.23.3 --image-mirror-country=&#39;cn&#39; --force</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">minikube start --kubernetes-version=v1.23.3</span><br></pre></td></tr></table></figure></li>
+<li><p>生成一个 YAML 样板文件，用来创建 Pod</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kubectl run ngx --image=nginx:alpine --dry-run=client -o yaml  &gt;&gt; ngx-pod.yml</span><br></pre></td></tr></table></figure></li>
+<li><p>运行一个 pod</p>
+<p><code>kubectl apply -f ngx-pod.yml</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl apply -f ngx-pod.yml</span><br><span class="line">pod/ngx-pod created</span><br></pre></td></tr></table></figure></li>
+<li><p>查看 Pod 列表和运行状态</p>
+<p><code>kubectl get pod</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl get pod</span><br><span class="line">NAME      READY   STATUS    RESTARTS   AGE</span><br><span class="line">ngx-pod   1/1     Running   0          16s</span><br></pre></td></tr></table></figure></li>
+<li><p>删除 pod</p>
+<p>因为我们在 YAML 里定义了“name”字段，所以也可以在删除的时候直接指定名字来删除</p>
+<p><code>kubectl delete pod ngx-pod</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl delete pod ngx-pod</span><br><span class="line">pod &quot;ngx-pod&quot; deleted</span><br></pre></td></tr></table></figure></li>
+<li><p>查看输出信息</p>
+<p><code>kubectl logs ngx-pod</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl logs ngx-pod</span><br><span class="line">/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration</span><br><span class="line">/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/</span><br><span class="line">/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh</span><br><span class="line">10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf</span><br><span class="line">10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf</span><br><span class="line">/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh</span><br><span class="line">/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh</span><br><span class="line">/docker-entrypoint.sh: Configuration complete; ready for start up</span><br><span class="line">2023/02/04 06:07:45 [notice] 1#1: using the &quot;epoll&quot; event method</span><br><span class="line">2023/02/04 06:07:45 [notice] 1#1: nginx/1.23.3</span><br><span class="line">2023/02/04 06:07:45 [notice] 1#1: built by gcc 12.2.1 20220924 (Alpine 12.2.1_git20220924-r4)</span><br><span class="line">2023/02/04 06:07:45 [notice] 1#1: OS: Linux 5.15.0-58-generic</span><br><span class="line">2023/02/04 06:07:45 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 104857</span><br></pre></td></tr></table></figure></li>
+<li><p>检查详细信息</p>
+<p><code>kubectl describe pod ngx-pod</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl describe pod ngx-pod</span><br><span class="line">Name:         ngx-pod</span><br><span class="line">Namespace:    default</span><br><span class="line">Priority:     0</span><br><span class="line">Node:         minikube/192.168.49.2</span><br><span class="line">Start Time:   Sat, 04 Feb 2023 14:07:44 +0800</span><br><span class="line">Labels:       env=demo</span><br><span class="line">              owner=chrono</span><br><span class="line">Annotations:  &lt;none&gt;</span><br><span class="line">Status:       Running</span><br><span class="line">IP:           172.17.0.2</span><br><span class="line">IPs:</span><br><span class="line">  IP:  172.17.0.2</span><br><span class="line">Containers:</span><br><span class="line">  ngx:</span><br><span class="line">    Container ID:   docker://10435597863f739e26616ab72b13249d8b6a043665df3bd96009892134604240</span><br><span class="line">    Image:          nginx:alpine</span><br><span class="line">    Image ID:       docker-pullable://nginx@sha256:659610aadb34b7967dea7686926fdcf08d588a71c5121edb094ce0e4cdbc45e6</span><br><span class="line">    Port:           80/TCP</span><br><span class="line">    Host Port:      0/TCP</span><br><span class="line">    State:          Running</span><br><span class="line">      Started:      Sat, 04 Feb 2023 14:07:45 +0800</span><br><span class="line">    Ready:          True</span><br><span class="line">    Restart Count:  0</span><br><span class="line">    Environment:    &lt;none&gt;</span><br><span class="line">    Mounts:</span><br><span class="line">      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xmm57 (ro)</span><br><span class="line">Conditions:</span><br><span class="line">  Type              Status</span><br><span class="line">  Initialized       True</span><br><span class="line">  Ready             True</span><br></pre></td></tr></table></figure></li>
+<li><p>拷贝文件</p>
+<p>kubectl 也提供与 docker 类似的 cp 和 exec 命令，kubectl cp 可以把本地文件拷贝进 Pod，kubectl exec 是进入 Pod 内部执行 Shell 命令，用法也差不多。</p>
+<p><code>kubectl cp testfile my-pod:/path</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl cp test_cp.txt ngx-pod:/tmp</span><br></pre></td></tr></table></figure>
+
+<p>kubectl exec 的命令格式与 Docker 有一点小差异，需要在 Pod 后面加上 –，把 kubectl 的命令与 Shell 命令分隔开。</p>
+<p><code>kubectl exec -it my-pod -- sh</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yuping@yuping:~/kubernetes$ kubectl exec -it ngx-pod -- sh</span><br><span class="line">/ # cat /tmp/test_cp.txt</span><br><span class="line">test cp command with kubectl.</span><br></pre></td></tr></table></figure></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/tooling/" rel="tag"># tooling</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2023/02/05/cd8d6181/" rel="prev" title="Docker 入门">
+                  <i class="fa fa-angle-left"></i> Docker 入门
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2023/02/22/0fb8b21f/" rel="next" title="Mac 上搭建 iOS WebDriverAgent 环境">
+                  Mac 上搭建 iOS WebDriverAgent 环境 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

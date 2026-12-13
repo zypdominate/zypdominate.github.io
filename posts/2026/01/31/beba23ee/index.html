@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="AI 趋势下，学习 LangChain 框架，理解模型调用、提示模板、链式组合、RAG 检索增强生成、Agent 工具调用。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="浅学 LangChain，AI 赋能软件测试">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2026/01/31/beba23ee/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="AI 趋势下，学习 LangChain 框架，理解模型调用、提示模板、链式组合、RAG 检索增强生成、Agent 工具调用。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-01-31T15:04:00.000Z">
+<meta property="article:modified_time" content="2026-01-31T15:04:00.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="testing">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2026/01/31/beba23ee/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2026/01/31/beba23ee/","path":"posts/2026/01/31/beba23ee/","title":"浅学 LangChain，AI 赋能软件测试"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>浅学 LangChain，AI 赋能软件测试 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%EF%BC%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%8E-LangChain-%E5%9F%BA%E7%A1%80"><span class="nav-text">第一阶段：大模型与 LangChain 基础</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1-1-LangChain-%E7%AE%80%E4%BB%8B%E4%B8%8E%E6%9E%B6%E6%9E%84"><span class="nav-text">1.1 LangChain 简介与架构</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#1-2-LangChain%E5%9C%A8%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95%E4%B8%AD%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="nav-text">1.2 LangChain在软件测试中应用场景</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#1-3-LangChain-%E5%AE%89%E8%A3%85%E4%B8%8E%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"><span class="nav-text">1.3 LangChain 安装与环境配置</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#1-3-1-LangChain%E8%B0%83%E7%94%A8OpenAI-GPT"><span class="nav-text">1.3.1 LangChain调用OpenAI GPT</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#1-3-2-LangChain%E8%B0%83%E7%94%A8%E5%9C%A8%E7%BA%BFDeepSeek"><span class="nav-text">1.3.2 LangChain调用在线DeepSeek</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#1-3-3-%E8%B0%83%E7%94%A8%E6%9C%AC%E5%9C%B0-Ollama-%E9%83%A8%E7%BD%B2%E7%9A%84-DeepSeek"><span class="nav-text">1.3.3 调用本地 Ollama 部署的 DeepSeek</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#1-3-4-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B%E5%B0%81%E8%A3%85"><span class="nav-text">1.3.4 调用模型封装</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%EF%BC%9ALangChain%E6%A8%A1%E5%9E%8BIO"><span class="nav-text">第二阶段：LangChain模型IO</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#2-1-1-PromptTemplate"><span class="nav-text">2.1.1 PromptTemplate</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-1-2-ChatPromptTemplate"><span class="nav-text">2.1.2 ChatPromptTemplate</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-2-%E8%BE%93%E5%87%BA%E8%A7%A3%E6%9E%90%E5%99%A8%EF%BC%88Output-Parsers%EF%BC%89"><span class="nav-text">2.2 输出解析器（Output Parsers）</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-1-StrOutputParser"><span class="nav-text">2.2.1 StrOutputParser</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-2-JsonOutputParser"><span class="nav-text">2.2.2 JsonOutputParser</span></a><ol class="nav-child"><li class="nav-item nav-level-6"><a class="nav-link" href="#2-2-2-1-%E8%BE%93%E5%87%BA%E2%80%9C%E7%BA%AF-JSON%E2%80%9D"><span class="nav-text">2.2.2.1 输出“纯 JSON”</span></a></li></ol></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-2-3-PydanticOutputParser"><span class="nav-text">2.2.3 PydanticOutputParser</span></a><ol class="nav-child"><li class="nav-item nav-level-6"><a class="nav-link" href="#2-2-3-1-Pydantic"><span class="nav-text">2.2.3.1 Pydantic</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5%EF%BC%9ALCEL%E8%AF%AD%E6%B3%95%E5%92%8CChain"><span class="nav-text">第三阶段：LCEL语法和Chain</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#3-1-%E4%BB%80%E4%B9%88%E6%98%AF-Chain%EF%BC%9F"><span class="nav-text">3.1 什么是 Chain？</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-2-LCEL-Chain"><span class="nav-text">3.2 LCEL Chain</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-3-%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BAStream"><span class="nav-text">3.3 流式输出Stream</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5%EF%BC%9ALangChain%E4%B8%8ERAG"><span class="nav-text">第四阶段：LangChain与RAG</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#4-1-RAG%E4%BB%8B%E7%BB%8D"><span class="nav-text">4.1 RAG介绍</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#4-1-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81RAG"><span class="nav-text">4.1.1 为什么需要RAG</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-1-2-RAG%E5%AE%9E%E7%8E%B0%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B"><span class="nav-text">4.1.2 RAG实现基本流程</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4-2-%E6%96%87%E6%A1%A3%E5%A4%84%E7%90%86"><span class="nav-text">4.2 文档处理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#4-2-1-%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%EF%BC%88Document-Loader%EF%BC%89"><span class="nav-text">4.2.1 文档加载（Document Loader）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-2-2-%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%EF%BC%88Text-Splitters%EF%BC%89"><span class="nav-text">4.2.2 文档切分（Text Splitters）</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4-3-%E5%90%91%E9%87%8F%E5%8C%96%EF%BC%88Embeddings%EF%BC%89"><span class="nav-text">4.3 向量化（Embeddings）</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#4-3-1-%E5%90%91%E9%87%8F"><span class="nav-text">4.3.1 向量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-3-2-Embedding%E6%A8%A1%E5%9E%8B"><span class="nav-text">4.3.2 Embedding模型</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-3-3-%E5%90%91%E9%87%8F%E7%9B%B8%E4%BC%BC%E5%BA%A6"><span class="nav-text">4.3.3 向量相似度</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-3-4-%E5%B8%B8%E8%A7%81Embedding-%E6%A8%A1%E5%9E%8B"><span class="nav-text">4.3.4 常见Embedding 模型</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4-4-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%88Vector-Stores%EF%BC%89"><span class="nav-text">4.4 向量数据库（Vector Stores）</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#4-4-1-VS%E6%99%AE%E9%80%9A%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="nav-text">4.4.1 VS普通数据库</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-4-2-LangChain-%E6%94%AF%E6%8C%81%E5%93%AA%E4%BA%9B%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%9F"><span class="nav-text">4.4.2 LangChain 支持哪些向量数据库？</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4-5-RAG%E7%B3%BB%E7%BB%9F%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="nav-text">4.5 RAG系统完整代码实现</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E9%98%B6%E6%AE%B5%EF%BC%9ALangChain-%E8%BF%9B%E9%98%B6%E6%A8%A1%E5%9D%97%E8%AE%B2%E8%A7%A3"><span class="nav-text">第五阶段：LangChain 进阶模块讲解</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#5-1-Message-History-%E6%A8%A1%E5%9D%97"><span class="nav-text">5.1 Message History 模块</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#5-1-1-%E4%BF%9D%E5%AD%98%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BF%86"><span class="nav-text">5.1.1 保存历史记忆</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#5-1-2-%E6%8C%81%E4%B9%85%E5%8C%96%E5%8E%86%E5%8F%B2%E8%AE%B0%E5%BF%86"><span class="nav-text">5.1.2 持久化历史记忆</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#5-2-Agent-Tool-%E6%A8%A1%E5%9D%97%E8%AF%A6%E8%A7%A3"><span class="nav-text">5.2 Agent &amp; Tool 模块详解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#5-2-2-Agent-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5"><span class="nav-text">5.2.2 Agent 核心概念</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#5-2-3-Tools-%E5%B7%A5%E5%85%B7%E8%AF%A6%E8%A7%A3"><span class="nav-text">5.2.3 Tools 工具详解</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#5-2-4-%E8%B0%83%E7%94%A8LangChain%E5%86%85%E7%BD%AE%E5%B7%A5%E5%85%B7"><span class="nav-text">5.2.4 调用LangChain内置工具</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%85%AD%E9%98%B6%E6%AE%B5%EF%BC%9A%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%981-AutoGen%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC%E7%94%9F%E6%88%90%E5%99%A8"><span class="nav-text">第六阶段：项目实战1-AutoGen自动化脚本生成器</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#6-1-%E9%A1%B9%E7%9B%AE%E7%9B%AE%E6%A0%87"><span class="nav-text">6.1 项目目标</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6-2-%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84"><span class="nav-text">6.2 项目目录结构</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6-3-%E6%A8%A1%E5%9D%97%E5%8A%9F%E8%83%BD%E8%AF%A6%E8%A7%A3"><span class="nav-text">6.3 模块功能详解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#6-3-1-%E8%A7%A3%E6%9E%90Swagger%E6%96%87%E6%A1%A3%E6%95%B0%E6%8D%AE%EF%BC%9A"><span class="nav-text">6.3.1 解析Swagger文档数据：</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#6-3-2-%E7%94%A8LLM%E7%94%9F%E6%88%90Pytest%E8%84%9A%E6%9C%AC%EF%BC%9A"><span class="nav-text">6.3.2 用LLM生成Pytest脚本：</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#6-3-3-Streamlit%E5%89%8D%E7%AB%AF%E9%A1%B5%E9%9D%A2%EF%BC%9A"><span class="nav-text">6.3.3 Streamlit前端页面：</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6-4-%E8%BF%90%E8%A1%8C%E6%AD%A5%E9%AA%A4"><span class="nav-text">6.4 运行步骤</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%83%E9%98%B6%E6%AE%B5%EF%BC%9A%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%982-%E4%BC%81%E4%B8%9A%E7%9F%A5%E8%AF%86%E5%BA%93%E9%97%AE%E7%AD%94%E7%B3%BB%E7%BB%9F"><span class="nav-text">第七阶段：项目实战2-企业知识库问答系统</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#7-1-%E9%A1%B9%E7%9B%AE%E7%9B%AE%E6%A0%87"><span class="nav-text">7.1 项目目标</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#7-2-%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84"><span class="nav-text">7.2 项目目录结构</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#7-3-%E6%A8%A1%E5%9D%97%E5%8A%9F%E8%83%BD%E8%AF%A6%E8%A7%A3"><span class="nav-text">7.3 模块功能详解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#7-3-1-%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9D%97%EF%BC%9A"><span class="nav-text">7.3.1 文档加载模块：</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#7-3-2-%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2-LLM-%E9%97%AE%E7%AD%94%E9%93%BE%EF%BC%9A"><span class="nav-text">7.3.2 向量检索 + LLM 问答链：</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#7-3-3-Streamlit-%E7%95%8C%E9%9D%A2%EF%BC%9A"><span class="nav-text">7.3.3 Streamlit 界面：</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#7-4-%E8%BF%90%E8%A1%8C%E6%AD%A5%E9%AA%A4"><span class="nav-text">7.4 运行步骤</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2026/01/31/beba23ee/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="浅学 LangChain，AI 赋能软件测试 | Magnolia's Blog">
+      <meta itemprop="description" content="AI 趋势下，学习 LangChain 框架，理解模型调用、提示模板、链式组合、RAG 检索增强生成、Agent 工具调用。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          浅学 LangChain，AI 赋能软件测试
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-01-31 23:04:00" itemprop="dateCreated datePublished" datetime="2026-01-31T23:04:00+08:00">2026-01-31</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>40k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1:06</span>
+    </span>
+</div>
+
+            <div class="post-description">AI 趋势下，学习 LangChain 框架，理解模型调用、提示模板、链式组合、RAG 检索增强生成、Agent 工具调用。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p><strong>代码仓库链接：<a target="_blank" rel="noopener" href="https://gitee.com/zypdominate/langchain-scratch">langchain-scratch</a></strong></p>
+<p>主要内容是通过实际动手来理解 LangChain 的各种功能，包括模型调用、提示模板、链式组合、RAG 检索增强生成、Agent 工具调用等等。</p>
+<h3 id="第一阶段：大模型与-LangChain-基础"><a href="#第一阶段：大模型与-LangChain-基础" class="headerlink" title="第一阶段：大模型与 LangChain 基础"></a>第一阶段：大模型与 LangChain 基础</h3><p>🎯 阶段目标：</p>
+<ul>
+<li>熟悉 LangChain 框架及其核心组成模块</li>
+<li>熟悉 LangChain 环境安装和配置</li>
+<li>掌握调用 OpenAI&#x2F;DeepSeek&#x2F;本地Ollama模型方法</li>
+<li>掌握 LangChain 调用模型封装和配置</li>
+</ul>
+<h4 id="1-1-LangChain-简介与架构"><a href="#1-1-LangChain-简介与架构" class="headerlink" title="1.1 LangChain 简介与架构"></a>1.1 LangChain 简介与架构</h4><p><strong>LangChain</strong> 是一个用于构建基于大语言模型（LLM）应用的开源框架。</p>
+<p>它的核心目标是：</p>
+<p>👉 帮助开发者更方便地将 LLM 与外部数据、工具和业务流程结合起来，构建更实用、更强大的 AI 应用。</p>
+<blockquote>
+<p>例如：RAG 问答系统、智能助理、多轮对话、Agent 自动决策工具人等。</p>
+</blockquote>
+<p>官方文档：<a target="_blank" rel="noopener" href="https://python.langchain.com/docs/introduction/">https://python.langchain.com/docs/introduction/</a></p>
+<p>LangChain 的核心组成可以分为以下几个模块：</p>
+<ul>
+<li><p><strong>1、模型接口（Model I&#x2F;O）</strong></p>
+<ul>
+<li><strong>模型（Model）</strong>：支持多种 LLM 提供商，如 OpenAI、Anthropic、Cohere、Hugging Face、Ollama 等。</li>
+<li><strong>提示模板（Prompt Templates）</strong>：用于构建和管理提示词，支持动态插值和格式化。</li>
+<li><strong>输出解析器（Output Parsers）</strong>：将 LLM 的输出解析为结构化数据，便于后续处理。</li>
+</ul>
+</li>
+<li><p><strong>2、链（Chains）</strong></p>
+<ul>
+<li>将多个组件组合成一个处理流程，实现复杂的任务，如问答系统、摘要生成等。</li>
+<li>支持自定义链的构建，满足特定应用需求。</li>
+</ul>
+</li>
+<li><p><strong>3、记忆（Memory）</strong></p>
+<ul>
+<li>用于存储和检索对话历史，实现上下文感知的交互。</li>
+<li>支持多种存储后端，如本地内存、数据库等。</li>
+</ul>
+</li>
+<li><p><strong>4、代理（Agents）</strong></p>
+<ul>
+<li>具备决策能力的组件，能够根据用户输入动态选择工具和操作路径。</li>
+<li>适用于需要多步骤推理和工具调用的复杂任务。</li>
+</ul>
+</li>
+<li><p><strong>5、工具（Tools）</strong></p>
+<ul>
+<li>外部功能接口，如搜索引擎、数据库查询、API 调用等。</li>
+<li>可被代理调用，扩展 LLM 的能力范围。</li>
+</ul>
+</li>
+<li><p><strong>6、检索器（Retrievers）</strong></p>
+<ul>
+<li>用于从外部知识库中检索相关文档，支持 RAG（Retrieval-Augmented Generation）模式。</li>
+<li>支持多种向量数据库和检索策略。</li>
+</ul>
+</li>
+<li><p><strong>7、文档加载器（Document Loaders）</strong></p>
+<ul>
+<li>用于加载和预处理各种格式的文档，如 PDF、HTML、Markdown 等。</li>
+<li>支持自定义加载器，满足特定数据源需求。</li>
+</ul>
+</li>
+</ul>
+<h4 id="1-2-LangChain在软件测试中应用场景"><a href="#1-2-LangChain在软件测试中应用场景" class="headerlink" title="1.2 LangChain在软件测试中应用场景"></a>1.2 LangChain在软件测试中应用场景</h4><p><strong>场景一： 测试用例生成</strong></p>
+<p>根据需求文档、接口文档或历史缺陷，自动生成测试用例。</p>
+<ul>
+<li>使用 <code>LangChain + RetrievalQA</code>，将需求文档上传至向量库，通过大模型生成结构化的测试用例（例如：测试点、步骤、预期结果等）。</li>
+<li>使用 <code>LangChain Expression Language (LCEL)</code> 组成链式流程：文档读取 ➝ 信息提取 ➝ 用例生成。</li>
+</ul>
+<p><strong>场景二： 测试脚本生成</strong></p>
+<p>根据自然语言的测试步骤生成自动化脚本（如 Selenium、Playwright、Pytest 脚本）。</p>
+<ul>
+<li>使用 LangChain Agent 工具调用 Code Interpreter 工具，支持 Python 脚本生成。</li>
+<li>可输入自然语言需求如：“帮我写一个登录功能的 Selenium 脚本”。</li>
+</ul>
+<p><strong>场景三、缺陷智能分析与聚类</strong></p>
+<p>分析大量历史缺陷数据，提取共性、进行分类、聚类分析。</p>
+<ul>
+<li>将缺陷描述、日志等向量化存储，使用 <code>LangChain + FAISS/Chroma</code> 构建缺陷知识库。</li>
+<li>使用 LLM 进行缺陷聚类、趋势总结，识别高频缺陷。</li>
+</ul>
+<p><strong>场景四、日志异常分析</strong></p>
+<p>测试过程中获取的服务日志量庞大，手动排查异常低效。</p>
+<ul>
+<li>将日志拆分后存入向量库。</li>
+<li>构建 LangChain 问答链，实现“我这个请求超时是因为啥？”这类查询。</li>
+<li>配合 LLM 实现智能摘要与重点异常提示。</li>
+</ul>
+<p><strong>场景五、接口文档解析与测试自动化</strong></p>
+<p>通过接口文档自动生成接口测试用例和测试数据。</p>
+<ul>
+<li>LangChain 加载 Swagger 或 Markdown 文档，使用 LLM 提取字段、参数、请求类型。</li>
+<li>自动生成接口请求模板 + 边界值组合。</li>
+</ul>
+<p><strong>场景六、测试知识助手 &#x2F; Copilot 助手</strong></p>
+<p>为测试团队提供一个智能助手，回答关于测试工具、用例设计、脚本开发、项目环境等问题。</p>
+<ul>
+<li>使用 LangChain + RAG 构建内部知识库（上传测试相关文档如测试策略、测试标准、平台操作手册等）。</li>
+<li>支持对话式问答，如“pytest 参数化怎么用？”、“我们项目的接口测试标准是啥？”。</li>
+</ul>
+<h4 id="1-3-LangChain-安装与环境配置"><a href="#1-3-LangChain-安装与环境配置" class="headerlink" title="1.3 LangChain 安装与环境配置"></a>1.3 LangChain 安装与环境配置</h4><blockquote>
+<p>Miniconda 是轻量级、灵活性强的 Python 虚拟环境管理工具，可以用于在同一个机器上安装不同 Python 版本的软件包及其依赖，并能够在不同的 Python 环境之间切换。</p>
+</blockquote>
+<p>下载地址：<a target="_blank" rel="noopener" href="https://docs.conda.io/en/latest/miniconda.html">https://docs.conda.io/en/latest/miniconda.html</a></p>
+<p>验证conda是否安装成功：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda --version</span><br></pre></td></tr></table></figure>
+
+<p>miniconda使用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">conda create -n langchain python=3.10 -y		# 创建一个 Python 3.10 的环境，名为 langchain</span><br><span class="line">conda activate langchain						# 激活虚拟环境</span><br><span class="line">conda env list									# 列出当前所有的虚拟环境</span><br><span class="line">conda deactivate								# 退出当前环境</span><br></pre></td></tr></table></figure>
+
+<p>安装 LangChain 相关依赖：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">pip install langchain==0.3.25				# langchain库</span><br><span class="line">pip install langchain-openai==0.3.16  		# OpenAI 集成</span><br><span class="line">pip install langchain-deepseek==0.1.3     	# DeepSeek 云端集成</span><br><span class="line">pip install langchain-ollama==0.3.2       	# Ollama 本地模型支持</span><br></pre></td></tr></table></figure>
+
+<h5 id="1-3-1-LangChain调用OpenAI-GPT"><a href="#1-3-1-LangChain调用OpenAI-GPT" class="headerlink" title="1.3.1 LangChain调用OpenAI GPT"></a>1.3.1 LangChain调用OpenAI GPT</h5><p>注册 OpenAI 账户，并且创建获取 API Key <a target="_blank" rel="noopener" href="https://platform.openai.com/account/api-keys">https://platform.openai.com/account/api-keys</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">from langchain_openai import ChatOpenAI</span><br><span class="line"></span><br><span class="line">llm = ChatOpenAI(</span><br><span class="line">    model=&quot;gpt-4&quot;,</span><br><span class="line">    temperature=0.5,</span><br><span class="line">    api_key=&quot;sk-......&quot;</span><br><span class="line">)</span><br><span class="line">res = llm.invoke(&quot;写一个加密算法的接口测试用例&quot;)</span><br><span class="line">print(res)</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>temperature 是大语言模型（LLM）中的一个<strong>生成控制参数</strong>，它用于控制模型回答的 <strong>随机性和创造力</strong>，数值范围通常为 <strong>0 ~ 1</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th><strong>temperature 值</strong></th>
+<th><strong>特性</strong></th>
+<th><strong>示例表现</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>完全确定性（最可预测答案）</td>
+<td>更稳定、适合逻辑严密的任务</td>
+</tr>
+<tr>
+<td>0.3 ~ 0.5</td>
+<td>稍微有创意但仍相对稳定</td>
+<td>适合常规写作、编码、测试脚本生成</td>
+</tr>
+<tr>
+<td>0.7 ~ 1.0</td>
+<td>更具创造力、更发散</td>
+<td>适合头脑风暴、文案创意等场景</td>
+</tr>
+</tbody></table>
+<h5 id="1-3-2-LangChain调用在线DeepSeek"><a href="#1-3-2-LangChain调用在线DeepSeek" class="headerlink" title="1.3.2 LangChain调用在线DeepSeek"></a>1.3.2 LangChain调用在线DeepSeek</h5><p>注册 DeepSeek 账户，并且创建获取 API Key <a target="_blank" rel="noopener" href="https://platform.deepseek.com/api/_keys">https://platform.deepseek.com/api\_keys</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">from langchain_deepseek import ChatDeepSeek</span><br><span class="line"></span><br><span class="line">llm = ChatDeepSeek(</span><br><span class="line">    model=&quot;deepseek-chat&quot;,</span><br><span class="line">    temperature=0.5,</span><br><span class="line">    api_key=&quot;sk-acb9f39cbefa42e79d7d574fb23eda91&quot;</span><br><span class="line">)</span><br><span class="line">res = llm.invoke(&quot;请使用python和requests库编写一个登录的接口自动化脚本&quot;)</span><br><span class="line">print(res)</span><br></pre></td></tr></table></figure>
+
+<h5 id="1-3-3-调用本地-Ollama-部署的-DeepSeek"><a href="#1-3-3-调用本地-Ollama-部署的-DeepSeek" class="headerlink" title="1.3.3 调用本地 Ollama 部署的 DeepSeek"></a>1.3.3 调用本地 Ollama 部署的 DeepSeek</h5><blockquote>
+<p><strong>Ollama</strong> 是一个开源工具，旨在让你<strong>本地运行大语言模型（LLM）变得非常简单</strong>。只需一条命令，就可以下载并运行像 LLaMA、DeepSeek、Qwen 等强大的模型，而不需要自己配置复杂的依赖或 GPU 驱动。</p>
+</blockquote>
+<p>下载地址：<a target="_blank" rel="noopener" href="https://ollama.com/download">https://ollama.com/download</a></p>
+<p>验证ollama是否安装成功：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ollama --version</span><br></pre></td></tr></table></figure>
+
+<p>ollama操作命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ollama run deepseek-r1:1.5b					# 运行一个模型，第一次会自动下载模型</span><br><span class="line">ollama list									# 列出所有已安装的模型</span><br><span class="line">ollama remove deepseek-r1:1.5b				# 删除模型</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">from langchain_ollama import OllamaLLM</span><br><span class="line"></span><br><span class="line">llm = OllamaLLM(</span><br><span class="line">    model=&quot;deepseek-r1:1.5b&quot;,		#也可以是其他的ollama部署的本地模型，比如qwen2.5:7b</span><br><span class="line">    temperature=0.5,</span><br><span class="line">    base_url=&quot;http://localhost:11434&quot;</span><br><span class="line">)</span><br><span class="line">res = llm.invoke(&quot;请简单介绍性能测试中相关的指标&quot;)</span><br><span class="line">print(res)</span><br></pre></td></tr></table></figure>
+
+<h5 id="1-3-4-调用模型封装"><a href="#1-3-4-调用模型封装" class="headerlink" title="1.3.4 调用模型封装"></a>1.3.4 调用模型封装</h5><p>上述示例代码存在一个问题：api_key、model 等配置信息是直接写死的</p>
+<blockquote>
+<p>为了更安全、可维护，可以使用 .env 文件保存模型相关配置，并借助 python-dotenv 加载 .env 文件中的配置到环境变量，让配置与代码解耦。</p>
+</blockquote>
+<p>目录结构如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">project/</span><br><span class="line">├── .env              		 # 本地配置</span><br><span class="line">├── llm_factory.py           # 模型工厂，提供所有模型的封装</span><br></pre></td></tr></table></figure>
+
+<p><code>.env</code>配置文件内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"># 可选值：ollama | openai | deepseek</span><br><span class="line">LLM_PROVIDER=openai</span><br><span class="line"></span><br><span class="line"># OpenAI</span><br><span class="line">OPENAI_API_KEY=sk-xxx</span><br><span class="line">OPENAI_MODEL=gpt-4</span><br><span class="line"></span><br><span class="line"># DeepSeek</span><br><span class="line">DEEPSEEK_API_KEY=ds-xxx</span><br><span class="line">DEEPSEEK_MODEL=deepseek-chat</span><br><span class="line"></span><br><span class="line"># Ollama</span><br><span class="line">OLLAMA_MODEL=qwen:7b</span><br></pre></td></tr></table></figure>
+
+<p><code>llm_factory.py</code>文件内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">from langchain_ollama import OllamaLLM</span><br><span class="line">from langchain_openai import ChatOpenAI</span><br><span class="line">from langchain_deepseek import ChatDeepSeek</span><br><span class="line">from dotenv import load_dotenv</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line">load_dotenv()</span><br><span class="line"></span><br><span class="line">LLM_PROVIDER = os.getenv(&quot;LLM_PROVIDER&quot;)</span><br><span class="line"></span><br><span class="line">def get_llm(temperature=0.5):</span><br><span class="line">    if LLM_PROVIDER== &quot;ollama&quot;:</span><br><span class="line">        return OllamaLLM(</span><br><span class="line">          model=os.getenv(&quot;OLLAMA_MODEL&quot;),</span><br><span class="line">          temperature=temperature</span><br><span class="line">        )</span><br><span class="line">    elif LLM_PROVIDER == &quot;openai&quot;:</span><br><span class="line">        return ChatOpenAI(</span><br><span class="line">          openai_api_key=os.getenv(&quot;OPENAI_API_KEY&quot;),</span><br><span class="line">          model_name=os.getenv(&quot;OPENAI_MODEL&quot;),</span><br><span class="line">          temperature=temperature</span><br><span class="line">        )</span><br><span class="line">    elif LLM_PROVIDER == &quot;deepseek&quot;:</span><br><span class="line">        return ChatDeepSeek(</span><br><span class="line">           model_name=os.getenv(&quot;DEEPSEEK_MODEL&quot;),</span><br><span class="line">           api_key=os.getenv(&quot;DEEPSEEK_API_KEY&quot;),</span><br><span class="line">           temperature=temperature,</span><br><span class="line">        )</span><br><span class="line">    else:</span><br><span class="line">        raise ValueError(f&quot;不支持的 LLM_PROVIDER: &#123;LLM_PROVIDER&#125;&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>封装之后优势：</p>
+<ul>
+<li><strong>解耦配置</strong>：模型参数和密钥都写在 .env，方便多人协作</li>
+<li><strong>支持多模型切换</strong>：通过修改 .env 即可切换模型，无需改代码</li>
+<li><strong>代码结构清晰</strong>：统一用 get_llm() 创建模型，主程序更简洁</li>
+<li><strong>适配本地和云大模型服务</strong>：支持 Ollama（本地） 和 OpenAI&#x2F;DeepSeek（云）</li>
+</ul>
+<h3 id="第二阶段：LangChain模型IO"><a href="#第二阶段：LangChain模型IO" class="headerlink" title="第二阶段：LangChain模型IO"></a>第二阶段：LangChain模型IO</h3><p>🎯 阶段目标：</p>
+<ul>
+<li>熟悉 Model I&#x2F;O 模块和组成部分</li>
+<li>熟悉输入格式化 PromptTemplate 和 ChatPromptTemplate</li>
+<li>熟悉输出解析器作用和常见的输出解析器</li>
+<li>掌握 StrOutputParser、JsonOutputParser、PydanticOutputParser</li>
+</ul>
+<blockquote>
+<p>在 LangChain 框架中，模型输入输出（Model I&#x2F;O）模块是与语言模型（如 GPT-4、Claude、ChatGLM 等）交互的核心组件。它负责处理输入数据的格式化、调用模型生成输出，并对输出结果进行解析。通过标准化的接口和流程，Model I&#x2F;O 模块简化了与不同模型的集成，提升了开发效率和代码的可维护性。</p>
+</blockquote>
+<p>Model I&#x2F;O 模块主要由以下三个部分组成：</p>
+<p><strong>输入格式化（Prompt Templates）</strong>：定义输入模板，结合用户输入生成模型提示词。即图中Format部分</p>
+<p><strong>模型调用（Models）</strong>：使用封装的模型接口发送请求，获取模型的原始输出。即图中Predict部分</p>
+<p><strong>输出解析（Output Parsers）</strong>：通过 Output Parser 将模型输出解析为结构化数据，供后续处理或展示。即图中Parse部分</p>
+<p>2.1 输入格式化（Prompt Templates）</p>
+<p>Prompt Templates 是用于构建模型输入的模板化工具。它们允许开发者将用户输入与预定义的模板结合，生成结构化的提示词，从而引导模型生成期望的输出。LangChain 提供了多种类型的 Prompt Templates，包括 Prompt Templates、ChatPromptTemplates 等，支持动态示例选择、上下文注入等高级功能。</p>
+<blockquote>
+<p>Prompt 是 LLM 输入的提示，决定模型的行为与输出内容，设计好坏直接决定输出质量</p>
+</blockquote>
+<h5 id="2-1-1-PromptTemplate"><a href="#2-1-1-PromptTemplate" class="headerlink" title="2.1.1 PromptTemplate"></a>2.1.1 PromptTemplate</h5><p>PromptTemplate（字符串模板） 是最简单的 Prompt 模板，接收一段带变量占位符的字符串，并在调用时填入实际内容，负责将用户提供的变量填入模板并输出最终 Prompt。</p>
+<p>默认使用 Python 的 f-string 语法 <code>&#123;变量名&#125;</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">from langchain.prompts import PromptTemplate</span><br><span class="line"></span><br><span class="line">template = &quot;&quot;&quot;</span><br><span class="line">你是一位经验丰富的软件测试工程师。</span><br><span class="line">请根据以下功能描述生成 3 条测试用例：</span><br><span class="line">功能：&#123;feature&#125;</span><br><span class="line">&quot;&quot;&quot;</span><br><span class="line">prompt_template = PromptTemplate.from_template(template)</span><br><span class="line">prompt = prompt_template.format(feature=&quot;用户注册功能&quot;)</span><br><span class="line">print(prompt)</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>from_template 快速从字符串生成模板</li>
+<li>.format() 用变量填充模板</li>
+</ul>
+<h5 id="2-1-2-ChatPromptTemplate"><a href="#2-1-2-ChatPromptTemplate" class="headerlink" title="2.1.2 ChatPromptTemplate"></a>2.1.2 ChatPromptTemplate</h5><p>ChatPromptTemplate（对话模板） 用于构建多轮对话场景，将“系统&#x2F;System”、“用户&#x2F;Human”、“助手&#x2F;Assistant”等角色消息组织成列表，通过角色和占位符组合，可以明确设定模型身份和对话内容，引导生成更符合预期的回复</p>
+<p>角色类型：</p>
+<table>
+<thead>
+<tr>
+<th><strong>角色名称</strong></th>
+<th><strong>简介</strong></th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>system</td>
+<td>系统角色</td>
+<td>定义 AI 的行为、角色、语气等，通常在对话开始时设定</td>
+</tr>
+<tr>
+<td>human</td>
+<td>用户输入</td>
+<td>模拟用户的提问、请求、输入等</td>
+</tr>
+<tr>
+<td>ai（或 assistant）</td>
+<td>AI 回复</td>
+<td>表示大模型以 AI 的身份回复内容</td>
+</tr>
+</tbody></table>
+<p>基础使用：一个系统 + 一个用户消息</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line"></span><br><span class="line">prompt_template = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一个有帮助的AI助手。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;请用一句话解释什么是LangChain。&quot;)</span><br><span class="line">])</span><br><span class="line">prompt = prompt_template.format_messages()</span><br><span class="line">print(prompt)</span><br></pre></td></tr></table></figure>
+
+<p>变量参数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line">prompt_template = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一个专业的&#123;domain&#125;。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;请编写一份关于&#123;feature&#125;的产品需求文档。&quot;)</span><br><span class="line">])</span><br><span class="line">prompt = prompt_template.format_messages(domain=&quot;产品专家&quot;, feature=&quot;登录&quot;)</span><br><span class="line">print(prompt)</span><br><span class="line">response = llm.invoke(prompt)</span><br><span class="line">print(response)</span><br></pre></td></tr></table></figure>
+
+<p>多轮上下文构建：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line">prompt_template = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一个测试工程师。请用专业术语回答。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;什么是接口自动化？&quot;),</span><br><span class="line">    (&quot;ai&quot;, &quot;接口自动化是指通过代码方式对系统提供的 API 进行功能验证。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;那什么是 Mock？&quot;)</span><br><span class="line">])</span><br><span class="line">prompt = prompt_template.format_messages()</span><br><span class="line">print(prompt)</span><br><span class="line">res = llm.invoke(prompt)</span><br><span class="line">print(res)</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th>PromptTemplate</th>
+<th>ChatPromptTemplate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构建方式</td>
+<td>单字符串模板</td>
+<td>多轮消息结构（system&#x2F;human&#x2F;ai）</td>
+</tr>
+<tr>
+<td>更适合用途</td>
+<td>单轮问答、任务指令</td>
+<td>多轮对话、角色扮演、上下文构建</td>
+</tr>
+</tbody></table>
+<h4 id="2-2-输出解析器（Output-Parsers）"><a href="#2-2-输出解析器（Output-Parsers）" class="headerlink" title="2.2 输出解析器（Output Parsers）"></a>2.2 输出解析器（Output Parsers）</h4><p>模型的原始输出通常是非结构化的文本，Output Parsers 负责将这些输出解析为结构化的数据格式，如字典、列表或自定义对象。LangChain 提供了多种解析器，如 StrOutputParser、JsonOutputParser、PydanticOutputParser等，支持从简单的字符串提取到复杂的 JSON 解析，满足不同的解析需求。</p>
+<blockquote>
+<p>在 RAG、数据抽取、API 集成等场景中，结构化输出可显著提升下游系统的稳定性和开发效率，保证输出格式一致，减少后续解析错误。</p>
+</blockquote>
+<h5 id="2-2-1-StrOutputParser"><a href="#2-2-1-StrOutputParser" class="headerlink" title="2.2.1 StrOutputParser"></a>2.2.1 StrOutputParser</h5><blockquote>
+<p>将 LLM 的输出保留为纯字符串（str）返回，不做任何结构化处理。</p>
+</blockquote>
+<p><strong>适用场景</strong>：当只需要模型的原始文本输出时。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import PromptTemplate</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 初始化解析器</span><br><span class="line">parser = StrOutputParser()</span><br><span class="line"></span><br><span class="line"># 创建提示模板</span><br><span class="line">prompt_template = PromptTemplate.from_template(&quot;请将下面的中文翻译成英文：&#123;text&#125;&quot;)</span><br><span class="line"></span><br><span class="line"># 构造提示</span><br><span class="line">prompt = prompt_template.format(text=&quot;今天天气很好&quot;)</span><br><span class="line"></span><br><span class="line"># 调用 LLM 并使用解析器</span><br><span class="line">res = llm.invoke(prompt)</span><br><span class="line">result = parser.invoke(res)</span><br><span class="line"></span><br><span class="line">print(&quot;原始输出：&quot;, res)</span><br><span class="line">print(&quot;解析后：&quot;, result)</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-2-2-JsonOutputParser"><a href="#2-2-2-JsonOutputParser" class="headerlink" title="2.2.2 JsonOutputParser"></a>2.2.2 JsonOutputParser</h5><p>比如：你让大模型提取一段话中的关键信息：“苹果手机售价5999元，现在还有200台库存。”</p>
+<p>你希望模型能输出成这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;产品名称&quot;: &quot;苹果手机&quot;,</span><br><span class="line">  &quot;价格&quot;: 5999,</span><br><span class="line">  &quot;库存&quot;: 200</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>那接下来你可以把这个数据：存进数据库、显示在网页上、传给 API 做下一步处理</p>
+<blockquote>
+<p>JsonOutputParser 会把模型返回的 JSON 字符串，直接转换为 Python 的字典（dict）或者列表（list）对象。</p>
+</blockquote>
+<p>适用场景：你期望模型返回的数据为 <strong>标准 JSON 格式</strong> 的场景，比如：信息抽取、问答结构化、表单填写、JSON 结果解析。</p>
+<p>案例：</p>
+<ul>
+<li><p>场景设定：你正在开发一个电商后台，想通过模型自动生成一条商品数据。</p>
+</li>
+<li><p>你问模型：</p>
+<blockquote>
+<p>“请提供一个产品的名称、价格和库存数量。”</p>
+</blockquote>
+<p>我们希望它输出结构如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;name&quot;: &quot;蓝牙耳机&quot;,</span><br><span class="line">  &quot;price&quot;: 299,</span><br><span class="line">  &quot;stock&quot;: 150</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>代码实现：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">from langchain_core.output_parsers import JsonOutputParser</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 初始化解析器</span><br><span class="line">parser = JsonOutputParser()</span><br><span class="line"></span><br><span class="line"># 创建提示模板</span><br><span class="line">prompt_template = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一个返回 JSON 数据的机器人。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;请提供一个产品的名称、价格和库存数量。&quot;)</span><br><span class="line">])</span><br><span class="line"></span><br><span class="line"># 构造提示</span><br><span class="line">prompt = prompt_template.format_messages()</span><br><span class="line"></span><br><span class="line"># 调用 LLM 并使用解析器</span><br><span class="line">res = llm.invoke(prompt)</span><br><span class="line">result = parser.invoke(res)</span><br><span class="line"></span><br><span class="line">print(&quot;原始输出：&quot;, res)</span><br><span class="line">print(&quot;解析后：&quot;, result)</span><br></pre></td></tr></table></figure>
+
+<h6 id="2-2-2-1-输出“纯-JSON”"><a href="#2-2-2-1-输出“纯-JSON”" class="headerlink" title="2.2.2.1 输出“纯 JSON”"></a>2.2.2.1 输出“纯 JSON”</h6><blockquote>
+<p>注意：LangChain 的 JsonOutputParser 是使用 json.loads() 直接反序列化的。如果输出中包含任何非 JSON 内容（如前缀、解释、markdown 等），就会抛出错误。</p>
+</blockquote>
+<p>比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">这是你要的 JSON：</span><br><span class="line">&#123;</span><br><span class="line">  &quot;name&quot;: &quot;蓝牙耳机&quot;,</span><br><span class="line">  &quot;price&quot;: 299,</span><br><span class="line">  &quot;stock&quot;: 150</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>LangChain 非常贴心地给我们提供了一个辅助方法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">parser.get_format_instructions()</span><br></pre></td></tr></table></figure>
+
+<p>这个方法返回一段提示内容，<strong>用于告诉大模型它必须输出标准 JSON 格式</strong>。例如，它返回类似这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Respond with a valid JSON object.</span><br></pre></td></tr></table></figure>
+
+<p>可以将它加入你的 Prompt，让 LLM 明确知道该如何输出，配合解析器使用更稳定。</p>
+<blockquote>
+<p>如果想让大模型输出结构化数据，而你只关心字段值，不关心字段类型校验 —— <code>JsonOutputParser</code> 就是最佳选择</p>
+</blockquote>
+<h5 id="2-2-3-PydanticOutputParser"><a href="#2-2-3-PydanticOutputParser" class="headerlink" title="2.2.3 PydanticOutputParser"></a>2.2.3 PydanticOutputParser</h5><p>PydanticOutputParser 是 LangChain 提供的一个 结构化输出解析器，用于将 LLM 返回的 JSON 字符串 直接解析为 Pydantic 模型对象（而非原始字典）。</p>
+<blockquote>
+<p>它结合了 <strong>JSON 解析 + 数据校验 + 类型转换</strong> 三重能力。</p>
+</blockquote>
+<p>适合需要强类型、安全解析的结构化应用场景，如：</p>
+<ul>
+<li>表单数据抽取</li>
+<li>结构化知识抽取</li>
+<li>与数据库&#x2F;后端接口对接</li>
+</ul>
+<h6 id="2-2-3-1-Pydantic"><a href="#2-2-3-1-Pydantic" class="headerlink" title="2.2.3.1 Pydantic"></a>2.2.3.1 Pydantic</h6><p>Pydantic 是一个基于 Python 类型提示（type hints）的数据验证与解析库，旨在通过声明式的方式创建“模型类”来保证数据的结构与类型安全。</p>
+<blockquote>
+<p>通过类和类型注解，把数据结构写死，并且自动验证输入值是否符合要求。</p>
+</blockquote>
+<p>比如：Pydantic 定义了一个“产品”模型：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">class Product(BaseModel):</span><br><span class="line">    name: str</span><br><span class="line">    price: float</span><br><span class="line">    stock: int</span><br></pre></td></tr></table></figure>
+
+<p>这就规定了：</p>
+<ul>
+<li>name 必须是字符串</li>
+<li>price 必须是小数</li>
+<li>stock 必须是整数</li>
+</ul>
+<p>如果你丢进去这样的数据：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;name&quot;: &quot;耳机&quot;,</span><br><span class="line">  &quot;price&quot;: &quot;便宜&quot;,</span><br><span class="line">  &quot;stock&quot;: &quot;三百&quot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Pydantic 会立刻抛出一个 <code>ValidationError</code>，告诉你“数据格式不对！”</p>
+<p>案例：</p>
+<ul>
+<li>场景设定：我们还是希望模型返回一个产品的信息，包括名称、价格和库存。</li>
+<li>但是，这一次我们想要“强校验”——不容许模型输出乱七八糟的数据。</li>
+</ul>
+<p>PydanticOutputParser示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">from langchain.output_parsers import PydanticOutputParser</span><br><span class="line">import os</span><br><span class="line">from pydantic import BaseModel, Field</span><br><span class="line"></span><br><span class="line"># 定义 Pydantic 类</span><br><span class="line">class Product(BaseModel):</span><br><span class="line">    name: str = Field(description=&quot;产品名称&quot;)</span><br><span class="line">    price: float = Field(description=&quot;产品价格&quot;)</span><br><span class="line">    stock: int = Field(description=&quot;库存数量&quot;)</span><br><span class="line"></span><br><span class="line"># 创建解析器</span><br><span class="line">parser = PydanticOutputParser(pydantic_object=Product)</span><br><span class="line"># 生成格式说明（帮助模型输出规范）</span><br><span class="line">format_instructions = parser.get_format_instructions()</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 创建提示模板</span><br><span class="line">prompt_template = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一个返回 JSON 数据的机器人。&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;请严格按照以下格式，输出一个真实的产品信息实例（不要输出格式说明，不要输出字段描述，只输出真实数据）：\n&#123;format_instructions&#125;&quot;)</span><br><span class="line">])</span><br><span class="line"></span><br><span class="line"># 构造提示</span><br><span class="line">prompt = prompt_template.format_messages(format_instructions=format_instructions)</span><br><span class="line"></span><br><span class="line"># 调用 LLM 并使用解析器</span><br><span class="line">response = llm.invoke(prompt)</span><br><span class="line">result = parser.invoke(response)</span><br><span class="line"></span><br><span class="line">print(&quot;原始输出：&quot;, response)</span><br><span class="line">print(&quot;解析后：&quot;, result)</span><br></pre></td></tr></table></figure>
+
+<h3 id="第三阶段：LCEL语法和Chain"><a href="#第三阶段：LCEL语法和Chain" class="headerlink" title="第三阶段：LCEL语法和Chain"></a>第三阶段：LCEL语法和Chain</h3><h4 id="3-1-什么是-Chain？"><a href="#3-1-什么是-Chain？" class="headerlink" title="3.1 什么是 Chain？"></a>3.1 什么是 Chain？</h4><p>在 LangChain 中，<code>chain</code>（链） 是指将多个组件（如提示模板、LLM、输出解析器等）按顺序组合，形成一个处理流程的结构。这种结构使得数据从一个组件流向下一个组件，最终产生期望的输出。这使得开发者可以将多个处理步骤组合成一个统一的流程，从而构建复杂的应用程序。</p>
+<p>Chain 的基本结构，一个典型的 Chain 包含以下组件：</p>
+<ol>
+<li><strong>PromptTemplate（提示模板）</strong>：定义输入数据如何转换为模型的提示。</li>
+<li><strong>LLM（大型语言模型）</strong>：如 OpenAI 的 GPT-4，用于生成响应。</li>
+<li><strong>OutputParser（输出解析器）</strong>：将模型的输出解析为所需的格式。</li>
+</ol>
+<p>这些组件通过 LangChain Expression Language（LCEL）进行组合，形成一个完整的处理链。</p>
+<h4 id="3-2-LCEL-Chain"><a href="#3-2-LCEL-Chain" class="headerlink" title="3.2 LCEL Chain"></a>3.2 LCEL Chain</h4><p>LangChain Expression Language（LCEL）是一种声明式的语言，用于简化和优化 LangChain 中链的构建与组合。它允许开发者以模块化的方式，将提示模板、语言模型、输出解析器等组件通过管道符（<code>|</code>）连接，形成清晰、可维护的链式结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">prompt | llm | parser</span><br></pre></td></tr></table></figure>
+
+<p>LCEL 的核心优势：</p>
+<ol>
+<li><strong>声明式链式组合</strong>：使用 <code>|</code> 操作符，将不同组件连接成链，提升代码的可读性和可维护性。</li>
+<li><strong>流式处理支持</strong>：LCEL 支持将语言模型的输出以流的形式传递给下游组件，实现低延迟的响应。</li>
+<li><strong>异步与并行执行</strong>：支持异步 API 调用和自动并行处理，提高系统的吞吐量和响应速度。</li>
+<li><strong>中间结果访问</strong>：能够访问链中各个步骤的中间结果，便于调试和监控。</li>
+<li><strong>输入输出模式验证</strong>：自动推断链的输入输出模式，生成 Pydantic 和 JSON Schema，用于数据验证和文档生成。</li>
+<li><strong>与 LangServe 和 LangSmith 的无缝集成</strong>：LCEL 构建的链可以直接部署到 LangServe，并在 LangSmith 中进行详细的追踪和分析。</li>
+</ol>
+<p>LCEL语法Chain的应用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 创建提示模板</span><br><span class="line">prompt = ChatPromptTemplate.from_template(&quot;请讲一个关于&#123;topic&#125;的笑话。&quot;)</span><br><span class="line"></span><br><span class="line"># 定义输出解析器</span><br><span class="line">parser = StrOutputParser()</span><br><span class="line"></span><br><span class="line"># 使用 LCEL 构建链</span><br><span class="line">chain = prompt | llm | parser</span><br><span class="line"></span><br><span class="line"># 执行链</span><br><span class="line">result = chain.invoke(&#123;&quot;topic&quot;: &quot;冰淇淋&quot;&#125;)</span><br><span class="line">print(result)</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-3-流式输出Stream"><a href="#3-3-流式输出Stream" class="headerlink" title="3.3 流式输出Stream"></a>3.3 流式输出Stream</h4><p>通过 <code>chain.stream()</code> 方法，可以实时获取语言模型的输出，适用于需要即时反馈的应用场景。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">import os</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 创建提示模板</span><br><span class="line">prompt = ChatPromptTemplate.from_template(&quot;请讲一个关于&#123;topic&#125;的笑话。&quot;)</span><br><span class="line"></span><br><span class="line"># 定义输出解析器</span><br><span class="line">parser = StrOutputParser()</span><br><span class="line"></span><br><span class="line"># 使用 LCEL 构建链</span><br><span class="line">chain = prompt | llm | parser</span><br><span class="line"></span><br><span class="line"># 执行链并以流式方式处理输出</span><br><span class="line">for chunk in chain.stream(&#123;&quot;topic&quot;: &quot;猫&quot;&#125;):</span><br><span class="line">    print(chunk, end=&quot;&quot;, flush=True)</span><br></pre></td></tr></table></figure>
+
+<p><code>stream()</code> 返回的是一个生成器（Python Generator），每次迭代返回 LLM 生成的一小段（如 token）。</p>
+<h3 id="第四阶段：LangChain与RAG"><a href="#第四阶段：LangChain与RAG" class="headerlink" title="第四阶段：LangChain与RAG"></a>第四阶段：LangChain与RAG</h3><h4 id="4-1-RAG介绍"><a href="#4-1-RAG介绍" class="headerlink" title="4.1 RAG介绍"></a>4.1 RAG介绍</h4><p><code>RAG</code>（Retrieval Augmented Generation，检索增强生成）是一种结合信息检索与生成模型的人工智能技术，旨在通过检索外部知识库中的信息来增强语言模型的生成能力。</p>
+<blockquote>
+<p>RAG核心思路：“在生成答案之前，先去找资料。”</p>
+</blockquote>
+<p>比如：想象你是个学生，老师问你：“地球为什么有四季？”</p>
+<p>你可能不会立刻回答，而是会：</p>
+<ol>
+<li><strong>去图书馆查书</strong> → 这就是 <strong>“检索”</strong>（Retrieval）</li>
+<li><strong>把找到的书摘出相关部分</strong> → 这叫 <strong>“增强上下文”</strong>（Augmented）</li>
+<li><strong>根据整理的资料写成一段话交给老师</strong> → 这就是 <strong>“生成回答”</strong>（Generation）</li>
+</ol>
+<h5 id="4-1-1-为什么需要RAG"><a href="#4-1-1-为什么需要RAG" class="headerlink" title="4.1.1 为什么需要RAG"></a>4.1.1 为什么需要RAG</h5><ul>
+<li><p>大模型知识是固定的，不能实时更新</p>
+<blockquote>
+<p>LLM（如 GPT-4）只能回答训练数据中出现过的内容，知识截止时间早（例如 GPT-4 截止于 2023年末）</p>
+</blockquote>
+<ul>
+<li>引入“外部知识源”（如你自己的文档、网页、数据库），模型就能回答实时、专业、私有领域的问题。</li>
+<li>无需重新训练或微调大模型。</li>
+</ul>
+</li>
+<li><p>大模型可能“胡编乱造”</p>
+<blockquote>
+<p>语言模型容易“幻觉”（hallucination），生成看似正确但实际错误的内容。</p>
+</blockquote>
+<ul>
+<li>通过“检索真实文档”作为上下文增强，显著降低幻觉率；</li>
+<li>生成内容可追溯、有出处，提高可信度。</li>
+</ul>
+</li>
+<li><p>微调成本高，更新不灵活</p>
+<blockquote>
+<p>微调（fine-tuning）需要 GPU、数据清洗、训练技巧，而且一旦模型更新，微调就失效。</p>
+</blockquote>
+<ul>
+<li>只需更新文档或向量库，不动大模型；</li>
+<li>比微调更灵活、快捷、成本更低。</li>
+</ul>
+</li>
+<li><p>支持私有知识问答、企业场景定制</p>
+<blockquote>
+<p>企业&#x2F;团队通常有自己的私有知识（如内部SOP、产品文档、客户问答），这些不会出现在开源大模型中。</p>
+</blockquote>
+<ul>
+<li>构建属于自己的知识问答系统（知识库QA）；</li>
+<li>可以对接公司内网文档、数据库、工单系统等。</li>
+</ul>
+</li>
+</ul>
+<h5 id="4-1-2-RAG实现基本流程"><a href="#4-1-2-RAG实现基本流程" class="headerlink" title="4.1.2 RAG实现基本流程"></a>4.1.2 RAG实现基本流程</h5><p><strong>索引（Indexing）—— 构建知识库</strong></p>
+<blockquote>
+<p>目的是将原始文档转换为向量索引，供后续检索使用。</p>
+</blockquote>
+<p>过程详解：</p>
+<ol>
+<li>文档加载：读取各种类型的原始内容，如 PDF、TXT、Word、网页等。</li>
+<li>文本切分：将长文本按段拆分成小块（例如每 500 个字），以便后续处理。</li>
+<li>向量化（Embedding）：使用嵌入模型（如 OpenAI Embedding、BGE）将每个文本块转换为数字向量，表示其语义特征。</li>
+<li>构建索引：将所有向量存入向量数据库（如 FAISS、Chroma、Weaviate），方便后续高效相似度检索。</li>
+</ol>
+<p><strong>检索（<code>R</code>etrieve）</strong></p>
+<blockquote>
+<p>当用户提出一个问题时，先从向量数据库中检索相关内容。</p>
+</blockquote>
+<p>过程详解：</p>
+<ol>
+<li>将用户问题转换为向量；</li>
+<li>在向量库中检索“最相似的文本块”（基于余弦相似度、欧式距离等）；</li>
+<li>返回 Top-K 个相关段落作为“知识上下文”。</li>
+</ol>
+<p><strong>增强（<code>A</code>ugment）</strong></p>
+<blockquote>
+<p>将检索到的内容“增强”到 Prompt 中，提供给语言模型作为参考材料。</p>
+</blockquote>
+<p>过程详解：</p>
+<ol>
+<li>将用户问题转换为向量（同样使用 Embedding 模型）；</li>
+<li>在向量数据库中查找与问题向量最接近的文本片段；</li>
+<li>取出 Top-K 个相似文本块，作为上下文参考材料。</li>
+</ol>
+<p><strong>生成（<code>G</code>enerate）</strong></p>
+<blockquote>
+<p>语言模型根据增强后的 Prompt，生成结构清晰、内容准确的回答。</p>
+</blockquote>
+<p>过程详解：</p>
+<ol>
+<li>Prompt 输入给大语言模型（如 GPT、Claude、LLaMA）；</li>
+<li>模型结合上下文知识进行推理、组织语言并输出答案；</li>
+</ol>
+<p>高级系统可能还会：</p>
+<ul>
+<li>对多个回答候选进行评分、重排序（Rerank）；</li>
+<li>加入 Chain-of-Thought 多步推理；</li>
+<li>判断是否需要多轮问答补充信息。</li>
+</ul>
+<h4 id="4-2-文档处理"><a href="#4-2-文档处理" class="headerlink" title="4.2 文档处理"></a>4.2 文档处理</h4><blockquote>
+<p>在 LangChain 中，文档处理是构建基于大语言模型（LLM）的应用（如问答系统、文档摘要、RAG 等）的核心环节。LangChain 提供了一套完整的文档处理流程，包括文档加载、切分、向量化、检索和分析等步骤</p>
+</blockquote>
+<h5 id="4-2-1-文档加载（Document-Loader）"><a href="#4-2-1-文档加载（Document-Loader）" class="headerlink" title="4.2.1 文档加载（Document Loader）"></a>4.2.1 文档加载（Document Loader）</h5><blockquote>
+<p>LangChain 提供了多种加载器，用于从不同格式的文件中读取内容，并将其转换为统一的 <code>Document</code> 对象。每个 <code>Document</code> 通常包括：</p>
+<ul>
+<li><code>.page_content</code>：主要文本内容；</li>
+<li><code>.metadata</code>：元信息（文件名、页码、来源等）。</li>
+</ul>
+</blockquote>
+<p>LangChain 内置的几种常见文档加载器：</p>
+<ul>
+<li><code>TextLoader</code>：加载纯文本文件。</li>
+<li><code>PyMuPDFLoader</code>：加载 PDF 文件。</li>
+<li><code>UnstructuredWordDocumentLoader</code>：加载 Word 文档。</li>
+<li><code>UnstructuredMarkdownLoader</code>：加载 Markdown 文件。</li>
+</ul>
+<p>依赖安装：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install langchain langchain-community unstructured pymupdf python-docx markdown</span><br></pre></td></tr></table></figure>
+
+<p>加载纯文本 TXT 文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">from langchain_community.document_loaders import TextLoader</span><br><span class="line"></span><br><span class="line">loader = TextLoader(&quot;example.txt&quot;, encoding=&quot;utf-8&quot;)</span><br><span class="line"># 返回一个包含 Document 对象的列表</span><br><span class="line">docs = loader.load()</span><br><span class="line">print(docs[0].page_content)</span><br><span class="line">print(docs[0].page_content[:200])</span><br></pre></td></tr></table></figure>
+
+<p>加载 PDF 文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">from langchain_community.document_loaders import PyMuPDFLoader</span><br><span class="line"></span><br><span class="line">loader = PyMuPDFLoader(&quot;example.pdf&quot;)</span><br><span class="line">docs = loader.load()</span><br></pre></td></tr></table></figure>
+
+<p>加载 WORD 文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">from langchain_community.document_loaders import UnstructuredWordDocumentLoader</span><br><span class="line"></span><br><span class="line">loader = UnstructuredWordDocumentLoader(&quot;example.docx&quot;)</span><br><span class="line">docs = loader.load()</span><br></pre></td></tr></table></figure>
+
+<p>加载 Markdown 文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">from langchain_community.document_loaders import UnstructuredMarkdownLoader</span><br><span class="line"></span><br><span class="line">loader = UnstructuredMarkdownLoader(&quot;example.md&quot;)</span><br><span class="line">docs = loader.load()</span><br></pre></td></tr></table></figure>
+
+<h5 id="4-2-2-文档切分（Text-Splitters）"><a href="#4-2-2-文档切分（Text-Splitters）" class="headerlink" title="4.2.2 文档切分（Text Splitters）"></a>4.2.2 文档切分（Text Splitters）</h5><blockquote>
+<p>大语言模型（LLM）都有一个<strong>上下文窗口</strong>的限制，也就是说，它每次最多只能处理有限长度的文本，比如：</p>
+<ul>
+<li>GPT-3.5 大约只能处理 4K 个 token；</li>
+<li>GPT-4 Turbo 可以处理到 128K tokens。</li>
+</ul>
+</blockquote>
+<p>但一篇完整的文档，动辄上万字，远远超出了模型的处理能力，所以我们就需要把它进行切分。</p>
+<p>LangChain 提供了多种分割器：</p>
+<ul>
+<li><code>CharacterTextSplitter</code>：按照固定字符数来切，适用于简单快速处理。</li>
+<li><code>RecursiveCharacterTextSplitter</code>：递归地按段落、句子、字符等层次分割，保持语义完整性。</li>
+<li><code>SemanticChunker</code>：基于语义的分割，确保每个片段的语义连贯性。</li>
+</ul>
+<p>选择合适的分割器可以提高模型处理的效率和准确性。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">from langchain_text_splitters import RecursiveCharacterTextSplitter</span><br><span class="line">from langchain_community.document_loaders import PyMuPDFLoader</span><br><span class="line"></span><br><span class="line"># 1. 加载 PDF 文档</span><br><span class="line">loader = PyMuPDFLoader(&quot;example.pdf&quot;)</span><br><span class="line">docs = loader.load()</span><br><span class="line"></span><br><span class="line"># 2. 使用 RecursiveCharacterTextSplitter 进行分块</span><br><span class="line">text_splitter = RecursiveCharacterTextSplitter(</span><br><span class="line">    chunk_size=300,			# 每个块的最大字符数</span><br><span class="line">    chunk_overlap=100 		# 相邻块之间有 100 字符重叠</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">chunks = text_splitter.split_documents(docs)</span><br><span class="line">for chunk in chunks:</span><br><span class="line">    print(chunk.page_content)</span><br><span class="line">    print(&quot;-------&quot;)</span><br></pre></td></tr></table></figure>
+
+<h4 id="4-3-向量化（Embeddings）"><a href="#4-3-向量化（Embeddings）" class="headerlink" title="4.3 向量化（Embeddings）"></a>4.3 向量化（Embeddings）</h4><h5 id="4-3-1-向量"><a href="#4-3-1-向量" class="headerlink" title="4.3.1 向量"></a>4.3.1 向量</h5><p>在物理中，“向量”是指有 <strong>大小</strong> 和 <strong>方向</strong> 的量。</p>
+<p>比如：风速可以表示为一个向量，它不仅有风速的大小，还告诉你风吹的方向。</p>
+<p>那在计算机中，向量是怎么表示的呢？</p>
+<p>它是一个一组数字组成的数组，比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[12, 13, 19, 8, 9]</span><br></pre></td></tr></table></figure>
+
+<p>你可以想象成 Excel 表格中的一行，或者是一个坐标点，在一个五维空间中的位置。</p>
+<p>如果二维是 <code>(x, y)</code>，那三维就是 <code>(x, y, z)</code>，那五维呢？就是五个数字了。</p>
+<p>这些数字，组合在一起，就表示了一个“点”，而这个点就是一个向量，数字的个数叫向量的维度。</p>
+<p>为什么做向量化？</p>
+<p>打个比方：我们现在有几百段文档，我们想从里面找出“和我提的问题最相关的那几段”。</p>
+<ul>
+<li>用传统的关键词匹配方式，很容易漏掉语义相似但词不一样的内容。</li>
+<li>向量化能用数学方法比较它们的“方向”和“距离”，就能判断出哪些语义相近。</li>
+</ul>
+<h5 id="4-3-2-Embedding模型"><a href="#4-3-2-Embedding模型" class="headerlink" title="4.3.2 Embedding模型"></a>4.3.2 Embedding模型</h5><p>Embedding 模型是一种通过深度学习算法，把“人类能理解的信息”——像文字、图片、音频等，转换成 机器可以理解的向量的模型。</p>
+<p>Embedding 模型就是一个翻译器，它能把中文“翻译成”一串数字，让计算机能理解这句话的意思。</p>
+<p>假设我们有两个句子：</p>
+<ol>
+<li>“我喜欢苹果”</li>
+<li>“我爱吃苹果”</li>
+</ol>
+<p>我们人一眼就知道这两句话是一个意思。但计算机不知道。这时候，Embedding 模型就上场了，它会把两句话变成两组向量，比如：</p>
+<ul>
+<li>“我喜欢苹果” → <code>[0.12, 0.55, -0.32, ...]</code></li>
+<li>“我爱吃苹果” → <code>[0.11, 0.58, -0.30, ...]</code></li>
+</ul>
+<p>然后你就会发现这两个向量“很接近”，代表它们在语义上是“相似的”。Embedding 模型的作用就是： <strong>把人类的语言变成机器能比对的数字向量</strong></p>
+<h5 id="4-3-3-向量相似度"><a href="#4-3-3-向量相似度" class="headerlink" title="4.3.3 向量相似度"></a>4.3.3 向量相似度</h5><p>为了比较两个文本是否相似，我们需要在向量空间中计算它们的“距离”或“相似度”。</p>
+<ul>
+<li><strong>余弦相似度（Cosine Similarity）</strong>：衡量两个向量夹角的余弦值，值越接近 1 表示向量方向越一致，也就是语义越相似</li>
+<li><strong>欧氏距离（Euclidean Distance）</strong>：计算向量之间的直线距离，距离越小表示越相似</li>
+</ul>
+<blockquote>
+<p>实践中，余弦相似度更常用于文本向量，因为它只关注方向不受长度影响，而欧氏距离适用于数值向量差异度量。</p>
+</blockquote>
+<h5 id="4-3-4-常见Embedding-模型"><a href="#4-3-4-常见Embedding-模型" class="headerlink" title="4.3.4 常见Embedding 模型"></a>4.3.4 常见Embedding 模型</h5><p>以下是几种常用的文本 Embedding 模型：</p>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>OpenAIEmbeddings</th>
+<th>HuggingFaceEmbeddings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型位置</td>
+<td>在线（OpenAI API）</td>
+<td>本地 &#x2F; HuggingFace Hub</td>
+</tr>
+<tr>
+<td>语言支持</td>
+<td>英文为主，多语言支持较弱</td>
+<td>有强大的中文模型（如 BGE）</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>高质量、开箱即用</td>
+<td>免费、支持离线部署</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>需付费、需联网</td>
+<td>本地模型需下载，推理速度取决于硬件</td>
+</tr>
+</tbody></table>
+<ul>
+<li>OpenAI：OpenAIEmbeddings，精度高，适用于英语及多语言</li>
+<li>HuggingFace提供的模型，模型开源并且选择灵活 <a target="_blank" rel="noopener" href="https://huggingface.co/models">https://huggingface.co/models</a></li>
+</ul>
+<p>在 LangChain 中，我们可以直接使用这些模型，只需要配置一下接口和参数就行了。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -U langchain-huggingface</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>推荐模型：<code>BAAI/bge-small-zh-v1.5</code>、<code>BAAI/bge-m3</code>、<code>shibing624/text2vec-base-chinese</code></p>
+</blockquote>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">from langchain_openai import OpenAIEmbeddings</span><br><span class="line">from langchain_text_splitters import RecursiveCharacterTextSplitter</span><br><span class="line">from langchain_community.document_loaders import PyMuPDFLoader</span><br><span class="line">from langchain_huggingface import HuggingFaceEmbeddings</span><br><span class="line"></span><br><span class="line"># 1. 加载 PDF 文档</span><br><span class="line">loader = PyMuPDFLoader(&quot;example.pdf&quot;)</span><br><span class="line">docs = loader.load()</span><br><span class="line"></span><br><span class="line"># 2. 使用 RecursiveCharacterTextSplitter 进行分块</span><br><span class="line">text_splitter = RecursiveCharacterTextSplitter(</span><br><span class="line">    chunk_size=300,  # 每个块的最大字符数</span><br><span class="line">    chunk_overlap=100  # 相邻块之间有 100 字符重叠</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">chunks = text_splitter.split_documents(docs)</span><br><span class="line"></span><br><span class="line"># 使用OpenAI提供的嵌入模型 需要设置OPENAI_API_KEY</span><br><span class="line"># embedding = OpenAIEmbeddings(</span><br><span class="line">#     model=&quot;text-embedding-ada-002&quot;,</span><br><span class="line"># )</span><br><span class="line"></span><br><span class="line"># 3. 使用HuggingFace提供的开源嵌入模型</span><br><span class="line">embeddings = HuggingFaceEmbeddings(</span><br><span class="line">    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;,</span><br><span class="line">    model_kwargs=&#123;&quot;device&quot;: &quot;cpu&quot;&#125;,  # 若有 GPU，改为 &quot;cuda&quot;</span><br><span class="line">    encode_kwargs=&#123;&quot;normalize_embeddings&quot;: True&#125;  # 推荐开启归一化以便余弦相似度计算</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<h4 id="4-4-向量数据库（Vector-Stores）"><a href="#4-4-向量数据库（Vector-Stores）" class="headerlink" title="4.4 向量数据库（Vector Stores）"></a>4.4 向量数据库（Vector Stores）</h4><p>当用大模型（比如 OpenAI 的模型）对一段文本、图片或音频进行“向量化（embedding）”时，会得到一个<strong>包含几百维或几千维的向量</strong>。这个向量可以代表原始内容的“语义”。</p>
+<p>比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[0.12, -0.33, 0.91, ...]  # 表示“我想吃披萨”这个句子的语义向量</span><br></pre></td></tr></table></figure>
+
+<p>然后你就可以把它存入向量数据库中，之后你可以通过另一个向量（比如“附近餐馆推荐”）去<strong>查找语义上最相近的内容</strong>。</p>
+<p>为什么需要向量数据库？</p>
+<p>为什么不能每次都算一遍相似度，而非要建数据库？</p>
+<ul>
+<li><strong>速度</strong>：每次都要算几十万个向量，非常慢；</li>
+<li><strong>规模</strong>：一旦数据量大了，比如几万个文档，不建索引查找太低效。</li>
+</ul>
+<p>向量数据库就像提前做好的索引，查找语义相似的内容只要几毫秒，极大提升了性能。</p>
+<h5 id="4-4-1-VS普通数据库"><a href="#4-4-1-VS普通数据库" class="headerlink" title="4.4.1 VS普通数据库"></a>4.4.1 VS普通数据库</h5><p>和普通数据库的区别是什么？</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>传统数据库</th>
+<th>向量数据库</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查询方式</td>
+<td>精准匹配（SQL）</td>
+<td>相似度匹配（Top-K）</td>
+</tr>
+<tr>
+<td>存储内容</td>
+<td>文本、数字、结构化数据</td>
+<td>高维向量（语义）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>电商、业务数据管理</td>
+<td>AI语义搜索、推荐系统</td>
+</tr>
+</tbody></table>
+<h5 id="4-4-2-LangChain-支持哪些向量数据库？"><a href="#4-4-2-LangChain-支持哪些向量数据库？" class="headerlink" title="4.4.2 LangChain 支持哪些向量数据库？"></a>4.4.2 LangChain 支持哪些向量数据库？</h5><p>LangChain 里支持很多种向量数据库，下面是常用的几种：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>特点说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FAISS</td>
+<td>Facebook 开源，轻量级，本地跑，速度快</td>
+</tr>
+<tr>
+<td>Chroma</td>
+<td>社区流行，易上手，默认数据库就是 Chroma</td>
+</tr>
+<tr>
+<td>Pinecone</td>
+<td>商业向量数据库，性能强，支持大规模云服务</td>
+</tr>
+<tr>
+<td>Weaviate</td>
+<td>支持结构化+向量混合搜索，非常强大</td>
+</tr>
+<tr>
+<td>Milvus</td>
+<td>国人开发的工业级向量数据库，适合企业部署</td>
+</tr>
+</tbody></table>
+<p>安装依赖：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install chromadb</span><br></pre></td></tr></table></figure>
+
+<p>使用示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line">from langchain_openai import OpenAIEmbeddings</span><br><span class="line">from langchain_text_splitters import RecursiveCharacterTextSplitter</span><br><span class="line">from langchain_community.document_loaders import PyMuPDFLoader</span><br><span class="line">from langchain_huggingface import HuggingFaceEmbeddings</span><br><span class="line">from langchain_community.vectorstores import Chroma</span><br><span class="line"></span><br><span class="line"># 1. 加载 PDF 文档</span><br><span class="line">loader = PyMuPDFLoader(&quot;example.pdf&quot;)</span><br><span class="line">docs = loader.load()</span><br><span class="line"></span><br><span class="line"># 2. 使用 RecursiveCharacterTextSplitter 进行分块</span><br><span class="line">text_splitter = RecursiveCharacterTextSplitter(</span><br><span class="line">    chunk_size=300,  # 每个块的最大字符数</span><br><span class="line">    chunk_overlap=100  # 相邻块之间有 100 字符重叠</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">chunks = text_splitter.split_documents(docs)</span><br><span class="line"></span><br><span class="line"># 使用OpenAI提供的嵌入模型 需要设置OPENAI_API_KEY</span><br><span class="line"># embedding = OpenAIEmbeddings(</span><br><span class="line">#     model=&quot;text-embedding-ada-002&quot;,</span><br><span class="line"># )</span><br><span class="line"></span><br><span class="line"># 3. 使用HuggingFace提供的开源嵌入模型</span><br><span class="line">embeddings = HuggingFaceEmbeddings(</span><br><span class="line">    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;,</span><br><span class="line">    model_kwargs=&#123;&quot;device&quot;: &quot;cpu&quot;&#125;,  # 若有 GPU，改为 &quot;cuda&quot;</span><br><span class="line">    encode_kwargs=&#123;&quot;normalize_embeddings&quot;: True&#125;  # 推荐开启归一化以便余弦相似度计算</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 4. 相似度检索</span><br><span class="line">vectorstore = Chroma.from_documents(chunks, embeddings, persist_directory=&quot;chroma_store&quot;)</span><br><span class="line">query = &quot;怎么判断 Redis 某个节点是否正常工作？&quot;</span><br><span class="line">results = vectorstore.similarity_search(query, k=3)</span><br><span class="line">for doc in results:</span><br><span class="line">    print(doc.page_content)</span><br><span class="line">    print(&quot;------------------------------------------------&quot;)</span><br></pre></td></tr></table></figure>
+
+<h4 id="4-5-RAG系统完整代码实现"><a href="#4-5-RAG系统完整代码实现" class="headerlink" title="4.5 RAG系统完整代码实现"></a>4.5 RAG系统完整代码实现</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br></pre></td><td class="code"><pre><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">from langchain_core.prompts import ChatPromptTemplate</span><br><span class="line">from langchain_core.runnables import RunnableLambda, RunnablePassthrough</span><br><span class="line">from langchain_text_splitters import RecursiveCharacterTextSplitter</span><br><span class="line">from langchain_community.document_loaders import PyMuPDFLoader</span><br><span class="line">from langchain_huggingface import HuggingFaceEmbeddings</span><br><span class="line">from langchain_community.vectorstores import Chroma</span><br><span class="line">from llm_factory import get_llm</span><br><span class="line"></span><br><span class="line"># 1. 加载 PDF 文档</span><br><span class="line">loader = PyMuPDFLoader(&quot;example.pdf&quot;)</span><br><span class="line">docs = loader.load()</span><br><span class="line"></span><br><span class="line"># 2. 文本分块</span><br><span class="line">text_splitter = RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=100)</span><br><span class="line">chunks = text_splitter.split_documents(docs)</span><br><span class="line"></span><br><span class="line"># 3. 嵌入模型</span><br><span class="line">embeddings = HuggingFaceEmbeddings(</span><br><span class="line">    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;,</span><br><span class="line">    model_kwargs=&#123;&quot;device&quot;: &quot;cpu&quot;&#125;,  # 若有 GPU，改为 &quot;cuda&quot;</span><br><span class="line">    encode_kwargs=&#123;&quot;normalize_embeddings&quot;: True&#125;  # 推荐开启归一化以便余弦相似度计算</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 4. 构建向量数据库</span><br><span class="line">vectorstore = Chroma.from_documents(chunks, embeddings, persist_directory=&quot;chroma_store&quot;)</span><br><span class="line">retriever = vectorstore.as_retriever(search_kwargs=&#123;&quot;k&quot;: 3&#125;)</span><br><span class="line"></span><br><span class="line"># 5. Prompt 模板</span><br><span class="line">template = &quot;&quot;&quot;</span><br><span class="line">你是一个专业的中文技术问答助手，善于结合知识库内容回答用户问题。</span><br><span class="line"></span><br><span class="line"># 用户问题</span><br><span class="line">&#123;question&#125;</span><br><span class="line"></span><br><span class="line"># 相关知识库内容</span><br><span class="line">&#123;context&#125;</span><br><span class="line"></span><br><span class="line">请基于上面的知识库内容准确、简洁地用中文回答用户的问题。</span><br><span class="line">- 如果内容涉及操作，请分点说明；</span><br><span class="line">- 如果找不到相关信息，请直接回复：“未找到知识库内容”；</span><br><span class="line">- 不要编造知识，不要凭空猜测。</span><br><span class="line">&quot;&quot;&quot;</span><br><span class="line">prompt = ChatPromptTemplate.from_template(template)</span><br><span class="line"></span><br><span class="line"># 6. LLM</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 7.拼接文档</span><br><span class="line">def format_docs(docs):	# 定义一个函数，参数 docs 是一个 Document 对象列表</span><br><span class="line">    return &quot;\n&quot;.join([doc.page_content for doc in docs])</span><br><span class="line">	# 对每个文档对象提取其 page_content（即正文内容）</span><br><span class="line">    # 用换行符 \n 拼接成一个长字符串作为输出</span><br><span class="line"></span><br><span class="line"># 8. RAG Chain</span><br><span class="line">rag_chain = (</span><br><span class="line">    &#123;</span><br><span class="line">        &quot;question&quot;: RunnablePassthrough(),	# 把用户输入的原始问题原样传递到后续链条中</span><br><span class="line">        &quot;context&quot;: retriever | RunnableLambda(format_docs)	# 根据用户问题检索出相关内容，并拼接成 &#123;context&#125; 填入 Prompt</span><br><span class="line">    &#125;</span><br><span class="line">    | prompt</span><br><span class="line">    | llm</span><br><span class="line">    | StrOutputParser()</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 9. 运行</span><br><span class="line">res = rag_chain.invoke(&quot;怎么判断 Redis 某个节点是否正常工作？&quot;)</span><br><span class="line">print(res)</span><br></pre></td></tr></table></figure>
+
+<p>format_docs函数说明：</p>
+<ol>
+<li>检索器（如 Chroma）返回多个文档段落；</li>
+<li>它们需要拼接成一个整体上下文传给 LLM；</li>
+<li>format_docs 就是这个“拼接器”。</li>
+</ol>
+<h3 id="第五阶段：LangChain-进阶模块讲解"><a href="#第五阶段：LangChain-进阶模块讲解" class="headerlink" title="第五阶段：LangChain 进阶模块讲解"></a>第五阶段：LangChain 进阶模块讲解</h3><h4 id="5-1-Message-History-模块"><a href="#5-1-Message-History-模块" class="headerlink" title="5.1 Message History 模块"></a>5.1 Message History 模块</h4><blockquote>
+<p>在 LangChain 中，**消息历史（Message History）**是用于存储和管理对话历史的组件，特别适合在多轮对话中让模型“记住”之前发生的交流内容。</p>
+</blockquote>
+<p>为什么需要 Memory？当你使用 LLM 构建聊天助手、客服机器人等多轮对话场景时，模型需要知道上下文（用户和 AI 之前说了什么），这时候就需要 Message History 来：</p>
+<ul>
+<li>自动记录每轮对话</li>
+<li>把历史消息格式化注入到 Prompt 中</li>
+<li>保持会话一致性</li>
+</ul>
+<p>应用场景举例：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>没有 Message History</th>
+<th>使用 Message History</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>聊天机器人</td>
+<td>每次都从零开始</td>
+<td>可以接续上次对话</td>
+</tr>
+<tr>
+<td>客服助手</td>
+<td>无法记住用户问题</td>
+<td>可以记住上下文语境</td>
+</tr>
+<tr>
+<td>多轮问答</td>
+<td>不理解“它是谁”</td>
+<td>正确理解指代语义</td>
+</tr>
+</tbody></table>
+<h5 id="5-1-1-保存历史记忆"><a href="#5-1-1-保存历史记忆" class="headerlink" title="5.1.1 保存历史记忆"></a>5.1.1 保存历史记忆</h5><p>使用 RunnableWithMessageHistory 实现“记住对话上下文”的能力：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate,MessagesPlaceholder</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">from langchain_core.runnables.history import RunnableWithMessageHistory</span><br><span class="line">from langchain_community.chat_message_histories import ChatMessageHistory</span><br><span class="line"></span><br><span class="line"># 初始化 LLM</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 定义 Prompt 模板</span><br><span class="line">prompt = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一位有记忆的 AI 助手。&quot;),</span><br><span class="line">    MessagesPlaceholder(variable_name=&quot;chat_history&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;&#123;question&#125;&quot;)</span><br><span class="line">])</span><br><span class="line"></span><br><span class="line"># 组合 Chain</span><br><span class="line">chain = prompt | llm | StrOutputParser()</span><br><span class="line"></span><br><span class="line"># 定义会话存储容器</span><br><span class="line">SESSION_STORE = &#123;&#125;</span><br><span class="line"></span><br><span class="line"># 返回每个 session_id 的历史记录实例</span><br><span class="line">def get_session_history(session_id):</span><br><span class="line">    if session_id not in SESSION_STORE:</span><br><span class="line">        print(f&quot;[新会话创建] session_id = &#123;session_id&#125;&quot;)</span><br><span class="line">        SESSION_STORE[session_id] = ChatMessageHistory()</span><br><span class="line">    return SESSION_STORE[session_id]</span><br><span class="line"></span><br><span class="line"># 封装成带历史记忆的 chain</span><br><span class="line">chain_memory = RunnableWithMessageHistory(</span><br><span class="line">    chain,</span><br><span class="line">    get_session_history=get_session_history,</span><br><span class="line">    input_messages_key=&quot;question&quot;,</span><br><span class="line">    history_messages_key=&quot;chat_history&quot;</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 使用模拟 session_id 调用</span><br><span class="line">session_id = &quot;user-session-123&quot;</span><br><span class="line"></span><br><span class="line">response_1 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;我叫小明&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_1)</span><br><span class="line"></span><br><span class="line">response_2 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;你记得我是谁吗？&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_2)</span><br><span class="line"></span><br><span class="line">response_3 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;我之前跟你说了什么？&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_3)</span><br></pre></td></tr></table></figure>
+
+<p>代码解释：</p>
+<ul>
+<li><strong>MessagesPlaceholder</strong>：占位符，用于插入历史对话；</li>
+<li><strong>SESSION_STORE</strong>：简单字典，用于保存每个用户的对话历史（仅在内存中，程序重启会丢失）；</li>
+<li><strong>get_session_history函数</strong>：使用 RunnableWithMessageHistory 时由 LangChain 框架自动调用，用于为每个 session_id 获取或创建一段会话历史记录；</li>
+<li><strong>chain_memory.invoke</strong>：LangChain 会自动根据 config[“configurable”][“session_id”] 中传入的 session_id：<ol>
+<li>调用 get_session_history(session_id)；</li>
+<li>获取该 session_id 对应的历史对话（如不存在，则创建）；</li>
+<li>注入到 prompt 中 MessagesPlaceholder(variable_name&#x3D;“chat_history”) 这个位置；</li>
+<li>将新的消息记录（本轮问题和回复）自动追加到历史中。</li>
+</ol>
+</li>
+</ul>
+<h5 id="5-1-2-持久化历史记忆"><a href="#5-1-2-持久化历史记忆" class="headerlink" title="5.1.2 持久化历史记忆"></a>5.1.2 持久化历史记忆</h5><p>由于上述SESSION_STORE中的历史记忆保存在内存中，当程序重启之后会丢失，所以我们需要一种数据持久化保存的方式（比如我们可以将数据保存在数据库中）</p>
+<p>这里我们只需要将 get_session_history 返回的对象替换成支持持久化的消息历史类，比如：使用 SQLite 持久化（推荐方式）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">from langchain_core.runnables.history import RunnableWithMessageHistory</span><br><span class="line">from langchain_community.chat_message_histories import SQLChatMessageHistory</span><br><span class="line"></span><br><span class="line"># 初始化 LLM</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># Prompt 模板</span><br><span class="line">prompt = ChatPromptTemplate.from_messages([</span><br><span class="line">    (&quot;system&quot;, &quot;你是一位有记忆的 AI 助手。&quot;),</span><br><span class="line">    MessagesPlaceholder(variable_name=&quot;chat_history&quot;),</span><br><span class="line">    (&quot;human&quot;, &quot;&#123;question&#125;&quot;)</span><br><span class="line">])</span><br><span class="line"></span><br><span class="line"># 构建 Chain</span><br><span class="line">chain = prompt | llm | StrOutputParser()</span><br><span class="line"></span><br><span class="line"># 会话历史记录工厂函数</span><br><span class="line">def get_session_history(session_id):</span><br><span class="line">    return SQLChatMessageHistory(session_id=session_id, connection=&quot;sqlite:///memory.db&quot;)</span><br><span class="line"></span><br><span class="line"># 包装成带记忆的 Chain</span><br><span class="line">chain_memory = RunnableWithMessageHistory(</span><br><span class="line">    chain,</span><br><span class="line">    get_session_history=get_session_history,</span><br><span class="line">    input_messages_key=&quot;question&quot;,</span><br><span class="line">    history_messages_key=&quot;chat_history&quot;</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 测试调用</span><br><span class="line">session_id = &quot;user-session-123&quot;</span><br><span class="line"></span><br><span class="line">response_1 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;我叫小明&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_1)</span><br><span class="line"></span><br><span class="line">response_2 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;你记得我是谁吗？&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_2)</span><br><span class="line"></span><br><span class="line">response_3 = chain_memory.invoke(</span><br><span class="line">    &#123;&quot;question&quot;: &quot;我之前跟你说了什么？&quot;&#125;,</span><br><span class="line">    config=&#123;&quot;configurable&quot;: &#123;&quot;session_id&quot;: session_id&#125;&#125;</span><br><span class="line">)</span><br><span class="line">print(&quot;AI:&quot;, response_3)</span><br></pre></td></tr></table></figure>
+
+<h4 id="5-2-Agent-Tool-模块详解"><a href="#5-2-Agent-Tool-模块详解" class="headerlink" title="5.2 Agent &amp; Tool 模块详解"></a>5.2 Agent &amp; Tool 模块详解</h4><h5 id="5-2-2-Agent-核心概念"><a href="#5-2-2-Agent-核心概念" class="headerlink" title="5.2.2 Agent 核心概念"></a>5.2.2 Agent 核心概念</h5><p>在 LangChain 中，<strong>Agent</strong> 是一个非常核心的概念，它允许语言模型（LLM）在不知道最终任务结构的情况下<strong>动态决策</strong>使用哪些工具（tools）、以什么顺序调用它们，并最终完成复杂的任务。</p>
+<p>LangChain Agent &#x3D; <strong>LLM + 工具调用能力 + 推理决策能力</strong></p>
+<p>传统的链（Chain）是固定的调用流程：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">输入 -&gt; 处理 -&gt; 输出（结构固定）</span><br></pre></td></tr></table></figure>
+
+<p>而 Agent 更像一个思考者，可以根据任务灵活选择工具：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">用户提问 -&gt; LLM 分析 -&gt; 选择工具1 -&gt; 读取数据 -&gt; 工具2 处理 -&gt; 汇总 -&gt; 输出</span><br></pre></td></tr></table></figure>
+
+<p>Agent工作流程示例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Step 1: 用户提问：</span><br><span class="line">“请帮我查找今天北京的天气并转为华氏温度。”</span><br><span class="line"></span><br><span class="line">Step 2: LLM 分析任务，计划如下：</span><br><span class="line">- 使用搜索工具获取天气（Tool1）</span><br><span class="line">- 使用计算器转换摄氏到华氏（Tool2）</span><br><span class="line"></span><br><span class="line">Step 3: Agent 调用 Tool1，得到 20℃</span><br><span class="line">Step 4: Agent 调用 Tool2，得到 68°F</span><br><span class="line">Step 5: 输出结果：“今天北京的天气是 20℃，换算为华氏温度是 68°F。”</span><br></pre></td></tr></table></figure>
+
+<h5 id="5-2-3-Tools-工具详解"><a href="#5-2-3-Tools-工具详解" class="headerlink" title="5.2.3 Tools 工具详解"></a>5.2.3 Tools 工具详解</h5><blockquote>
+<p>Tool 是 Agent 可以使用的功能，简单理解为一个封装了某个行为的函数。</p>
+</blockquote>
+<p>比如你可以定义一个天气查询的 Tool：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">from langchain_core.tools import tool</span><br><span class="line"></span><br><span class="line">@tool</span><br><span class="line">def get_weather(city: str) -&gt; str:</span><br><span class="line">    &quot;&quot;&quot;返回指定城市的天气&quot;&quot;&quot;</span><br><span class="line">    return f&quot;&#123;city&#125; 今天晴，20℃&quot;</span><br></pre></td></tr></table></figure>
+
+<p>使用Agent：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.agents import initialize_agent, AgentType</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 初始化 Agent</span><br><span class="line">agent = initialize_agent(</span><br><span class="line">    tools=[get_weather],</span><br><span class="line">    llm=llm,</span><br><span class="line">    agent=AgentType.CHAT_ZERO_SHOT_REACT_DESCRIPTION,	# ZERO_SHOT:表示模型在没有示例的情况下也能推理，		REACT_DESCRIPTION：是一种提示设计技巧，让模型先思考再行动</span><br><span class="line">    verbose=True										# 开启详细的日志记录</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 执行</span><br><span class="line">response = agent.invoke(&quot;北京的天气怎么样？&quot;)</span><br><span class="line">print(&quot;最终回答：&quot;, response)</span><br></pre></td></tr></table></figure>
+
+<p>输出：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">&gt; Entering new AgentExecutor chain...</span><br><span class="line">Thought: I need to find out the current weather in Beijing.</span><br><span class="line">Action:</span><br><span class="line">​```</span><br><span class="line">&#123;</span><br><span class="line">  &quot;action&quot;: &quot;get_weather&quot;,</span><br><span class="line">  &quot;action_input&quot;: &quot;Beijing&quot;</span><br><span class="line">&#125;</span><br><span class="line">​```</span><br><span class="line">Observation: Beijing 今天晴，20℃</span><br><span class="line">Thought:I now know the final answer</span><br><span class="line">Final Answer: 北京今天晴，气温20℃。</span><br><span class="line"></span><br><span class="line">&gt; Finished chain.</span><br></pre></td></tr></table></figure>
+
+<p>运行后模型会：</p>
+<ol>
+<li>分析你的问题</li>
+<li>判断需要调用 get_weather 工具</li>
+<li>构造调用语句 get_weather(city&#x3D;“北京”)</li>
+<li>拿到结果后继续处理</li>
+<li>返回最终答案</li>
+</ol>
+<blockquote>
+<p>大模型如何知道调用工具？</p>
+<ul>
+<li>因为你注册了 @tool 装饰器，它会把这个函数的说明文档（docstring）、参数名、参数类型都提供给大模型，大模型会“判断”哪个工具符合你的问题，并自动发起调用。</li>
+</ul>
+</blockquote>
+<h5 id="5-2-4-调用LangChain内置工具"><a href="#5-2-4-调用LangChain内置工具" class="headerlink" title="5.2.4 调用LangChain内置工具"></a>5.2.4 调用LangChain内置工具</h5><p>LangChain 内置了一些工具（例如搜索、运行shell命令、运行python代码、web浏览器访问、数据库操作等），我们可以直接拿来使用</p>
+<p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/integrations/tools">https://docs.langchain.com/oss/python/integrations/tools</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">from langchain.agents import initialize_agent, AgentType</span><br><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain_community.tools.tavily_search import TavilySearchResults</span><br><span class="line"></span><br><span class="line"># 初始化模型</span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line"># 设置Tavily API Key</span><br><span class="line">os.environ[&quot;TAVILY_API_KEY&quot;] = &quot;tvly-dev-...&quot;</span><br><span class="line"></span><br><span class="line"># 内置工具</span><br><span class="line">tools = [</span><br><span class="line">    TavilySearchResults(max_results=1)  # 搜索工具，可查天气</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"># 初始化 Agent</span><br><span class="line">agent = initialize_agent(</span><br><span class="line">    tools=tools,</span><br><span class="line">    llm=llm,</span><br><span class="line">    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,</span><br><span class="line">    verbose=True</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"># 执行</span><br><span class="line">response = agent.invoke(&quot;北京的天气怎么样？&quot;)</span><br><span class="line">print(&quot;最终结果：&quot;, response)</span><br></pre></td></tr></table></figure>
+
+<h3 id="第六阶段：项目实战1-AutoGen自动化脚本生成器"><a href="#第六阶段：项目实战1-AutoGen自动化脚本生成器" class="headerlink" title="第六阶段：项目实战1-AutoGen自动化脚本生成器"></a>第六阶段：项目实战1-AutoGen自动化脚本生成器</h3><h4 id="6-1-项目目标"><a href="#6-1-项目目标" class="headerlink" title="6.1 项目目标"></a>6.1 项目目标</h4><p>基于 LangChain + 大模型 来开发“接口自动化测试脚本自动生成”功能，可以大大提高接口测试效率</p>
+<ul>
+<li>支持swagger接口文档上传解析</li>
+<li>自动生成接口测试脚本（ Pytest 格式）</li>
+</ul>
+<h4 id="6-2-项目目录结构"><a href="#6-2-项目目录结构" class="headerlink" title="6.2 项目目录结构"></a>6.2 项目目录结构</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">swagger_testgen/</span><br><span class="line">├── app.py                 # Streamlit 前端</span><br><span class="line">├── llm_factory.py         # 模型封装 &amp; 加载配置</span><br><span class="line">├── parser.py              # 解析 Swagger 文件</span><br><span class="line">├── generator.py           # 使用 LLM 生成测试代码</span><br><span class="line">├── requirements.txt       # 所需依赖</span><br><span class="line">└── .env				   # APIkey &amp; 模型配置</span><br></pre></td></tr></table></figure>
+
+<h4 id="6-3-模块功能详解"><a href="#6-3-模块功能详解" class="headerlink" title="6.3 模块功能详解"></a>6.3 模块功能详解</h4><h5 id="6-3-1-解析Swagger文档数据："><a href="#6-3-1-解析Swagger文档数据：" class="headerlink" title="6.3.1 解析Swagger文档数据："></a>6.3.1 解析Swagger文档数据：</h5><p><code>parser.py</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">import json</span><br><span class="line">import yaml</span><br><span class="line"></span><br><span class="line">def parse_swagger(swagger_content: str):</span><br><span class="line">    try:</span><br><span class="line">        data = yaml.safe_load(swagger_content)</span><br><span class="line">    except yaml.YAMLError:</span><br><span class="line">        data = json.loads(swagger_content)</span><br><span class="line"></span><br><span class="line">    paths = data.get(&quot;paths&quot;, &#123;&#125;)</span><br><span class="line">    parsed_endpoints = []</span><br><span class="line">    for path, methods in paths.items():</span><br><span class="line">        for method, details in methods.items():</span><br><span class="line">            endpoint_info = &#123;</span><br><span class="line">                &quot;path&quot;: path,</span><br><span class="line">                &quot;method&quot;: method.upper(),</span><br><span class="line">                &quot;summary&quot;: details.get(&quot;summary&quot;, &quot;&quot;),</span><br><span class="line">                &quot;parameters&quot;: details.get(&quot;parameters&quot;, []),</span><br><span class="line">                &quot;requestBody&quot;: details.get(&quot;requestBody&quot;, &#123;&#125;),</span><br><span class="line">            &#125;</span><br><span class="line">            parsed_endpoints.append(endpoint_info)</span><br><span class="line">    return parsed_endpoints</span><br></pre></td></tr></table></figure>
+
+<h5 id="6-3-2-用LLM生成Pytest脚本："><a href="#6-3-2-用LLM生成Pytest脚本：" class="headerlink" title="6.3.2 用LLM生成Pytest脚本："></a>6.3.2 用LLM生成Pytest脚本：</h5><p><code>generator.py</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line">from langchain_core.runnables import RunnableMap</span><br><span class="line">from llm_factory import get_llm</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line"></span><br><span class="line">llm = get_llm()</span><br><span class="line"></span><br><span class="line">def generate_test_code(endpoint_info: dict):</span><br><span class="line">    prompt = ChatPromptTemplate.from_template(&quot;&quot;&quot;</span><br><span class="line">你是一个资深接口测试工程师。请根据以下 API 接口信息，使用 Pytest 格式生成一个自动化测试脚本：</span><br><span class="line"></span><br><span class="line">路径: &#123;path&#125;</span><br><span class="line">方法: &#123;method&#125;</span><br><span class="line">功能描述: &#123;summary&#125;</span><br><span class="line">参数: &#123;parameters&#125;</span><br><span class="line">请求体: &#123;request_body&#125;</span><br><span class="line"></span><br><span class="line">要求：</span><br><span class="line">- 使用 requests 发送请求</span><br><span class="line">- 包含基本断言</span><br><span class="line">- 使用函数方式组织测试</span><br><span class="line"></span><br><span class="line">请直接输出完整的 Python 测试代码。</span><br><span class="line">&quot;&quot;&quot;)</span><br><span class="line"></span><br><span class="line">    # 构建 chain 流程</span><br><span class="line">    chain = (</span><br><span class="line">        RunnableMap(&#123;</span><br><span class="line">            &quot;path&quot;: lambda x: x[&quot;path&quot;],</span><br><span class="line">            &quot;method&quot;: lambda x: x[&quot;method&quot;],</span><br><span class="line">            &quot;summary&quot;: lambda x: x[&quot;summary&quot;],</span><br><span class="line">            &quot;parameters&quot;: lambda x: x[&quot;parameters&quot;],</span><br><span class="line">            &quot;request_body&quot;: lambda x: x.get(&quot;requestBody&quot;, &#123;&#125;)</span><br><span class="line">        &#125;)</span><br><span class="line">        | prompt</span><br><span class="line">        | llm</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    response = chain.invoke(endpoint_info)</span><br><span class="line">    return response.content</span><br></pre></td></tr></table></figure>
+
+<h5 id="6-3-3-Streamlit前端页面："><a href="#6-3-3-Streamlit前端页面：" class="headerlink" title="6.3.3 Streamlit前端页面："></a>6.3.3 Streamlit前端页面：</h5><p>实现功能：</p>
+<ul>
+<li>上传swagger文档</li>
+<li>自动解析接口列表</li>
+<li>用户从下拉框中选择接口</li>
+<li>点击按钮，一键生成pytest代码</li>
+<li>代码展示在网页上</li>
+</ul>
+<p><code>app.py</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">import streamlit as st</span><br><span class="line">from parser import parse_swagger</span><br><span class="line">from generator import generate_test_code</span><br><span class="line"></span><br><span class="line">st.set_page_config(page_title=&quot;AutoTestGen&quot;, layout=&quot;wide&quot;)</span><br><span class="line">st.title(&quot;🧪 AutoTestGen接口测试自动化生成平台&quot;)</span><br><span class="line"></span><br><span class="line">uploaded_file = st.file_uploader(&quot;上传 Swagger JSON 或 YAML 文件&quot;, type=[&quot;json&quot;, &quot;yaml&quot;, &quot;yml&quot;])</span><br><span class="line">if uploaded_file:</span><br><span class="line">    content = uploaded_file.read().decode(&quot;utf-8&quot;)</span><br><span class="line">    st.success(&quot;✅ Swagger 文件上传成功，正在解析...&quot;)</span><br><span class="line">    try:</span><br><span class="line">        endpoints = parse_swagger(content)</span><br><span class="line">        if not endpoints:</span><br><span class="line">            st.error(&quot;❌ 未能解析任何接口，请检查 Swagger 文件内容。&quot;)</span><br><span class="line">        else:</span><br><span class="line">            st.success(f&quot;🎉 成功解析 &#123;len(endpoints)&#125; 个接口，请选择一个进行测试代码生成。&quot;)  # ✅ 显示接口数量</span><br><span class="line"></span><br><span class="line">            selected = st.selectbox(&quot;选择一个接口&quot;, options=[f&quot;&#123;e[&#x27;method&#x27;]&#125; &#123;e[&#x27;path&#x27;]&#125;&quot; for e in endpoints])</span><br><span class="line">            if selected:</span><br><span class="line">                endpoint = endpoints[[f&quot;&#123;e[&#x27;method&#x27;]&#125; &#123;e[&#x27;path&#x27;]&#125;&quot; for e in endpoints].index(selected)]</span><br><span class="line"></span><br><span class="line">                if st.button(&quot;🎯 生成 Pytest 测试代码&quot;):</span><br><span class="line">                    with st.spinner(&quot;正在生成测试脚本...&quot;):</span><br><span class="line">                        code = generate_test_code(endpoint)</span><br><span class="line">                        st.code(code, language=&quot;python&quot;)</span><br><span class="line">    except Exception as e:</span><br><span class="line">        st.error(f&quot;⚠️ 解析失败：&#123;e&#125;&quot;)</span><br></pre></td></tr></table></figure>
+
+<h4 id="6-4-运行步骤"><a href="#6-4-运行步骤" class="headerlink" title="6.4 运行步骤"></a>6.4 运行步骤</h4><p>启动 Web 应用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">streamlit run app.py</span><br></pre></td></tr></table></figure>
+
+<h3 id="第七阶段：项目实战2-企业知识库问答系统"><a href="#第七阶段：项目实战2-企业知识库问答系统" class="headerlink" title="第七阶段：项目实战2-企业知识库问答系统"></a>第七阶段：项目实战2-企业知识库问答系统</h3><h4 id="7-1-项目目标"><a href="#7-1-项目目标" class="headerlink" title="7.1 项目目标"></a>7.1 项目目标</h4><p>结合 LangChain 构建一个可以接入测试平台内部文档（如测试手册、缺陷库、接口文档、技术文档）的知识库问答系统，让测试人员可以通过自然语言查询获取精确答案，支持 ChatGPT 风格对话、精准定位内容来源。</p>
+<h4 id="7-2-项目目录结构"><a href="#7-2-项目目录结构" class="headerlink" title="7.2 项目目录结构"></a>7.2 项目目录结构</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">rag_project/</span><br><span class="line">├── app.py                     # Streamlit 应用入口</span><br><span class="line">├── llm_factory.py             # 模型封装 &amp; 加载配置</span><br><span class="line">├── load_docs.py           	   # 文档读取 + 分割 + 向量构建</span><br><span class="line">├── query_engine.py			   # 向量检索 + LLM 问答链</span><br><span class="line">├── docs/                      # 企业内部文档文件夹</span><br><span class="line">├── vectorstore/               # Chroma 本地向量存储</span><br><span class="line">├── requirements.txt		   # 项目依赖配置</span><br><span class="line">└── .env					   # APIkey &amp; 模型配置</span><br></pre></td></tr></table></figure>
+
+<h4 id="7-3-模块功能详解"><a href="#7-3-模块功能详解" class="headerlink" title="7.3 模块功能详解"></a>7.3 模块功能详解</h4><h5 id="7-3-1-文档加载模块："><a href="#7-3-1-文档加载模块：" class="headerlink" title="7.3.1 文档加载模块："></a>7.3.1 文档加载模块：</h5><p><code>load_docs.py</code></p>
+<p>支持 PDF &#x2F; Markdown &#x2F; Word &#x2F; TXT 等多格式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"># load_docs.py</span><br><span class="line">import os</span><br><span class="line">from langchain.text_splitter import RecursiveCharacterTextSplitter</span><br><span class="line">from langchain_huggingface import HuggingFaceEmbeddings</span><br><span class="line">from langchain_community.vectorstores import Chroma</span><br><span class="line">from llm_factory import DOCS_PATH, VECTORSTORE_PATH, EMBEDDING_MODEL</span><br><span class="line">from langchain_community.document_loaders import PyPDFLoader, UnstructuredMarkdownLoader, UnstructuredWordDocumentLoader</span><br><span class="line"></span><br><span class="line">SUPPORTED_LOADERS = &#123;</span><br><span class="line">    &quot;.pdf&quot;: PyPDFLoader,</span><br><span class="line">    &quot;.md&quot;: UnstructuredMarkdownLoader,</span><br><span class="line">    &quot;.docx&quot;: UnstructuredWordDocumentLoader,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">def add_new_doc_to_vectorstore(doc_path):</span><br><span class="line">    ext = os.path.splitext(doc_path)[1].lower()</span><br><span class="line">    loader_cls = SUPPORTED_LOADERS.get(ext)</span><br><span class="line">    if not loader_cls:</span><br><span class="line">        raise ValueError(&quot;不支持的文档类型&quot;)</span><br><span class="line">    loader = loader_cls(doc_path)</span><br><span class="line">    docs = loader.load()</span><br><span class="line">    splitter = RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=100)</span><br><span class="line">    split_docs = splitter.split_documents(docs)</span><br><span class="line">    embeddings = HuggingFaceEmbeddings(</span><br><span class="line">        model_name=EMBEDDING_MODEL,</span><br><span class="line">        model_kwargs=&#123;&quot;device&quot;: &quot;cpu&quot;&#125;,  # 若有 GPU，改为 &quot;cuda&quot;</span><br><span class="line">        encode_kwargs=&#123;&quot;normalize_embeddings&quot;: True&#125;  # 推荐开启归一化以便余弦相似度计算</span><br><span class="line">    )</span><br><span class="line">    # 加载已有向量库</span><br><span class="line">    if os.path.exists(VECTORSTORE_PATH):</span><br><span class="line">        vectorstore = Chroma(persist_directory=VECTORSTORE_PATH,embedding_function=embeddings)</span><br><span class="line">        vectorstore.add_documents(split_docs)</span><br><span class="line">    else:</span><br><span class="line">        vectorstore = Chroma.from_documents(documents=split_docs,embedding=embeddings,persist_directory=VECTORSTORE_PATH)</span><br><span class="line">    # Chroma 添加文档后，需要手动 .persist() 才会写入磁盘</span><br><span class="line">    vectorstore.persist()</span><br></pre></td></tr></table></figure>
+
+<h5 id="7-3-2-向量检索-LLM-问答链："><a href="#7-3-2-向量检索-LLM-问答链：" class="headerlink" title="7.3.2 向量检索 + LLM 问答链："></a>7.3.2 向量检索 + LLM 问答链：</h5><p><code>query_engine.py</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br></pre></td><td class="code"><pre><span class="line"># query_engine.py</span><br><span class="line">from langchain_community.vectorstores import Chroma</span><br><span class="line">from langchain_huggingface import HuggingFaceEmbeddings</span><br><span class="line">from langchain.prompts import ChatPromptTemplate</span><br><span class="line">from langchain_core.runnables import RunnableMap, RunnablePassthrough, RunnableLambda</span><br><span class="line">from langchain_core.output_parsers import StrOutputParser</span><br><span class="line">from llm_factory import VECTORSTORE_PATH, EMBEDDING_MODEL, get_llm</span><br><span class="line"></span><br><span class="line">def load_vectorstore():</span><br><span class="line">    embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL, model_kwargs=&#123;&quot;device&quot;: &quot;cpu&quot;&#125;)</span><br><span class="line">    # 加载 Chroma 向量库</span><br><span class="line">    return Chroma(</span><br><span class="line">        persist_directory=VECTORSTORE_PATH,</span><br><span class="line">        embedding_function=embeddings</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line"># 在模块级别加载向量库，只需加载一次</span><br><span class="line">vectorstore = load_vectorstore()</span><br><span class="line"></span><br><span class="line">def get_sources_from_docs(docs):</span><br><span class="line">    sources = []</span><br><span class="line">    for doc in docs:</span><br><span class="line">        meta = doc.metadata</span><br><span class="line">        src = f&quot;&#123;meta.get(&#x27;source&#x27;, &#x27;未知文档&#x27;)&#125;&quot;</span><br><span class="line">        if &quot;page&quot; in meta:</span><br><span class="line">            src += f&quot; (页码: &#123;meta[&#x27;page&#x27;]&#125;)&quot;</span><br><span class="line">        sources.append(src)</span><br><span class="line">    return list(set(sources))</span><br><span class="line"></span><br><span class="line">def query_knowledge_base(query, k=3, stream=False):</span><br><span class="line">    # 使用模块级别的vectorstore实例，避免重复加载</span><br><span class="line">    retriever = vectorstore.as_retriever(search_kwargs=&#123;&quot;k&quot;: k&#125;)</span><br><span class="line"></span><br><span class="line">    template = &quot;&quot;&quot;</span><br><span class="line">    你是一个专业的中文技术问答助手，善于结合知识库内容回答用户问题。</span><br><span class="line"></span><br><span class="line">    # 用户问题</span><br><span class="line">    &#123;question&#125;</span><br><span class="line"></span><br><span class="line">    # 相关知识库内容</span><br><span class="line">    &#123;context&#125;</span><br><span class="line"></span><br><span class="line">    请基于上面的知识库内容准确、简洁地用中文回答用户的问题。</span><br><span class="line">    - 如果内容涉及操作，请分点说明；</span><br><span class="line">    - 如果找不到相关信息，请直接回复：“未找到知识库内容”；</span><br><span class="line">    - 不要编造知识，不要凭空猜测。</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    prompt = ChatPromptTemplate.from_template(template)</span><br><span class="line"></span><br><span class="line">    llm = get_llm()</span><br><span class="line"></span><br><span class="line">    # 拼接文档</span><br><span class="line">    def format_docs(docs):  # 定义一个函数，参数 docs 是一个 Document 对象列表</span><br><span class="line">        return &quot;\n&quot;.join([doc.page_content for doc in docs])</span><br><span class="line"></span><br><span class="line">    # RAG Chain</span><br><span class="line">    rag_chain = (</span><br><span class="line">            &#123;</span><br><span class="line">                &quot;question&quot;: RunnablePassthrough(),  # 把用户输入的原始问题原样传递到后续链条中</span><br><span class="line">                &quot;context&quot;: retriever | RunnableLambda(format_docs)  # 根据用户问题检索出相关内容，并拼接成 &#123;context&#125; 填入 Prompt</span><br><span class="line">            &#125;</span><br><span class="line">            | prompt</span><br><span class="line">            | llm</span><br><span class="line">            | StrOutputParser()</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    # 获取检索结果以提取来源</span><br><span class="line">    docs = retriever.invoke(query)</span><br><span class="line">    sources = get_sources_from_docs(docs)</span><br><span class="line"></span><br><span class="line">    # 根据流式需求返回结果</span><br><span class="line">    if stream:</span><br><span class="line">        return rag_chain.stream(query), sources</span><br><span class="line">    else:</span><br><span class="line">        answer = rag_chain.invoke(query)</span><br><span class="line">        return answer, sources</span><br></pre></td></tr></table></figure>
+
+<h5 id="7-3-3-Streamlit-界面："><a href="#7-3-3-Streamlit-界面：" class="headerlink" title="7.3.3 Streamlit 界面："></a>7.3.3 Streamlit 界面：</h5><p><code>app.py</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br></pre></td><td class="code"><pre><span class="line"># app.py</span><br><span class="line">import streamlit as st</span><br><span class="line">from query_engine import query_knowledge_base</span><br><span class="line">import os</span><br><span class="line">from load_docs import add_new_doc_to_vectorstore</span><br><span class="line"></span><br><span class="line">st.set_page_config(page_title=&quot;测试平台知识库问答助手&quot;, page_icon=&quot;📚&quot;)</span><br><span class="line">st.title(&quot;‍💻 Lemon测试专属知识库系统&quot;)</span><br><span class="line"></span><br><span class="line">if &quot;history&quot; not in st.session_state:</span><br><span class="line">    st.session_state[&quot;history&quot;] = []</span><br><span class="line"></span><br><span class="line">if &quot;uploaded_files&quot; not in st.session_state:</span><br><span class="line">    st.session_state[&quot;uploaded_files&quot;] = set()</span><br><span class="line"></span><br><span class="line">st.sidebar.header(&quot;📂 上传文档更新知识库&quot;)</span><br><span class="line">uploaded_files = st.sidebar.file_uploader(&quot;上传新文档&quot;, type=[&quot;pdf&quot;, &quot;md&quot;, &quot;docx&quot;], accept_multiple_files=True)</span><br><span class="line">if uploaded_files:</span><br><span class="line">    os.makedirs(&quot;docs&quot;, exist_ok=True)</span><br><span class="line">    for uploaded_file in uploaded_files:</span><br><span class="line">        if uploaded_file.name not in st.session_state[&quot;uploaded_files&quot;]:</span><br><span class="line">            save_path = os.path.join(&quot;docs&quot;, uploaded_file.name)</span><br><span class="line">            with open(save_path, &quot;wb&quot;) as f:</span><br><span class="line">                f.write(uploaded_file.getbuffer())</span><br><span class="line">            st.sidebar.success(f&quot;已上传：&#123;uploaded_file.name&#125;&quot;)</span><br><span class="line">            with st.spinner(f&quot;正在加载并向量化 &#123;uploaded_file.name&#125;，请稍候...&quot;):</span><br><span class="line">                try:</span><br><span class="line">                    add_new_doc_to_vectorstore(save_path)</span><br><span class="line">                    st.sidebar.success(f&quot;&#123;uploaded_file.name&#125; 已增量入库！&quot;)</span><br><span class="line">                    st.session_state[&quot;uploaded_files&quot;].add(uploaded_file.name)</span><br><span class="line">                except Exception as e:</span><br><span class="line">                    st.sidebar.error(f&quot;&#123;uploaded_file.name&#125; 处理失败: &#123;e&#125;&quot;)</span><br><span class="line"></span><br><span class="line"># 聊天历史展示</span><br><span class="line">for chat in st.session_state[&quot;history&quot;]:</span><br><span class="line">    with st.chat_message(&quot;user&quot;):</span><br><span class="line">        st.markdown(chat[&quot;query&quot;])</span><br><span class="line">    with st.chat_message(&quot;assistant&quot;):</span><br><span class="line">        st.markdown(chat[&quot;answer&quot;])</span><br><span class="line">        st.markdown(&quot;**内容来源：**&quot;)</span><br><span class="line">        for src in chat[&quot;sources&quot;]:</span><br><span class="line">            st.markdown(f&quot;- &#123;src&#125;&quot;)</span><br><span class="line"></span><br><span class="line"># 底部输入框</span><br><span class="line">query = st.chat_input(&quot;请输入你的问题...&quot;)</span><br><span class="line"></span><br><span class="line">if query:</span><br><span class="line">    st.chat_message(&quot;user&quot;).markdown(query)</span><br><span class="line">    answer_placeholder = st.empty()</span><br><span class="line">    sources_placeholder = st.empty()</span><br><span class="line">    answer = &quot;&quot;</span><br><span class="line"></span><br><span class="line">    answer_stream, sources = query_knowledge_base(query, stream=True)</span><br><span class="line">    for chunk in answer_stream:</span><br><span class="line">        answer += chunk</span><br><span class="line">        answer_placeholder.markdown(answer)</span><br><span class="line"></span><br><span class="line">    sources_placeholder.markdown(&quot;**内容来源：**&quot;)</span><br><span class="line">    for src in sources:</span><br><span class="line">        sources_placeholder.markdown(f&quot;- &#123;src&#125;&quot;)</span><br><span class="line"></span><br><span class="line">    # 仍然可以保存到历史记录，但仅用于展示</span><br><span class="line">    st.session_state[&quot;history&quot;].append(&#123;&quot;query&quot;: query, &quot;answer&quot;: answer, &quot;sources&quot;: sources&#125;)</span><br><span class="line">    st.rerun()</span><br></pre></td></tr></table></figure>
+
+<h4 id="7-4-运行步骤"><a href="#7-4-运行步骤" class="headerlink" title="7.4 运行步骤"></a>7.4 运行步骤</h4><p>启动 Web 应用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">streamlit run app.py</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/testing/" rel="tag"># testing</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2026/01/31/c5a7df21/" rel="prev" title="使用 AI code agent 的感想">
+                  <i class="fa fa-angle-left"></i> 使用 AI code agent 的感想
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2026/02/08/14ee90ce/" rel="next" title="2025 读完的书籍">
+                  2025 读完的书籍 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

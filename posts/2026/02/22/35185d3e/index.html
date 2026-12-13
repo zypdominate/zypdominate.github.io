@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="使用电脑时会受到 C 盘空间不足的困扰，清理过不久后，问题又会重现，现在BAT 一键清理 + 目录软链接就搞定。">
+    <meta name="description" content="使用电脑时总会遇到 C 盘空间不足，清完过段时间又满。用目录联接把应用数据搬到 D 盘，配合 BAT 脚本做安全清理，两个方法稳定解决。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="C 盘满了怎么办？BAT 一键清理 + 目录软链接就搞定">
+<meta property="og:title" content="C 盘满了怎么办？目录联接 + 定时清理两个方法">
 <meta property="og:url" content="https://zypdominate.github.io/posts/2026/02/22/35185d3e/index.html">
 <meta property="og:site_name" content="Magnolia&#39;s Blog">
-<meta property="og:description" content="使用电脑时会受到 C 盘空间不足的困扰，清理过不久后，问题又会重现，现在BAT 一键清理 + 目录软链接就搞定。">
+<meta property="og:description" content="使用电脑时总会遇到 C 盘空间不足，清完过段时间又满。用目录联接把应用数据搬到 D 盘，配合 BAT 脚本做安全清理，两个方法稳定解决。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-02-22T15:00:00.000Z">
 <meta property="article:modified_time" content="2026-02-22T15:00:00.000Z">
@@ -39,10 +39,10 @@
 <link rel="canonical" href="https://zypdominate.github.io/posts/2026/02/22/35185d3e/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2026/02/22/35185d3e/","path":"posts/2026/02/22/35185d3e/","title":"C 盘满了怎么办？BAT 一键清理 + 目录软链接就搞定"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2026/02/22/35185d3e/","path":"posts/2026/02/22/35185d3e/","title":"C 盘满了怎么办？目录联接 + 定时清理两个方法"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>C 盘满了怎么办？BAT 一键清理 + 目录软链接就搞定 | Magnolia's Blog</title>
+<title>C 盘满了怎么办？目录联接 + 定时清理两个方法 | Magnolia's Blog</title>
   
 
 
@@ -180,7 +180,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%BA%E5%A4%A7%E7%9A%84%E2%80%9C%E8%BD%AF%E8%BF%9E%E6%8E%A5%E2%80%9D"><span class="nav-text">强大的“软连接”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%84%9A%E6%9C%AC%E6%B8%85%E7%90%86"><span class="nav-text">脚本清理</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E5%BD%95%E8%81%94%E6%8E%A5%EF%BC%9A%E6%8A%8A%E5%BA%94%E7%94%A8%E6%95%B0%E6%8D%AE%E6%90%AC%E5%88%B0-D-%E7%9B%98"><span class="nav-text">目录联接：把应用数据搬到 D 盘</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">回滚与注意事项</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E6%97%B6%E6%B8%85%E7%90%86%EF%BC%9ABAT-%E8%84%9A%E6%9C%AC-%E4%BB%BB%E5%8A%A1%E8%AE%A1%E5%88%92%E7%A8%8B%E5%BA%8F"><span class="nav-text">定时清理：BAT 脚本 + 任务计划程序</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B8%85%E7%90%86%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%8D%E6%B8%85%E7%90%86%E4%BB%80%E4%B9%88"><span class="nav-text">清理什么，不清理什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B8%85%E7%90%86%E8%84%9A%E6%9C%AC"><span class="nav-text">清理脚本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E4%BB%BB%E5%8A%A1%E8%AE%A1%E5%88%92%E7%A8%8B%E5%BA%8F"><span class="nav-text">配置任务计划程序</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AF%E9%80%89%E7%9A%84%E8%BF%9B%E4%B8%80%E6%AD%A5%E6%B8%85%E7%90%86"><span class="nav-text">可选的进一步清理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-text">小结</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -195,13 +195,13 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">145</span>
+          <span class="site-state-item-count">206</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">21</span>
+        <span class="site-state-item-count">22</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -239,6 +239,13 @@
   </div>
   <ul class="popular-posts">
     <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/03/04/5474/" rel="bookmark">
+        <time class="popular-posts-time">2025-03-04</time>
+        <br>
+      在 Windows 11 上启用 WSL
+      </a>
+    </li>
+    <li class="popular-posts-item">
       <a class="popular-posts-link" href="/posts/2025/05/25/30924/" rel="bookmark">
         <time class="popular-posts-time">2025-05-25</time>
         <br>
@@ -246,10 +253,10 @@
       </a>
     </li>
     <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/posts/2025/03/04/5474/" rel="bookmark">
-        <time class="popular-posts-time">2025-03-04</time>
+      <a class="popular-posts-link" href="/posts/2020/05/08/c33781a9/" rel="bookmark">
+        <time class="popular-posts-time">2020-05-08</time>
         <br>
-      在 Windows 11 上启用 WSL
+      pytest执行顺序：前后case存在相互影响
       </a>
     </li>
   </ul>
@@ -286,12 +293,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="C 盘满了怎么办？BAT 一键清理 + 目录软链接就搞定 | Magnolia's Blog">
-      <meta itemprop="description" content="使用电脑时会受到 C 盘空间不足的困扰，清理过不久后，问题又会重现，现在BAT 一键清理 + 目录软链接就搞定。">
+      <meta itemprop="name" content="C 盘满了怎么办？目录联接 + 定时清理两个方法 | Magnolia's Blog">
+      <meta itemprop="description" content="使用电脑时总会遇到 C 盘空间不足，清完过段时间又满。用目录联接把应用数据搬到 D 盘，配合 BAT 脚本做安全清理，两个方法稳定解决。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          C 盘满了怎么办？BAT 一键清理 + 目录软链接就搞定
+          C 盘满了怎么办？目录联接 + 定时清理两个方法
         </h1>
 
         <div class="post-meta-container">
@@ -332,58 +339,117 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.1k</span>
+      <span>4.8k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>5 分钟</span>
+      <span>8 分钟</span>
     </span>
 </div>
 
-            <div class="post-description">使用电脑时会受到 C 盘空间不足的困扰，清理过不久后，问题又会重现，现在BAT 一键清理 + 目录软链接就搞定。</div>
+            <div class="post-description">使用电脑时总会遇到 C 盘空间不足，清完过段时间又满。用目录联接把应用数据搬到 D 盘，配合 BAT 脚本做安全清理，两个方法稳定解决。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>使用 windows 电脑，C 盘空间不足是大部分人经常会遇到的一个问题。</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>使用 Windows 电脑，C 盘空间不足是大部分人经常会遇到的一个问题。</p>
 <p>问题出在哪里呢？</p>
 <p>通过手动查看一些文件夹的“占用空间”后，发现 <code>C:\Users\username\AppData</code> 占用的空间一直在增加，因为电脑会安装一些新的软件（即使自定义安装到 D 盘）、下载新的文件。</p>
 <p>起初，我的想法是定时清理删除垃圾、无效的文件，经过几次尝试发现，能直接删除的文件夹比较少，而且随着时间的增长，C 盘空间还是会越来越小。如果能将 D 盘空闲的空间分给 C 盘一些就好了。</p>
-<p>当前，电脑已经使用很长一段时间，直接操作将 D 盘空间分给 C 盘一些，有些冒险、不够简单容易上手。如果单独配置各个软件的存储路径，也是非常复杂，是一项浩大工程，耗时耗力，而且以后容易忘记配置。</p>
-<p>为了解决这个问题，目前暂时使用两个方法：</p>
+<p>目前，电脑已经使用很长一段时间，直接操作将 D 盘空间分给 C 盘一些，有些冒险、不够简单容易上手。如果单独配置各个软件的存储路径，也是非常复杂，是一项浩大工程，耗时耗力，而且以后容易忘记配置。</p>
+<p>为了解决这个问题，目前使用两个方法：</p>
 <ul>
-<li>使用 windows 中的 “软连接”，将应用软件数据转移到空间更大的 D 盘</li>
-<li>bat 脚本定时清理 C 盘中的垃圾文件</li>
+<li>使用 Windows 的**目录联接 (Junction)**，将应用软件数据转移到空间更大的 D 盘</li>
+<li>用 BAT 脚本定时清理 C 盘中真正的临时文件</li>
 </ul>
+<p>当然了：这是低成本的折中方案。如果 C&#x2F;D 在同一块物理磁盘上、D 盘空闲充足，把空间直接划给 C 盘长期来看更干净；目录联接适合“不想动分区表”的场景。</p>
 <hr>
-<h2 id="强大的“软连接”"><a href="#强大的“软连接”" class="headerlink" title="强大的“软连接”"></a>强大的“软连接”</h2><p>工具：Windows 的目录联接 (Junction) 功能。</p>
-<p>以 JetBrains 软件为例，对所有旗下所有软件一次性生效，比如 JetBrains 目录下有 PyCharm2025.3、IntelliJIdea2024.2、GoLand 等等。</p>
-<p>步骤一：</p>
-<p>关闭所有 JetBrains 软件，将 <code>C:\Users\username\AppData\Local\JetBrains</code> 整个文件夹剪切到 <code>D:\softwaredata\AppData\JetBrains</code>。</p>
-<p>步骤二：</p>
-<p>以<strong>管理员身份</strong>打开 CMD，输入：</p>
+<h2 id="目录联接：把应用数据搬到-D-盘"><a href="#目录联接：把应用数据搬到-D-盘" class="headerlink" title="目录联接：把应用数据搬到 D 盘"></a>目录联接：把应用数据搬到 D 盘</h2><p>概念：文中用的是 <code>mklink /j</code> 创建的**目录联接 (Junction)**，不是符号链接 (Symbolic Link，参数是 <code>/d</code>)。两者都叫“链接”，但行为不同：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>目录联接 (Junction)</th>
+<th>符号链接 (Symbolic Link)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对象</td>
+<td>仅目录</td>
+<td>文件或目录</td>
+</tr>
+<tr>
+<td>路径</td>
+<td>本地绝对路径</td>
+<td>本地或网络、相对路径也可以</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>通常不需要管理员</td>
+<td>默认需要管理员权限</td>
+</tr>
+<tr>
+<td>兼容性</td>
+<td>老程序 &#x2F; 安装包支持最好</td>
+<td>少数旧程序不认</td>
+</tr>
+</tbody></table>
+<p>我们的场景只是把本机一个目录搬到另一个分区，选 Junction 更稳妥。</p>
+<p>以 JetBrains 软件为例，一次操作对旗下所有软件生效，比如 PyCharm2025.3、IntelliJIdea2024.2、GoLand 等等。</p>
+<p><strong>步骤一：关闭软件，复制到 D 盘</strong>（不要直接剪切）</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">robocopy &quot;C:\Users\username\AppData\Local\JetBrains&quot; &quot;D:\softwaredata\AppData\JetBrains&quot; /E /COPYALL /R:<span class="number">1</span> /W:<span class="number">1</span></span><br></pre></td></tr></table></figure>
+
+<p><code>robocopy</code> 的退出码 0~7 都表示成功，大于等于 8 才是失败。AppData 里常有被占用的文件，直接“剪切”中途失败容易留下残缺目录，复制 + 核对更稳。</p>
+<p><strong>步骤二：原目录改名，留一条退路</strong></p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ren</span> &quot;C:\Users\username\AppData\Local\JetBrains&quot; &quot;JetBrains_bak&quot;</span><br></pre></td></tr></table></figure>
+
+<p><strong>步骤三：创建目录联接</strong>（注意顺序：链接路径在前，真实路径在后）</p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mklink /j &quot;C:\Users\username\AppData\Local\JetBrains&quot; &quot;D:\softwaredata\AppData\JetBrains&quot;</span><br></pre></td></tr></table></figure>
 
-<p>可以看到 <code>C:\Users\username\AppData\Local\</code> 目录下的 JetBrains 是一个链接的图标，双击可以看到 <code>D:\softwaredata\AppData\JetBrains</code> 中的文件。</p>
-<p>此时 C 盘的占用空间顿时小了很多。</p>
-<p>同样的，对于其他占用空间大的目录，也可以做同样的操作。</p>
-<p><strong>注意</strong>：有些文件夹是系统生成的，或者绑定了当前运行的很多后台程序，无法停止，所以最好不要使用此方法，不用管此类文件夹。</p>
+<p><strong>步骤四：验证链接生效</strong></p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">dir</span> &quot;C:\Users\username\AppData\Local\&quot; | <span class="built_in">findstr</span> JetBrains</span><br></pre></td></tr></table></figure>
+
+<p>应能看到 <code>JetBrains [&lt;JUNCTION&gt;] ... D:\softwaredata\AppData\JetBrains</code>。再打开一次 PyCharm &#x2F; IDEA，确认配置和缓存都正常。</p>
+<p><strong>步骤五：确认无误后再删备份</strong></p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rmdir</span> /s /q &quot;C:\Users\username\AppData\Local\JetBrains_bak&quot;</span><br></pre></td></tr></table></figure>
+
+<p>此时 C 盘对应位置只剩一个链接，占用几乎为零；实际数据都在 D 盘，软件依旧按老路径读写，无感知。其他占用大的目录（npm&#x2F;yarn 缓存、Docker、游戏、聊天软件文件等）同样适用，但要逐个确认软件是否正常。</p>
+<h3 id="回滚与注意事项"><a href="#回滚与注意事项" class="headerlink" title="回滚与注意事项"></a>回滚与注意事项</h3><ul>
+<li><strong>回滚</strong>：先删链接 <code>rmdir &quot;C:\Users\username\AppData\Local\JetBrains&quot;</code>（<strong>不要加 &#x2F;s</strong>，否则可能把 D 盘的真实文件一起删掉），再把 <code>JetBrains_bak</code> 改回 <code>JetBrains</code>。</li>
+<li><strong>别碰这些目录</strong>：系统目录、Microsoft Store 应用（<code>AppData\Local\Packages</code>）、OneDrive 等同步目录、被后台常驻进程占用的目录。这类目录链接后容易异常，甚至导致应用重装。</li>
+<li><strong>盘符要稳定</strong>：Junction 存的是绝对路径，D 盘盘符变化（换盘、加盘、重装系统）链接就会断。系统大版本升级后可以用 <code>dir /AL /S C:\</code> 检查所有链接是否还在。</li>
+<li><strong>备份工具</strong>：部分备份 &#x2F; 同步软件不跟随 Junction，如果发现备份缺了这部分数据，把链接目录单独排除，或换用支持重解析点的工具。</li>
+</ul>
 <hr>
-<h2 id="脚本清理"><a href="#脚本清理" class="headerlink" title="脚本清理"></a>脚本清理</h2><p>清理以下内容：用户临时文件 (%temp%)、系统临时文件、Prefetch 预取文件、系统日志 (.log)、SoftwareDistribution、可能占用几GB回收站。</p>
-<p>配置定时任务，使用 <strong>任务计划程序</strong> 是最简单的方式。</p>
-<p>1、 打开任务计划程序</p>
-<p><code>Win + R</code> → 输入 <code>taskschd.msc</code> → 回车</p>
-<p>2、创建任务</p>
-<p>右侧点击 <strong>“创建任务”</strong> （不是”创建基本任务”，选项更完整）</p>
+<h2 id="定时清理：BAT-脚本-任务计划程序"><a href="#定时清理：BAT-脚本-任务计划程序" class="headerlink" title="定时清理：BAT 脚本 + 任务计划程序"></a>定时清理：BAT 脚本 + 任务计划程序</h2><h3 id="清理什么，不清理什么"><a href="#清理什么，不清理什么" class="headerlink" title="清理什么，不清理什么"></a>清理什么，不清理什么</h3><p><strong>放进定时脚本的：</strong></p>
+<ul>
+<li>用户临时文件 <code>%temp%</code></li>
+<li>系统临时文件 <code>C:\Windows\Temp</code>（和上一条不是同一个目录）</li>
+<li>Windows 更新下载缓存 <code>SoftwareDistribution\Download</code>（停服务 → 清理 → <strong>恢复服务</strong>）</li>
+</ul>
+<p><strong>不要放进定时脚本的：</strong></p>
+<ul>
+<li><strong>回收站</strong>：误删的文件还没来得及后悔就被清空了。回收站自身有配额，空间不足时系统会淘汰旧文件，不需要手动定时清空。真要清空，手动右键一次即可。</li>
+<li><strong>Prefetch 预取文件</strong>：这是经典的“优化”误区。微软明确说明它自维护（Win8 起最多保留 1024 个，旧的自动清理），删除不会提速，反而让应用下次启动变慢，也省不了多少空间。</li>
+<li>**<code>C:\Windows\*.log</code>**：对释放空间几乎没帮助，删了反而影响故障排查。</li>
+<li><strong>禁用 Windows 更新服务</strong>：清缓存时临时停服务是为了避免文件被占用，清完必须启动回来。永久禁用意味着系统收不到安全补丁，风险远大于省下的那几 GB。</li>
+</ul>
+<h3 id="清理脚本"><a href="#清理脚本" class="headerlink" title="清理脚本"></a>清理脚本</h3><p>保存为 <code>D:\Tools\clean.bat</code>。脚本把全部输出写到 <code>D:\Tools\clean.log</code>，方便定时任务事后排查；结尾没有 <code>pause</code>，无人值守时不会卡住。</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">title</span> Windows 清理脚本</span><br><span class="line"><span class="built_in">set</span> &quot;LOGFILE=D:\Tools\clean.log&quot;</span><br><span class="line"></span><br><span class="line">:: 全部输出写入日志，便于定时任务事后排查</span><br><span class="line"><span class="keyword">call</span> :main &gt;&gt; &quot;<span class="variable">%LOGFILE%</span>&quot; <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">exit</span> /b</span><br><span class="line"></span><br><span class="line">:main</span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"><span class="built_in">echo</span> <span class="variable">%date%</span> <span class="variable">%time%</span>  开始清理</span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"></span><br><span class="line">:: 检查管理员权限</span><br><span class="line"><span class="built_in">net</span> session &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">if</span> <span class="variable">%errorlevel%</span> <span class="keyword">neq</span> <span class="number">0</span> (</span><br><span class="line">    <span class="built_in">echo</span> 错误：请以管理员身份运行此脚本！</span><br><span class="line">    <span class="keyword">exit</span> /b <span class="number">1</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">:: <span class="number">1</span>. 用户临时文件</span><br><span class="line"><span class="built_in">echo</span> 正在清理用户临时文件...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%temp%</span>\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%temp%</span>\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">2</span>. 系统临时文件（<span class="variable">%systemroot%</span>\Temp，与上面的 <span class="variable">%temp%</span> 不是同一个目录）</span><br><span class="line"><span class="built_in">echo</span> 正在清理系统临时文件...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\Temp\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%systemroot%</span>\Temp\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">3</span>. 更新缓存：停服务 -&gt; 清理 -&gt; 恢复服务（切勿禁用）</span><br><span class="line"><span class="built_in">echo</span> 正在清理 Windows 更新缓存...</span><br><span class="line"><span class="built_in">net</span> stop wuauserv &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">net</span> stop bits &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\SoftwareDistribution\Download\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%systemroot%</span>\SoftwareDistribution\Download\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">net</span> <span class="built_in">start</span> bits &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">net</span> <span class="built_in">start</span> wuauserv &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">echo</span> 更新缓存已清理，更新服务已恢复。</span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">%date%</span> <span class="variable">%time%</span>  清理完成</span><br><span class="line"><span class="keyword">exit</span> /b <span class="number">0</span></span><br></pre></td></tr></table></figure>
+
+<p>注意 <code>%temp%</code> 依赖运行上下文：任务计划程序如果选了“不管用户是否登录都要运行”，<code>%temp%</code> 会指向系统账户的 Temp 而不是你的用户目录。按下面的配置选“只在用户登录时运行”就没这个问题。</p>
+<h3 id="配置任务计划程序"><a href="#配置任务计划程序" class="headerlink" title="配置任务计划程序"></a>配置任务计划程序</h3><p>1、<code>Win + R</code> → 输入 <code>taskschd.msc</code> → 回车。</p>
+<p>2、右侧点 <strong>“创建任务”</strong>（不是“创建基本任务”，选项更完整）。</p>
 <p><strong>常规 选项卡：</strong></p>
 <ul>
 <li>名称：随便填，如 <code>MyClearC</code></li>
 <li>勾选 <strong>“使用最高权限运行”</strong></li>
+<li>保持 <strong>“只在用户登录时运行”</strong>（这样 <code>%temp%</code> 才指向当前用户）</li>
 <li>配置：选 <code>Windows 10</code> 或对应系统版本</li>
 </ul>
 <p>3、触发器（定时）</p>
@@ -397,28 +463,37 @@
 <p>点 <strong>新建</strong>：</p>
 <ul>
 <li>操作：<code>启动程序</code></li>
-<li>程序或脚本：填脚本的完整路径，例如：</li>
+<li>程序或脚本：填脚本的完整路径，例如 <code>D:\Tools\clean.bat</code></li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\Scripts\clean.bat</span><br></pre></td></tr></table></figure>
-
 <p>5、条件 &amp; 设置（可选优化）</p>
 <p><strong>条件 选项卡：</strong></p>
 <ul>
-<li>取消勾选 <strong>“只在计算机使用交流电源时才启动此任务”</strong> （笔记本用户建议保留）</li>
+<li>笔记本建议保留 <strong>“只在计算机使用交流电源时才启动此任务”</strong>，避免用电池时突然跑清理；台式机可取消。</li>
 </ul>
 <p><strong>设置 选项卡：</strong></p>
 <ul>
-<li>勾选 <strong>“如果任务失败，按以下频率重新启动”</strong> → 1分钟，重试 3 次</li>
+<li>勾选 <strong>“如果任务失败，按以下频率重新启动”</strong> → 1 分钟，重试 3 次</li>
 </ul>
 <p>6、保存</p>
-<p>点确定，会提示输入当前账户密码，输入后即保存成功。</p>
-<p>之后可以在任务列表里右键 → <strong>“运行”</strong> 手动触发一次，确认脚本能正常以管理员权限执行。</p>
+<p>点确定，会提示输入当前账户密码，输入后即保存成功。之后可以在任务列表里右键 → <strong>“运行”</strong> 手动触发一次，再打开 <code>D:\Tools\clean.log</code> 确认执行结果。</p>
 <hr>
-<p>清理脚本：</p>
-<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">title</span> Windows 清理脚本</span><br><span class="line"><span class="built_in">color</span> <span class="number">0</span>A</span><br><span class="line"></span><br><span class="line">:: 检查管理员权限</span><br><span class="line"><span class="built_in">net</span> session &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">if</span> <span class="variable">%errorlevel%</span> <span class="keyword">neq</span> <span class="number">0</span> (</span><br><span class="line">    <span class="built_in">echo</span> 请以管理员身份运行此脚本！</span><br><span class="line">    <span class="built_in">pause</span></span><br><span class="line">    <span class="keyword">exit</span> /b</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"><span class="built_in">echo</span>      正在进行深度清理，请稍候...</span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"></span><br><span class="line">:: <span class="number">1</span>. 清理用户临时文件</span><br><span class="line"><span class="built_in">echo</span> 正在清理用户临时文件...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%temp%</span>\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%temp%</span>\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">2</span>. 清理系统临时文件（Temp 和 temp 是同一目录，只需清理一次）</span><br><span class="line"><span class="built_in">echo</span> 正在清理系统临时文件...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\Temp\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%systemroot%</span>\Temp\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">3</span>. 清理预取文件</span><br><span class="line"><span class="built_in">echo</span> 正在清理预取文件...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\Prefetch\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">4</span>. 清理系统日志文件</span><br><span class="line"><span class="built_in">echo</span> 正在清理系统日志...</span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\*.log&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line">:: <span class="number">5</span>. 停止 Windows 更新服务，清理下载缓存，并禁用服务</span><br><span class="line"><span class="built_in">echo</span> 正在处理 Windows 更新相关文件...</span><br><span class="line"><span class="built_in">net</span> stop wuauserv &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">net</span> stop bits &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemroot%</span>\SoftwareDistribution\Download\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%systemroot%</span>\SoftwareDistribution\Download\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line">sc config wuauserv <span class="built_in">start</span>= disabled &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line">sc config bits <span class="built_in">start</span>= disabled &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">echo</span> Windows 更新服务已清理并设为禁用状态。</span><br><span class="line"></span><br><span class="line">:: <span class="number">6</span>. 清理回收站（只删除内容，不删除目录本身）</span><br><span class="line"><span class="built_in">echo</span> 正在清空回收站...</span><br><span class="line"><span class="keyword">for</span> /d <span class="variable">%%i</span> <span class="keyword">in</span> (&quot;<span class="variable">%systemdrive%</span>\$Recycle.Bin\*&quot;) <span class="keyword">do</span> <span class="built_in">rd</span> /s /q &quot;<span class="variable">%%i</span>&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"><span class="built_in">del</span> /f /s /q &quot;<span class="variable">%systemdrive%</span>\$Recycle.Bin\*.*&quot; &gt;<span class="built_in">nul</span> <span class="number">2</span>&gt;&amp;<span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"><span class="built_in">echo</span>      清理完成！</span><br><span class="line"><span class="built_in">echo</span> ============================================</span><br><span class="line"><span class="built_in">pause</span></span><br></pre></td></tr></table></figure>
+<h2 id="可选的进一步清理"><a href="#可选的进一步清理" class="headerlink" title="可选的进一步清理"></a>可选的进一步清理</h2><p>建议手动，别放进每周脚本</p>
+<p>上面三项是低风险、可自动化的。下面这些收益可能更大，但建议先看评估结果、手动执行：</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">:: 先看 WinSxS 能回收多少，再决定要不要清</span><br><span class="line">Dism /Online /Cleanup-Image /AnalyzeComponentStore</span><br><span class="line">Dism /Online /Cleanup-Image /StartComponentCleanup</span><br></pre></td></tr></table></figure>
 
-
-
+<ul>
+<li>磁盘清理 &#x2F; 存储感知里的“Windows 更新清理”和“传递优化文件”（<code>cleanmgr</code>，或 设置 → 系统 → 存储 → 存储感知）。</li>
+<li>不用休眠的话可以关闭 <code>hiberfil.sys</code>：<code>powercfg -h off</code>（会同时失去休眠和快速启动）。</li>
+<li>升级后残留的 <code>C:\Windows.old</code>（确认不需要回滚再删）。</li>
+<li>系统还原点会占用几个 GB，可在“系统保护”里按需调整。</li>
+</ul>
+<p>先用 WizTree、TreeSize 之类的工具找出真正的大头，再决定动哪里，比盲目清理有效得多。</p>
+<hr>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li><strong>应急</strong>：定期清临时文件和更新缓存，别碰回收站、Prefetch 和 Windows 更新服务。</li>
+<li><strong>治本</strong>：用目录联接把 AppData 里的大户搬到 D 盘，从源头挡住增长。</li>
+<li><strong>长期</strong>：如果 C&#x2F;D 在同一块盘且 D 盘空闲充足，从分区层面把空间划给 C 盘是更干净的方案；目录联接适合“不想动分区表”的场景。无论哪种，都记得保持盘符稳定，并在系统大版本升级后检查链接。</li>
+</ul>
 
     </div>
 
@@ -452,7 +527,7 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/2026/02/08/83a966ca/" rel="prev" title="2025 读完的书籍">
+                <a href="/posts/2026/02/08/14ee90ce/" rel="prev" title="2025 读完的书籍">
                   <i class="fa fa-angle-left"></i> 2025 读完的书籍
                 </a>
             </div>
@@ -490,13 +565,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">787k</span>
+    <span title="站点总字数">1.2m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">21:51</span>
+    <span title="站点阅读时长">32:46</span>
   </span>
 </div>
 <div class="busuanzi-count">

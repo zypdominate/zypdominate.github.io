@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL必知必会15存储过程：提高性能和安全性">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/04/30/666fec42/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8c58c618d8313c49336fa34b3c69270e.png">
+<meta property="article:published_time" content="2022-04-30T04:36:38.000Z">
+<meta property="article:modified_time" content="2022-04-30T04:36:38.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/8c58c618d8313c49336fa34b3c69270e.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/04/30/666fec42/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/04/30/666fec42/","path":"posts/2022/04/30/666fec42/","title":"MySQL必知必会15存储过程：提高性能和安全性"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL必知必会15存储过程：提高性能和安全性 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">背景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B"><span class="nav-text">创建存储过程</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B%E5%8F%82%E6%95%B0"><span class="nav-text">存储过程参数</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B%E7%A8%8B%E5%BA%8F%E4%BD%93"><span class="nav-text">存储过程程序体</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E7%9C%8B%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B"><span class="nav-text">查看存储过程</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%B0%83%E7%94%A8%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B"><span class="nav-text">调用存储过程</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B"><span class="nav-text">修改存储过程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%A0%E9%99%A4%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B"><span class="nav-text">删除存储过程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-text">小结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/01/25/b00a8316/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-25</time>
+        <br>
+      MySQL安装和图形化工具Workbench
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/225c17c6/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会01：一个完整的存储过程
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/b14f43c8/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会04：操作表中的数据
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/fffb00b2/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会03：创建和修改数据表
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/f0650d90/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会08：聚合函数-分组统计
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/04/30/666fec42/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL必知必会15存储过程：提高性能和安全性 | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL必知必会15存储过程：提高性能和安全性
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-04-30 12:36:38" itemprop="dateCreated datePublished" datetime="2022-04-30T12:36:38+08:00">2022-04-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>9.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>15 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<h3 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h3><p>在超市项目中，每天营业结束后，超市经营者都要计算当日的销量，核算成本和毛利等营业数据，这也就意味着每天都要做重复的数据统计工作。其实，这种<strong>数据量大，而且计算过程复杂的场景，就非常适合使用存储过程</strong>。</p>
+<p>简单说，存储过程就是把一系列 SQL 语句预先存储在 MySQL 服务器上，需要执行的时候，客户端只需要向服务器端发出调用存储过程的命令，服务器端就可以把预先存储好的这一系列 SQL 语句全部执行。</p>
+<p>不仅执行效率非常高，而且客户端不需要把所有的 SQL 语句通过网络发给服务器，减少了 SQL 语句暴露在网上的风险，也提高了数据查询的安全性。</p>
+<hr>
+<h3 id="创建存储过程"><a href="#创建存储过程" class="headerlink" title="创建存储过程"></a>创建存储过程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">create procedure 存储过程名 ([in | out | inout] 参数名称 类型) 程序体</span><br></pre></td></tr></table></figure>
+
+<p>数据准备：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.transactiondetails;</span><br><span class="line">+---------------+------------+----------+------------+------------+</span><br><span class="line">| transactionid | itemnumber | quantity | salesprice | salesvalue |</span><br><span class="line">+---------------+------------+----------+------------+------------+</span><br><span class="line">|             1 |          1 |        2 |      89.00 |     178.00 |</span><br><span class="line">|             1 |          2 |        5 |       5.00 |      25.00 |</span><br><span class="line">|             2 |          1 |        3 |      89.00 |     267.00 |</span><br><span class="line">|             3 |          2 |       10 |       5.00 |      50.00 |</span><br><span class="line">|             3 |          3 |        3 |      15.00 |      45.00 |</span><br><span class="line">+---------------+------------+----------+------------+------------+</span><br><span class="line">5 rows in set (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.transactionhead;</span><br><span class="line">+---------------+------------------+------------+---------------------+----------+-----------+</span><br><span class="line">| transactionid | transactionno    | operatorid | transdate           | memberid | cashierid |</span><br><span class="line">+---------------+------------------+------------+---------------------+----------+-----------+</span><br><span class="line">|             1 | 0120201201000001 |          1 | 2020-12-01 00:00:00 |        1 |         1 |</span><br><span class="line">|             2 | 0120201202000001 |          2 | 2020-12-02 00:00:00 |        2 |         1 |</span><br><span class="line">|             3 | 0120201202000002 |          1 | 2020-12-01 01:00:00 |     NULL |         1 |</span><br><span class="line">+---------------+------------------+------------+---------------------+----------+-----------+</span><br><span class="line">3 rows in set (0.00 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.goodsmaster;</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+----------------+</span><br><span class="line">| itemnumber | barcode | goodsname | specification | unit | saleprice | avgimportprice |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+----------------+</span><br><span class="line">|          1 | 0001    | 书        | 16开          | 本   |     90.00 |          33.50 |</span><br><span class="line">|          2 | 0002    | 笔        | NULL          | 支   |      5.00 |           3.50 |</span><br><span class="line">|          3 | 0003    | 胶水      | NULL          | 瓶   |     10.00 |          11.00 |</span><br><span class="line">+------------+---------+-----------+---------------+------+-----------+----------------+</span><br></pre></td></tr></table></figure>
+
+<p>存储过程会用刚刚的三个表中的数据进行计算，并且把计算的结果存储到下面的这个单品统计表中。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; describe demo.dailystatistics;</span><br><span class="line">+-------------+---------------+------+-----+---------+----------------+</span><br><span class="line">| Field       | Type          | Null | Key | Default | Extra          |</span><br><span class="line">+-------------+---------------+------+-----+---------+----------------+</span><br><span class="line">| id          | int           | NO   | PRI | NULL    | auto_increment |</span><br><span class="line">| itemnumber  | int           | YES  |     | NULL    |                |</span><br><span class="line">| quantity    | decimal(10,3) | YES  |     | NULL    |                |</span><br><span class="line">| actualvalue | decimal(10,2) | YES  |     | NULL    |                |</span><br><span class="line">| cost        | decimal(10,2) | YES  |     | NULL    |                |</span><br><span class="line">| profit      | decimal(10,2) | YES  |     | NULL    |                |</span><br><span class="line">| profitratio | decimal(10,4) | YES  |     | NULL    |                |</span><br><span class="line">| salesdate   | datetime      | YES  |     | NULL    |                |</span><br><span class="line">+-------------+---------------+------+-----+---------+----------------+</span><br></pre></td></tr></table></figure>
+
+<p>创建一个存储过程，完成单品销售统计的计算：</p>
+<ol>
+<li>把 SQL 语句的分隔符改为“&#x2F;&#x2F;”。因为存储过程中包含很多 SQL 语句，如果不修改分隔符的话，MySQL 会在读到第一个 SQL 语句的分隔符“;”的时候，认为语句结束并且执行，这样就会导致错误。</li>
+<li>创建存储过程，把要处理的日期作为一个参数传入。同时用 BEGIN 和 END 关键字把存储过程中的 SQL 语句包裹起来，形成存储过程的程序体。</li>
+<li>在程序体中，先定义 2 个数据类型为 DATETIME 的变量，用来记录要计算数据的起始时间和截止时间。</li>
+<li>删除保存结果数据的单品统计表中相同时间段的数据，目的是防止数据重复。</li>
+<li>计算起始时间和截止时间内单品的销售数量合计、销售金额合计、成本合计、毛利和毛利率，并且把结果存储到单品统计表中。</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line">delimiter //  -- 设置分割符为//</span><br><span class="line">create procedure demo.dailyoperation(transdate text)</span><br><span class="line">begin  -- 开始程序体</span><br><span class="line">declare startdate, enddate datetime;  -- 定义变量</span><br><span class="line">set startdate = date_format(transdate, &#x27;%Y-%m-%d&#x27;);  -- 给起始时间赋值</span><br><span class="line">set enddate = date_add(transdate, interval 1 day);  -- 截止时间赋值为1天以后</span><br><span class="line">-- 删除原有数据</span><br><span class="line">delete from demo.dailystatistics where salesdate = startdate;</span><br><span class="line">-- 重新插入数据</span><br><span class="line">insert into demo.dailystatistics</span><br><span class="line">(</span><br><span class="line">salesdate,</span><br><span class="line">itemnumber,</span><br><span class="line">quantity,</span><br><span class="line">actualvalue,</span><br><span class="line">cost,</span><br><span class="line">profit,</span><br><span class="line">profitratio</span><br><span class="line">)</span><br><span class="line">select</span><br><span class="line">left(b.transdate, 10),</span><br><span class="line">a.itemnumber,</span><br><span class="line">sum(a.quantity),</span><br><span class="line">sum(a.salesvalue),</span><br><span class="line">sum(a.quantity*c.avgimportprice),  -- 计算成本</span><br><span class="line">sum(a.salesvalue-a.quantity*c.avgimportprice),  -- 计算毛利</span><br><span class="line">case sum(a.salesvalue) when 0 then 0 else round(sum(a.salesvalue-a.quantity*c.avgimportprice)/sum(a.salesvalue), 4) end  -- 计算毛利率</span><br><span class="line">from demo.transactiondetails as a</span><br><span class="line">join demo.transactionhead as b on (a.transactionid = b.transactionid)</span><br><span class="line">join demo.goodsmaster as c on (a.itemnumber = c.itemnumber)</span><br><span class="line">where b.transdate &gt; startdate and b.transdate &lt; enddate</span><br><span class="line">group by left(b.transdate, 10), a.itemnumber</span><br><span class="line">order by left(b.transdate, 10), a.itemnumber;</span><br><span class="line">end</span><br><span class="line">//</span><br><span class="line">delimiter ; -- 恢复分隔符为；</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h4 id="存储过程参数"><a href="#存储过程参数" class="headerlink" title="存储过程参数"></a>存储过程参数</h4><p>存储过程可以有参数，也可以没有参数。一般来说，当我们通过客户端或者应用程序调用存储过程的时候，如果需要与存储过程进行数据交互，比如，存储过程需要根据输入的数值为基础进行某种数据处理和计算，或者需要把某个计算结果返回给调用它的客户端或者应用程序，就需要设置参数。否则，就不用设置参数。</p>
+<p>参数有 3 种，分别是 IN、OUT 和 INOUT。</p>
+<ul>
+<li>IN 表示输入的参数，存储过程只是读取这个参数的值。如果没有定义参数种类，默认就是 IN，表示输入参数。</li>
+<li>OUT 表示输出的参数，存储过程在执行的过程中，把某个计算结果值赋给这个参数，执行完成之后，调用这个存储过程的客户端或者应用程序就可以读取这个参数返回的值了。</li>
+<li>INOUT 表示这个参数既可以作为输入参数，又可以作为输出参数使用。</li>
+</ul>
+<p>除了定义参数种类，还要对参数的数据类型进行定义。在这个存储过程中，定义了一个参数 transdate 的数据类型是 text。这个参数的用处是告诉存储过程，我要处理的是哪一天的数据。没有指定参数种类是 IN、OUT 或者 INOUT，这是因为在 MySQL 中，如果不指定参数的种类，默认就是 IN，表示输入参数。</p>
+<h4 id="存储过程程序体"><a href="#存储过程程序体" class="headerlink" title="存储过程程序体"></a>存储过程程序体</h4><p>在程序体的开始部分，定义了 2 个变量，分别是 startdate 和 enddate。它们都是 datetime 类型，作用是根据输入参数 transdate，计算出需要筛选的数据的时间区间。</p>
+<p>后面的代码分 3 步完成起始时间和截止时间的计算，并且分别赋值给变量 startdate 和 enddate。</p>
+<ul>
+<li>用 date_format() 函数，把输入的参数，按照 YYYY 年 MM 月 DD 日的格式转换成了日期时间类型数据，比如输入参数是“2020-12-01”，那么，转换成的日期时间值是“2020-12-01 00:00:00”，表示 2020 年 12 月 01 日 00 点 00 分 00 秒。</li>
+<li>把第一步中计算出的值，作为起始时间赋值给变量 startdate。</li>
+<li>把第一步中计算出的值，通过 date_add() 函数，计算出 1 天以后的时间赋值给变量 enddate。</li>
+</ul>
+<p>计算出了起始时间和截止时间之后，先删除需要计算日期的单品统计数据，以防止数据重复。接着，我们重新计算单品的销售统计，并且把计算的结果插入到单品统计表。</p>
+<p>需要注意的是，这里使用 case 函数来解决销售金额为 0 时计算毛利的问题。这是为了防止计算出现被 0 除而报错的情况。不要以为销售金额就一定大于 0，在实际项目运行的过程中，会出现因为优惠而导致实际销售金额为 0 的情况。在实际工作中，把这些极端情况都考虑在内，提前进行防范，这样你的代码才能稳定可靠。</p>
+<hr>
+<h3 id="查看存储过程"><a href="#查看存储过程" class="headerlink" title="查看存储过程"></a>查看存储过程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">show create procedure demo.dailyoperation \G</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; show create procedure demo.dailyoperation \G</span><br><span class="line">*************************** 1. row ***************************</span><br><span class="line">           Procedure: dailyoperation</span><br><span class="line">            sql_mode: STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION</span><br><span class="line">    Create Procedure: CREATE DEFINER=`root`@`localhost` PROCEDURE `dailyoperation`(transdate text)</span><br><span class="line">begin</span><br><span class="line">declare startdate, enddate datetime;</span><br><span class="line">set startdate = date_format(transdate, &#x27;%Y-%m-%d&#x27;);</span><br><span class="line">set enddate = date_add(transdate, interval 1 day);</span><br><span class="line">-- 删除原有数据</span><br><span class="line">delete from demo.dailystatistics where salesdate = startdate;</span><br><span class="line">-- 重新插入数据</span><br><span class="line">insert into demo.dailystatistics</span><br><span class="line">(</span><br><span class="line">salesdate,</span><br><span class="line">itemnumber,</span><br><span class="line">quantity,</span><br><span class="line">actualvalue,</span><br><span class="line">cost,</span><br><span class="line">profit,</span><br><span class="line">profitratio</span><br><span class="line">)</span><br><span class="line">select</span><br><span class="line">left(b.transdate, 10),</span><br><span class="line">a.itemnumber,</span><br><span class="line">sum(a.quantity),</span><br><span class="line">sum(a.salesvalue),</span><br><span class="line">sum(a.quantity*c.avgimportprice),</span><br><span class="line">sum(a.salesvalue-a.quantity*c.avgimportprice),</span><br><span class="line">case sum(a.salesvalue) when 0 then 0 else round(sum(a.salesvalue-a.quantity*c.avgimportprice)/sum(a.salesvalue), 4) end</span><br><span class="line">from demo.transactiondetails as a</span><br><span class="line">join demo.transactionhead as b on (a.transactionid = b.transactionid)</span><br><span class="line">join demo.goodsmaster as c on (a.itemnumber = c.itemnumber)</span><br><span class="line">where b.transdate &gt; startdate and b.transdate &lt; enddate</span><br><span class="line">group by left(b.transdate, 10), a.itemnumber</span><br><span class="line">order by left(b.transdate, 10), a.itemnumber;</span><br><span class="line">end</span><br><span class="line">character_set_client: utf8mb4</span><br><span class="line">collation_connection: utf8mb4_0900_ai_ci</span><br><span class="line">  Database Collation: utf8mb4_0900_ai_ci</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<h4 id="调用存储过程"><a href="#调用存储过程" class="headerlink" title="调用存储过程"></a>调用存储过程</h4><p>调用一下这个存储过程，并且给它传递一个参数“2020-12-01”，也就是计算 2020 年 12 月 01 日的单品统计数据：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; update demo.transactiondetails set quant^Chere transactionid=3 and itemnumber=3;</span><br><span class="line">mysql&gt; CALL demo.dailyoperation(&#x27;2020-12-01&#x27;);</span><br><span class="line">Query OK, 2 rows affected (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>存储过程执行结果提示“Query OK”，表示执行成功了。“2 rows affected”表示执行的结果影响了 2 条数据记录。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.dailystatistics;</span><br><span class="line">+----+------------+----------+-------------+-------+--------+-------------+---------------------+</span><br><span class="line">| id | itemnumber | quantity | actualvalue | cost  | profit | profitratio | salesdate           |</span><br><span class="line">+----+------------+----------+-------------+-------+--------+-------------+---------------------+</span><br><span class="line">|  4 |          2 |   10.000 |       50.00 | 35.00 |  15.00 |      0.3000 | 2020-12-01 00:00:00 |</span><br><span class="line">|  5 |          3 |    3.000 |       45.00 | 33.00 |  12.00 |      0.2667 | 2020-12-01 00:00:00 |</span><br><span class="line">+----+------------+----------+-------------+-------+--------+-------------+---------------------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>可以看到，存储过程被执行了，它计算出了我们需要的单品统计结果，并且把统计结果存入了单品统计表中。</p>
+<p>如果不使用存储过程的语句，查询所有：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select  left(b.transdate, 10),  a.itemnumber,  sum(a.quantity),</span><br><span class="line">    -&gt; sum(a.salesvalue),  sum(a.quantity*c.avgimportprice) as 成本,</span><br><span class="line">    -&gt; sum(a.salesvalue-a.quantity*c.avgimportprice) as 毛利,</span><br><span class="line">    -&gt; case sum(a.salesvalue) when 0 then 0 else round(sum(a.salesvalue- a.quantity*c.avgimportprice)/sum(a.salesvalue), 4) end as 毛利率</span><br><span class="line">    -&gt; from demo.transactiondetails as a</span><br><span class="line">    -&gt; join demo.transactionhead as b on (a.transactionid = b.transactionid)</span><br><span class="line">    -&gt; join demo.goodsmaster as c on (a.itemnumber = c.itemnumber)</span><br><span class="line">    -&gt; group by left(b.transdate, 10), a.itemnumber</span><br><span class="line">    -&gt; order by left(b.transdate, 10), a.itemnumber;</span><br><span class="line">+-----------------------+------------+-----------------+-------------------+--------+--------+--------+</span><br><span class="line">| left(b.transdate, 10) | itemnumber | sum(a.quantity) | sum(a.salesvalue) | 成本   | 毛利   | 毛利率 |</span><br><span class="line">+-----------------------+------------+-----------------+-------------------+--------+--------+--------+</span><br><span class="line">| 2020-12-01            |          1 |               2 |            178.00 |  67.00 | 111.00 | 0.6236 |</span><br><span class="line">| 2020-12-01            |          2 |              15 |             75.00 |  52.50 |  22.50 | 0.3000 |</span><br><span class="line">| 2020-12-01            |          3 |               3 |             45.00 |  33.00 |  12.00 | 0.2667 |</span><br><span class="line">| 2020-12-02            |          1 |               3 |            267.00 | 100.50 | 166.50 | 0.6236 |</span><br><span class="line">+-----------------------+------------+-----------------+-------------------+--------+--------+--------+</span><br><span class="line">4 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="修改存储过程"><a href="#修改存储过程" class="headerlink" title="修改存储过程"></a>修改存储过程</h3><p>修改存储过程的内容，建议在 Workbench 中操作。这是因为可以在里面直接修改存储过程，而如果用 SQL 命令来修改存储过程，就必须删除存储过程再重新创建，相比之下，在 Workbench 中修改比较简单。</p>
+<p>在左边的导航栏，找到数据库 demo，展开之后，找到存储过程 stored procedure，然后找到刚刚创建的 dailyoperation，点击右边的设计按钮，就可以在右边的工作区进行修改了。修改完成之后，点击工作区右下方的按钮“Apply”，保存修改。</p>
+<p><img data-src="https://i-blog.csdnimg.cn/blog_migrate/8c58c618d8313c49336fa34b3c69270e.png" alt="请添加图片描述"></p>
+<p>在 MySQL 中，存储过程不像普通的编程语言（比如 VC++、Java 等）那样有专门的集成开发环境。因此，可以通过 SELECT 语句，把程序执行的中间结果查询出来，来调试一个 SQL 语句的正确性。调试成功之后，把 SELECT 语句后移到下一个 SQL 语句之后，再调试下一个 SQL 语句。这样逐步推进，就可以完成对存储过程中所有操作的调试了。当然，也可以把存储过程中的 SQL 语句复制出来，逐段单独调试。</p>
+<hr>
+<h3 id="删除存储过程"><a href="#删除存储过程" class="headerlink" title="删除存储过程"></a>删除存储过程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">drop procedure 存储过程名称;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h3><p>存储过程的优点就是执行效率高，而且更加安全，不过，它也有着自身的缺点，那就是开发和调试的成本比较高，而且不太容易维护。</p>
+<p>在存储过程开发的过程中，虽然也有一些第三方工具可以对存储过程进行调试，但要收费。建议通过 SELECT 语句输出变量值的办法进行调试，虽然有点麻烦，但是成本低，而且简单可靠。如果存储过程需要随产品一起分发，可以考虑把脚本放在安装程序中，在产品安装的过程中创建需要的存储过程。</p>
+<p>测试题：写一个简单的存储过程，要求是定义 2 个参数，一个输入参数 a，数据类型是 INT；另一个输出参数是 b，类型是 INT。程序体完成的操作是：b &#x3D; a + 1</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">delimiter //</span><br><span class="line">create procedure demo.test_add(in a int, out b int)</span><br><span class="line">begin</span><br><span class="line">set b = a + 1;</span><br><span class="line">end</span><br><span class="line">//</span><br><span class="line">delimiter ;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">-- 调用方法</span><br><span class="line">mysql&gt; call demo.test_add(1, @a);</span><br><span class="line">Query OK, 0 rows affected (0.02 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select @a;</span><br><span class="line">+------+</span><br><span class="line">| @a   |</span><br><span class="line">+------+</span><br><span class="line">|    2 |</span><br><span class="line">+------+</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/04/30/b2ba83f5/" rel="prev" title="MySQL必知必会14视图：简化查询">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会14视图：简化查询
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/04/30/c18b4318/" rel="next" title="MySQL必知必会16游标：逐条处理集中数据">
+                  MySQL必知必会16游标：逐条处理集中数据 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

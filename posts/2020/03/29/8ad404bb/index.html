@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="从一道 leetcode 题：合并两个有序链表，引起了我对链表知识点的复习，通过用 Python 实现链表，以及增删查函数的实现，我对链表有一定的理解了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="leetcode:merge_two_sorted_lists及Python实现链表">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2020/03/29/8ad404bb/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="从一道 leetcode 题：合并两个有序链表，引起了我对链表知识点的复习，通过用 Python 实现链表，以及增删查函数的实现，我对链表有一定的理解了。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/09654a79d476f90ecbeac85f2677a8dc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b24ea8d913f2241c4e9d1fe34ad96deb.png">
+<meta property="article:published_time" content="2020-03-29T09:37:56.000Z">
+<meta property="article:modified_time" content="2020-03-29T09:37:56.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="notes">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/09654a79d476f90ecbeac85f2677a8dc.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2020/03/29/8ad404bb/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2020/03/29/8ad404bb/","path":"posts/2020/03/29/8ad404bb/","title":"leetcode:merge_two_sorted_lists及Python实现链表"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>leetcode:merge_two_sorted_lists及Python实现链表 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-5"><a class="nav-link" href="#1-%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8%EF%BC%88%E8%BF%AD%E4%BB%A3%E6%B3%95%EF%BC%89"><span class="nav-text">1. 合并两个有序链表（迭代法）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8%EF%BC%88%E9%80%92%E5%BD%92%E6%B3%95%EF%BC%89"><span class="nav-text">2. 合并两个有序链表（递归法）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#3-%E9%93%BE%E8%A1%A8%E6%A6%82%E5%BF%B5"><span class="nav-text">3. 链表概念</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-Python%E5%AE%9E%E7%8E%B0%E9%93%BE%E8%A1%A8"><span class="nav-text">4. Python实现链表</span></a><ol class="nav-child"><li class="nav-item nav-level-6"><a class="nav-link" href="#1-%E5%AE%9A%E4%B9%89%E8%8A%82%E7%82%B9"><span class="nav-text">1. 定义节点</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#2-%E9%93%BE%E8%A1%A8%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C"><span class="nav-text">2. 链表的基本操作</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#1-%E8%AE%A1%E7%AE%97%E9%93%BE%E8%A1%A8%E9%95%BF"><span class="nav-text">1. 计算链表长</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#2-%E4%BB%8E%E5%89%8D%E6%8F%92%E5%85%A5"><span class="nav-text">2. 从前插入</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#3-%E5%90%91%E5%90%8E%E6%8F%92%E5%85%A5"><span class="nav-text">3. 向后插入</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#4-%E6%9F%A5%E6%89%BE"><span class="nav-text">4. 查找</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#5-%E5%88%A0%E9%99%A4%EF%BC%88%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%89"><span class="nav-text">5. 删除（方法一）</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#6-%E5%88%A0%E9%99%A4%EF%BC%88%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%89"><span class="nav-text">6. 删除（方法二）</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#7-%E6%89%93%E5%8D%B0%E8%BE%93%E5%87%BA"><span class="nav-text">7. 打印输出</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#8-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89data"><span class="nav-text">8. 获取所有data</span></a></li><li class="nav-item nav-level-6"><a class="nav-link" href="#9-%E6%B5%8B%E8%AF%95%E4%BB%A3%E7%A0%81"><span class="nav-text">9. 测试代码</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2020/03/26/1640fdb4/" rel="bookmark">
+        <time class="popular-posts-time">2020-03-26</time>
+        <br>
+      leetcode:valid_parentheses 利用栈先进后出
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2020/03/29/8ad404bb/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="leetcode:merge_two_sorted_lists及Python实现链表 | Magnolia's Blog">
+      <meta itemprop="description" content="从一道 leetcode 题：合并两个有序链表，引起了我对链表知识点的复习，通过用 Python 实现链表，以及增删查函数的实现，我对链表有一定的理解了。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          leetcode:merge_two_sorted_lists及Python实现链表
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2020-03-29 17:37:56" itemprop="dateCreated datePublished" datetime="2020-03-29T17:37:56+08:00">2020-03-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/Python/" itemprop="url" rel="index"><span itemprop="name">Python</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>9 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">从一道 leetcode 题：合并两个有序链表，引起了我对链表知识点的复习，通过用 Python 实现链表，以及增删查函数的实现，我对链表有一定的理解了。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h5 id="1-合并两个有序链表（迭代法）"><a href="#1-合并两个有序链表（迭代法）" class="headerlink" title="1. 合并两个有序链表（迭代法）"></a>1. 合并两个有序链表（迭代法）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&#x27;&#x27;&#x27;</span><br><span class="line">将两个升序链表合并为一个新的升序链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。</span><br><span class="line"></span><br><span class="line">示例：</span><br><span class="line">输入：1-&gt;2-&gt;4, 1-&gt;3-&gt;4</span><br><span class="line">输出：1-&gt;1-&gt;2-&gt;3-&gt;4-&gt;4</span><br><span class="line">&#x27;&#x27;&#x27;</span><br></pre></td></tr></table></figure>
+
+<p><strong>迭代法</strong></p>
+<p>算法：</p>
+<p>首先，设定一个哨兵节点 “prehead” ，这可以在最后让我们比较容易地返回合并后的链表。维护一个 prev 指针，需要做的是调整它的 next 指针。然后，重复以下过程，直到 l1 或者 l2 指向了 null ：如果 l1 当前位置的值小于等于 l2 ，我们就把 l1 的值接在 prev 节点的后面 <code>prev.next = l1</code>，同时将 l1 指针往后移一个 <code>l1 = l1.next</code>。否则，对 l2 做同样的操作。不管将哪一个元素接在了后面，都把 prev 向后移一个元素。</p>
+<p>在循环终止的时候， l1 和 l2 至多有一个是非空的。由于输入的两个链表都是有序的，所以不管哪个链表是非空的，它包含的所有元素都比前面已经合并链表中的所有元素都要大。这意味着我们只需要简单地将非空链表接在合并链表的后面，并返回合并链表。</p>
+<p>复杂度分析：</p>
+<p>时间复杂度：O(n + m) 。因为每次循环迭代中，l1 和 l2 只有一个元素会被放进合并链表中， while 循环的次数等于两个链表的总长度。所有其他工作都是常数级别的，所以总的时间复杂度是线性的。</p>
+<p>空间复杂度：O(1) 。迭代的过程只会产生几个指针，所以它所需要的空间是常数级别的。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"># Definition for singly-linked list.</span><br><span class="line">class ListNode:</span><br><span class="line">    def __init__(self, val):</span><br><span class="line">        self.val = val</span><br><span class="line">        self.next = None</span><br><span class="line"></span><br><span class="line">class Solution:</span><br><span class="line">    def mergeTwoLists(self, l1, l2):</span><br><span class="line">        # 在返回节点之前，保持对节点的不变的引用。</span><br><span class="line">        prehead = ListNode(-1)</span><br><span class="line"></span><br><span class="line">        prev = prehead</span><br><span class="line">        while l1 and l2:</span><br><span class="line">            if l1.val &lt;= l2.val:</span><br><span class="line">                prev.next = l1</span><br><span class="line">                l1 = l1.next</span><br><span class="line">            else:</span><br><span class="line">                prev.next = l2</span><br><span class="line">                l2 = l2.next</span><br><span class="line">            prev = prev.next</span><br><span class="line"></span><br><span class="line">        # l1和l2中的一个可能是非空的，因此将非空列表连接到合并列表的末尾。</span><br><span class="line">        prev.next = l1 if l1 is not None else l2</span><br><span class="line"></span><br><span class="line">        return prehead.next</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="2-合并两个有序链表（递归法）"><a href="#2-合并两个有序链表（递归法）" class="headerlink" title="2. 合并两个有序链表（递归法）"></a>2. 合并两个有序链表（递归法）</h5><p>我们可以如下递归地定义在两个链表里的 merge 操作（忽略边界情况，比如空链表等）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">list1[0] + merge(list1[1:], list2)     list1[0] &lt; list2[0]</span><br><span class="line">list2[0] + merge(list1, list2[1:])     otherwise</span><br></pre></td></tr></table></figure>
+
+<p>也就是说，两个链表头部较小的一个与剩下元素的 <code>merge</code> 操作结果合并。</p>
+<p>算法：</p>
+<p>直接将以上递归过程建模，首先考虑边界情况。<br> 特殊的，如果 l1 或者 l2 一开始就是 null ，那么没有任何操作需要合并，所以我们只需要返回非空链表。否则，我们要判断 l1 和 l2 哪一个的头元素更小，然后递归地决定下一个添加到结果里的值。如果两个链表都是空的，那么过程终止，所以递归过程最终一定会终止。</p>
+<p>复杂度分析：</p>
+<p>时间复杂度：O(n+m)。 因为每次调用递归都会去掉 l1 或者 l2 的头元素（直到至少有一个链表为空），函数 mergeTwoList 中只会遍历每个元素一次。所以，时间复杂度与合并后的链表长度为线性关系。</p>
+<p>空间复杂度：O(n+m)。调用 mergeTwoLists 退出时 l1 和 l2 中每个元素都一定已经被遍历过了，所以 n + m个栈帧会消耗 O(n + m)的空间。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">class Solution:</span><br><span class="line">    def mergeTwoLists(self, l1: ListNode, l2: ListNode) -&gt; ListNode:</span><br><span class="line">        if not l1:</span><br><span class="line">            return l2  # 终止条件，直到两个链表都空</span><br><span class="line">        if not l2:</span><br><span class="line">            return l1</span><br><span class="line">        if l1.val &lt;= l2.val:  # 递归调用</span><br><span class="line">            l1.next = self.mergeTwoLists(l1.next, l2)</span><br><span class="line">            return l1</span><br><span class="line">        else:</span><br><span class="line">            l2.next = self.mergeTwoLists(l1, l2.next)</span><br><span class="line">            return l2</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="3-链表概念"><a href="#3-链表概念" class="headerlink" title="3. 链表概念"></a>3. 链表概念</h5><p>在链式存储中，每个存储节点不仅包含元素本身的信息（称为<strong>数据域</strong>），而且包含有元素之间逻辑关系的信息，即一个节点包含有后继节点的地址信息（称为<strong>指针域</strong>），这样可以通过一个节点的指针域方便地找到后继节点的位置。</p>
+<p>一般地，每个节点有一个或多个这样的指针域。若一个节点中的某个指针域不需要指向其他任何节点，则将它的值置为空，用常量NULL表示（在Python中一般用None表示）。</p>
+<p><strong>单链表</strong>：在每个节点中除数据域外，应只设置一个指针域，用以指向其后继节点，这样构成的链接表称为线性单向链接表。</p>
+<p><strong>双链表</strong>：在每个节点中数值域外，设置两个指针域，分别用以指向其前驱节点和后继节点，这样构成的链接表称为线性双向链接表。</p>
+<p>单链表中，由于每个节点包含有一个指向后继节点的指针，所以当访问过一个节点后，只能接着访问它的后继节点，而无法访问它的前驱节点。</p>
+<p>双链表中，每个节点既包含一个指向后继节点的指针，又包含一个指向前驱节点的指针，当访问一个节点后，既可以一次向后访问每一个节点，也可以一次向前访问每一个节点。</p>
+<p>每个链表带有一个头节点，并通过头节点的指针唯一标识该链表。</p>
+<p>翻出大学时的《数据结构教程》课本，拍了其中一张图，另一张网上找的：<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/09654a79d476f90ecbeac85f2677a8dc.png" alt="在这里插入图片描述"><img data-src="https://i-blog.csdnimg.cn/blog_migrate/b24ea8d913f2241c4e9d1fe34ad96deb.png" alt="在这里插入图片描述"></p>
+<h5 id="4-Python实现链表"><a href="#4-Python实现链表" class="headerlink" title="4. Python实现链表"></a>4. Python实现链表</h5><p>链表的基本元素：</p>
+<ul>
+<li>节点：每个节点有两个部分，左边部分称为值域，用来存放用户数据；右边部分称为指针域，用来存放指向下一个元素的指针。</li>
+<li>head:head节点永远指向第一个节点</li>
+<li>tail: tail永远指向最后一个节点</li>
+<li>None:链表中最后一个节点的指针域为None值</li>
+</ul>
+<h6 id="1-定义节点"><a href="#1-定义节点" class="headerlink" title="1. 定义节点"></a>1. 定义节点</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">class Node:</span><br><span class="line">    def __init__(self, data=None, next=None):</span><br><span class="line">        self.data = data</span><br><span class="line">        self.next = next</span><br><span class="line"></span><br><span class="line">    def __str__(self):</span><br><span class="line">        return str(self.data)</span><br><span class="line"></span><br><span class="line">node1 = Node(1)</span><br><span class="line">node2 = Node(2)</span><br><span class="line">node3 = Node(3)</span><br><span class="line"></span><br><span class="line">node1.next = node2</span><br><span class="line">node2.next = node3</span><br><span class="line"></span><br><span class="line">print(node1, node1.next) # 1 2</span><br><span class="line">print(node2, node2.next) # 2 3</span><br><span class="line">print(node3, node3.next) # 3 None</span><br></pre></td></tr></table></figure>
+
+<p>循环打印node：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"># 在使用链表时常用到while循环</span><br><span class="line">def printLinkedList(node):</span><br><span class="line">    while node:</span><br><span class="line">        print(node)</span><br><span class="line">        node = node.next</span><br><span class="line">printLinkedList(node1)</span><br><span class="line"># 1</span><br><span class="line"># 2</span><br><span class="line"># 3</span><br></pre></td></tr></table></figure>
+
+<p>递归打印node：</p>
+<ol>
+<li>将 node 拆分成两个部分，head:第一个元素，tail:其余元素</li>
+<li>向后打印</li>
+<li>打印第一个元素</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"># 递归打印</span><br><span class="line">def recursiveprintLinkedList(node):</span><br><span class="line">    if node is None:</span><br><span class="line">        return None</span><br><span class="line">    head = node</span><br><span class="line">    tail = node.next</span><br><span class="line">    print(head, tail)</span><br><span class="line">    recursiveprintLinkedList(tail)</span><br><span class="line">    print(head, tail)</span><br><span class="line"></span><br><span class="line">recursiveprintLinkedList(node1)</span><br><span class="line"># 1 2</span><br><span class="line"># 2 3</span><br><span class="line"># 3 None</span><br><span class="line"># 3 None</span><br><span class="line"># 2 3</span><br><span class="line"># 1 2</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"># 简化递归：</span><br><span class="line">def recursiveprintLinkedList2(node):</span><br><span class="line">    if node is None:</span><br><span class="line">        return None</span><br><span class="line">    print(node)</span><br><span class="line">    return recursiveprintLinkedList2(node.next)</span><br><span class="line"></span><br><span class="line">recursiveprintLinkedList2(node1)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h6 id="2-链表的基本操作"><a href="#2-链表的基本操作" class="headerlink" title="2. 链表的基本操作"></a>2. 链表的基本操作</h6><h6 id="1-计算链表长"><a href="#1-计算链表长" class="headerlink" title="1. 计算链表长"></a>1. 计算链表长</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">class LinkedList(object):</span><br><span class="line">    def __init__(self, head=None):</span><br><span class="line">        self.head = head</span><br><span class="line"></span><br><span class="line">    def __len__(self):</span><br><span class="line">        current = self.head</span><br><span class="line">        counter = 0</span><br><span class="line">        while current is not None:</span><br><span class="line">            current = current.next</span><br><span class="line">            counter += 1</span><br><span class="line">        return counter</span><br></pre></td></tr></table></figure>
+
+<h6 id="2-从前插入"><a href="#2-从前插入" class="headerlink" title="2. 从前插入"></a>2. 从前插入</h6><ul>
+<li><p>被插入数据为空，返回</p>
+</li>
+<li><p>使用输入数据创建一个节点，并将该节点指向原来头节点</p>
+</li>
+<li><p>设置该节点为头节点</p>
+</li>
+</ul>
+<p>时间复杂度和空间复杂度均为O(1)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">def insert_to_front(self, data):</span><br><span class="line">    if data is None:</span><br><span class="line">        return None</span><br><span class="line">    else:</span><br><span class="line">        node = Node(data, self.head)</span><br><span class="line">        self.head = node</span><br><span class="line">        return node</span><br></pre></td></tr></table></figure>
+
+<h6 id="3-向后插入"><a href="#3-向后插入" class="headerlink" title="3. 向后插入"></a>3. 向后插入</h6><ul>
+<li>若输入数据为空，返回None</li>
+<li>若头节点为空，直接将输入数据作为头节点</li>
+<li>遍历整个链表，直到当前节点的下一个节点为None时，将当前节点的下一个节点设置为输入数据</li>
+</ul>
+<p>时间复杂度为O(n),空间O(1)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">def append(self, data):</span><br><span class="line">    if data is None:</span><br><span class="line">        return None</span><br><span class="line">    node = Node(data)</span><br><span class="line">    if self.head is None:</span><br><span class="line">        self.head = node</span><br><span class="line">        return node</span><br><span class="line">    else:</span><br><span class="line">        crt_node = self.head</span><br><span class="line">        while crt_node.next is not None:</span><br><span class="line">            crt_node = crt_node.next</span><br><span class="line">        crt_node.next = node</span><br><span class="line">    return node</span><br></pre></td></tr></table></figure>
+
+<h6 id="4-查找"><a href="#4-查找" class="headerlink" title="4. 查找"></a>4. 查找</h6><ul>
+<li>若查找的数据为空，返回</li>
+<li>设置头节点为当前节点，若当前节点不为None,遍历整个链表</li>
+<li>若当前节点的data与输入的data相同，但会当前节点，否则轮到下一个节点</li>
+</ul>
+<p>可见时间复杂度为O(n),空间复杂度为O(1)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">def find(self, data):</span><br><span class="line">    if data is None:</span><br><span class="line">        return None</span><br><span class="line">    else:</span><br><span class="line">        crt_node = self.head</span><br><span class="line">        while crt_node is not None:</span><br><span class="line">            if crt_node.data == data:</span><br><span class="line">                return crt_node</span><br><span class="line">            else:</span><br><span class="line">                crt_node = crt_node.next</span><br><span class="line">        return None</span><br></pre></td></tr></table></figure>
+
+<h6 id="5-删除（方法一）"><a href="#5-删除（方法一）" class="headerlink" title="5. 删除（方法一）"></a>5. 删除（方法一）</h6><p>申请两个变量，如果遇到匹配的，不用删除，直接将匹配节点的前一节点指向匹配节点的下一节点，因此需要定义一个前节点和一个当前节点，当前节点用来判断是否与输入数据匹配，前节点用来更改链表的指向。</p>
+<ul>
+<li>若输入数据为None,返回</li>
+<li>将头节点设置为前节点，头节点的下一个节点设置为当前节点</li>
+<li>判断前节点是否与输入数据匹配，若匹配，将头节点设置为当前节点</li>
+<li>遍历整个链表，若当前节点与输入数据匹配，将前节点的指针指向当前节点的下一个节点，否则，移到下一个节点</li>
+</ul>
+<p>时间复杂度为O(n),空间复杂度为O(1)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">def delete(self, data):</span><br><span class="line">    if data is None or self.head is None:</span><br><span class="line">        return None</span><br><span class="line">    else:</span><br><span class="line">        if self.head.data == data:</span><br><span class="line">            self.head = self.head.next</span><br><span class="line">        else:</span><br><span class="line">            pre_node = self.head</span><br><span class="line">            crt_node = self.head.next</span><br><span class="line">            while crt_node is not None:</span><br><span class="line">                if crt_node.data == data:</span><br><span class="line">                    pre_node.next = crt_node.next</span><br><span class="line">                    # return None # 若这里直接返回，就只删除第一个找到的等于data的node</span><br><span class="line">                    crt_node = crt_node.next  # 加上这行可以删除所有匹配的</span><br><span class="line">                else:</span><br><span class="line">                    pre_node = crt_node</span><br><span class="line">                    crt_node = crt_node.next</span><br><span class="line">            return None</span><br></pre></td></tr></table></figure>
+
+<h6 id="6-删除（方法二）"><a href="#6-删除（方法二）" class="headerlink" title="6. 删除（方法二）"></a>6. 删除（方法二）</h6><p>只定义一个变量作为当前节点，使用它的下一个节点去判断是否与数据数据匹配，若匹配，直接将当前节点指向下下一个节点。</p>
+<p>时间复杂度为O(n),空间复杂度为O(1)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">def delete2(self, data):</span><br><span class="line">    if data is None or self.head is None:</span><br><span class="line">        return None</span><br><span class="line">    else:</span><br><span class="line">        if self.head.data == data:</span><br><span class="line">            self.head = self.head.next</span><br><span class="line">        else:</span><br><span class="line">            crt_node = self.head</span><br><span class="line">            while crt_node.next is not None:</span><br><span class="line">                if crt_node.next.data == data:</span><br><span class="line">                    crt_node.next = crt_node.next.next</span><br><span class="line">                else:</span><br><span class="line">                    crt_node = crt_node.next</span><br><span class="line">        return None</span><br></pre></td></tr></table></figure>
+
+<h6 id="7-打印输出"><a href="#7-打印输出" class="headerlink" title="7. 打印输出"></a>7. 打印输出</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">def print_data(self):</span><br><span class="line">    crt_node = self.head</span><br><span class="line">    while crt_node is not None:</span><br><span class="line">        print(crt_node.data)</span><br><span class="line">        crt_node = crt_node.next</span><br></pre></td></tr></table></figure>
+
+<h6 id="8-获取所有data"><a href="#8-获取所有data" class="headerlink" title="8. 获取所有data"></a>8. 获取所有data</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">def get_all_data(self):</span><br><span class="line">    get_data = []</span><br><span class="line">    crt_node = self.head</span><br><span class="line">    while crt_node is not None:</span><br><span class="line">        get_data.append(crt_node.data)</span><br><span class="line">        crt_node = crt_node.next</span><br><span class="line">    return get_data</span><br></pre></td></tr></table></figure>
+
+<h6 id="9-测试代码"><a href="#9-测试代码" class="headerlink" title="9. 测试代码"></a>9. 测试代码</h6><p><a target="_blank" rel="noopener" href="https://gitee.com/zypdominate/keeplearning/blob/master/myLearning/code/algorithm/single_linked_list_implement.py">测试以上函数的代码</a>，不在博客中罗列了。</p>
+<hr>
+<p>Reference：</p>
+<p><a target="_blank" rel="noopener" href="https://nbviewer.jupyter.org/github/donnemartin/interactive-coding-challenges/blob/master/linked_lists/linked_list/linked_list_solution.ipynb#Constraints">linked_list</a><br> <a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_39422642/article/details/78988976">python数据结构之链表</a><br> <a target="_blank" rel="noopener" href="http://zhaochj.github.io/2016/05/14/2016-05-14-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E6%A0%88/">python数据结构之栈</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/notes/" rel="tag"># notes</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2020/03/26/1640fdb4/" rel="prev" title="leetcode:valid_parentheses 利用栈先进后出">
+                  <i class="fa fa-angle-left"></i> leetcode:valid_parentheses 利用栈先进后出
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2020/04/03/31259/" rel="next" title="流畅的Python 动态属性和特征">
+                  流畅的Python 动态属性和特征 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

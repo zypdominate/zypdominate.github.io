@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="基本内置类型，变量，复合类型，const限定符，处理类型，自定义数据结构">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《C++ Primer》(第5版) Chapter02-Variables and Basic Types">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2021/01/30/85afa675/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="基本内置类型，变量，复合类型，const限定符，处理类型，自定义数据结构">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2021-01-30T15:36:28.000Z">
+<meta property="article:modified_time" content="2021-01-30T15:36:28.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="notes">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2021/01/30/85afa675/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2021/01/30/85afa675/","path":"posts/2021/01/30/85afa675/","title":"《C++ Primer》(第5版) Chapter02-Variables and Basic Types"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>《C++ Primer》(第5版) Chapter02-Variables and Basic Types | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E5%86%85%E7%BD%AE%E7%B1%BB%E5%9E%8B"><span class="nav-text">基本内置类型</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%AE%97%E6%9C%AF%E7%B1%BB%E5%9E%8B"><span class="nav-text">算术类型</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E7%B1%BB%E5%9E%8B"><span class="nav-text">如何选择类型</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2"><span class="nav-text">类型转换</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%AD%97%E9%9D%A2%E5%80%BC%E5%B8%B8%E9%87%8F"><span class="nav-text">字面值常量</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%98%E9%87%8F"><span class="nav-text">变量</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%88%9D%E5%A7%8B%E5%80%BC"><span class="nav-text">初始值</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E9%BB%98%E8%AE%A4%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-text">默认初始化</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%8F%98%E9%87%8F%E5%A3%B0%E6%98%8E%E5%92%8C%E5%AE%9A%E4%B9%89%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="nav-text">变量声明和定义的关系</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%A0%87%E8%AF%86%E7%AC%A6"><span class="nav-text">标识符</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BD%9C%E7%94%A8%E5%9F%9F"><span class="nav-text">作用域</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A4%8D%E5%90%88%E7%B1%BB%E5%9E%8B"><span class="nav-text">复合类型</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%BC%95%E7%94%A8"><span class="nav-text">引用</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8C%87%E9%92%88"><span class="nav-text">指针</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#const%E9%99%90%E5%AE%9A%E7%AC%A6"><span class="nav-text">const限定符</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#const-%E7%9A%84%E5%BC%95%E7%94%A8"><span class="nav-text">const 的引用</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8C%87%E9%92%88%E5%92%8C-const"><span class="nav-text">指针和 const</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#const-%E6%8C%87%E9%92%88"><span class="nav-text">const 指针</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E9%A1%B6%E5%B1%82-const"><span class="nav-text">顶层 const</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#constexpr-%E5%92%8C%E5%B8%B8%E9%87%8F%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="nav-text">constexpr 和常量表达式</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A4%84%E7%90%86%E7%B1%BB%E5%9E%8B"><span class="nav-text">处理类型</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%B1%BB%E5%9E%8B%E5%88%AB%E5%90%8D"><span class="nav-text">类型别名</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#auto-%E7%B1%BB%E5%9E%8B%E8%AF%B4%E6%98%8E%E7%AC%A6"><span class="nav-text">auto 类型说明符</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#decltype%E7%B1%BB%E5%9E%8B%E6%8C%87%E7%A4%BA%E7%AC%A6"><span class="nav-text">decltype类型指示符</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84"><span class="nav-text">自定义数据结构</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#struct"><span class="nav-text">struct</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/07/28/75440503/" rel="bookmark">
+        <time class="popular-posts-time">2022-07-28</time>
+        <br>
+      C++ pointer from beginner to advanced
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2021/05/03/253e1df0/" rel="bookmark">
+        <time class="popular-posts-time">2021-05-03</time>
+        <br>
+      《C++ Primer》(第5版) Chapter04-Expressions
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2021/01/30/85afa675/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="《C++ Primer》(第5版) Chapter02-Variables and Basic Types | Magnolia's Blog">
+      <meta itemprop="description" content="基本内置类型，变量，复合类型，const限定符，处理类型，自定义数据结构">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          《C++ Primer》(第5版) Chapter02-Variables and Basic Types
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-01-30 23:36:28" itemprop="dateCreated datePublished" datetime="2021-01-30T23:36:28+08:00">2021-01-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>12k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>21 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">基本内置类型，变量，复合类型，const限定符，处理类型，自定义数据结构</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://gitee.com/zypdominate/keeplearning/tree/master/Cpp/C++Primer">阅读《C++ Primer》(第5版)，全部笔记</a></p>
+<hr>
+<p>C++的对象类型决定了能对该对象进行的操作，一条表达式是否合法依赖于其中参与运算的对象的类型。一些语言，如Smalltalk和<strong>Python等，在程序运行时检查数据类型</strong>；与之相反，<strong>C++是一种静态数据类型语言，它的类型检查发生在编译时</strong>。因此，编译器必须知道程序中每一个变量对应的数据类型。</p>
+<p>类型分为非常量和常量，一个常量对象必须初始化，而且一旦初始化其值就不能再改变。此外，还可以定义复合类型，如指针和引用等。复合类型的定义以其他类型为基础。</p>
+<h4 id="基本内置类型"><a href="#基本内置类型" class="headerlink" title="基本内置类型"></a>基本内置类型</h4><p>C++定义了一套包括<strong>算术类型</strong>（arithmetic type）和<strong>空类型</strong>（void）在内的基本数据类型。其中算术类型包含了字符、整型数、布尔值和浮点数。空类型不对应具体的值，仅用于一些特殊的场合，例如最常见的是，当函数不返回任何值时使用空类型作为返回类型。</p>
+<h5 id="算术类型"><a href="#算术类型" class="headerlink" title="算术类型"></a>算术类型</h5><p>整型（integral type，包括字符和布尔类型在内）和浮点型。</p>
+<p><strong>基本算数类型</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>最小尺寸</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bool</code></td>
+<td>布尔类型</td>
+<td>8bits</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>字符</td>
+<td>8bits</td>
+</tr>
+<tr>
+<td><code>wchar_t</code></td>
+<td>宽字符</td>
+<td>16bits</td>
+</tr>
+<tr>
+<td><code>char16_t</code></td>
+<td>Unicode字符</td>
+<td>16bits</td>
+</tr>
+<tr>
+<td><code>char32_t</code></td>
+<td>Unicode字符</td>
+<td>32bits</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>短整型</td>
+<td>16bits</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>整型</td>
+<td>16bits (在32位机器中是32bits)</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>长整型</td>
+<td>32bits</td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>长整型</td>
+<td>64bits （是在C++11中新定义的）</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>单精度浮点数</td>
+<td>6位有效数字</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>双精度浮点数</td>
+<td>10位有效数字</td>
+</tr>
+<tr>
+<td><code>long double</code></td>
+<td>扩展精度浮点数</td>
+<td>10位有效数字</td>
+</tr>
+</tbody></table>
+<p><strong>带符号类型和无符号类型</strong></p>
+<p>除去布尔型和扩展的字符型之外，其他整型可以划分为带符号的（signed）和无符号的（unsigned）两种。带符号类型可以表示正数、负数或0，无符号类型则仅能表示大于等于0的值。</p>
+<p>类型int、short、long和long long都是带符号的，通过在这些类型名前添加unsigned就可以得到无符号类型，例如unsignedlong。类型unsigned int可以缩写为unsigned。</p>
+<h5 id="如何选择类型"><a href="#如何选择类型" class="headerlink" title="如何选择类型"></a>如何选择类型</h5><ul>
+<li>当明确知晓数值不可能是负数时，选用无符号类型；</li>
+<li>使用<code>int</code>执行整数运算。一般<code>long</code>的大小和<code>int</code>一样，而<code>short</code>常常显得太小。除非超过了<code>int</code>的范围，选择<code>long long</code>。</li>
+<li>算术表达式中不要使用<code>char</code>或<code>bool</code>。</li>
+<li>浮点运算选用<code>double</code>。</li>
+</ul>
+<hr>
+<h5 id="类型转换"><a href="#类型转换" class="headerlink" title="类型转换"></a>类型转换</h5><ul>
+<li>非布尔型赋给布尔型，初始值为0则结果为false，否则为true。</li>
+<li>布尔型赋给非布尔型，初始值为false结果为0，初始值为true结果为1。</li>
+<li>把一个浮点数赋给整数类型时，进行近似处理，结果值将仅保留浮点数中小数点之前的部分。</li>
+<li>当把一个整数值赋给浮点类型时，小数部分记为0。如果该整数所占的空间超过了浮点类型的容量，精度可能有损失。</li>
+<li>当赋给带符号类型一个超出它表示范围的值时，结果是未定义的（undefined）。此时，程序可能继续工作、可能崩溃，也可能生成垃圾数据。</li>
+</ul>
+<p><strong>切勿混用带符号类型和无符号类型</strong>。如果表达式里既有带符号类型又有无符号类型，当带符号类型取值为负时会出现异常结果，这是因为带符号数会自动地转换成无符号数。</p>
+<hr>
+<h5 id="字面值常量"><a href="#字面值常量" class="headerlink" title="字面值常量"></a>字面值常量</h5><p>一个形如<code>42</code>的值被称作<strong>字面值常量</strong>（literal）。</p>
+<ul>
+<li><p>整型和浮点型字面值。</p>
+<p>可以将整型字面值写作十进制数、八进制数或十六进制数的形式。以0开头的整数代表八进制数，以0x或0X开头的代表十六进制数。</p>
+</li>
+<li><p>字符和字符串字面值。</p>
+<ul>
+<li>使用空格连接，继承自C。</li>
+<li>字符字面值：单引号， <code>&#39;a&#39;</code></li>
+<li>字符串字面值：双引号， <code>&quot;Hello World&quot;&quot;</code></li>
+<li>编译器在每个字符串的结尾处添加一个空字符（′\0′），因此，字符串字面值的实际长度要比它的内容多1。</li>
+</ul>
+</li>
+<li><p>转义序列。<code>\n</code>、<code>\t</code>等。</p>
+</li>
+<li><p>布尔字面值。<code>true</code>，<code>false</code>。</p>
+</li>
+<li><p>指针字面值。<code>nullptr</code></p>
+</li>
+</ul>
+<hr>
+<h4 id="变量"><a href="#变量" class="headerlink" title="变量"></a>变量</h4><p><strong>变量</strong>提供一个<strong>具名</strong>的、可供程序操作的存储空间。 C++ 中<strong>变量</strong>和<strong>对象</strong>一般可以互换使用。</p>
+<p>变量定义的基本形式：<strong>类型说明符</strong>（type specifier）+ 一个或多个变量名组成的列表，其中变量名以逗号分隔，最后以分号结束。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int sum = 0, value, units_sold = 0;</span><br><span class="line">std::string book(&quot;0-201&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>C++程序员们在很多场合都会使用对象（object）这个名词。通常情况下，<strong>对象是指一块能存储数据并具有某种类型的内存空间</strong>。</p>
+<h5 id="初始值"><a href="#初始值" class="headerlink" title="初始值"></a>初始值</h5><p>当对象在创建时获得了一个特定的值，我们说这个对象被<strong>初始化</strong>（initialized）了。用于初始化变量的值可以是任意复杂的表达式。</p>
+<p>在C++语言中，初始化和赋值是两个完全不同的操作。</p>
+<p><strong>初始化不是赋值</strong></p>
+<ul>
+<li><strong>初始化 &#x3D; 创建变量时 + 赋予初始值</strong></li>
+<li><strong>赋值 &#x3D; 把对象的当前值擦除 + 以新值替代</strong></li>
+</ul>
+<p>C++语言定义了初始化的好几种不同形式，这也是初始化问题复杂性的一个体现。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">// 定义一个名为 price 的int变量并初始化为0，以下的4条语句都可以</span><br><span class="line">int price = 0;</span><br><span class="line">int price = &#123;0&#125;;</span><br><span class="line">int price&#123;0&#125;;</span><br><span class="line">int price(0);</span><br></pre></td></tr></table></figure>
+
+<p><strong>列表初始化</strong>：使用花括号<code>&#123;&#125;</code>，如<code>int price&#123;0&#125;;</code></p>
+<hr>
+<h5 id="默认初始化"><a href="#默认初始化" class="headerlink" title="默认初始化"></a>默认初始化</h5><p>如果定义变量时没有指定初值，则变量被<strong>默认初始化</strong>（default initialized），默认值由变量类型决定，同时定义变量的位置也会对此有影响。</p>
+<p>如果是内置类型的变量未被显式初始化，它的值由定义的位置决定：</p>
+<ul>
+<li>定义于任何函数体之外，变量被初始化为0</li>
+<li>定义在函数体内部，内置类型变量将不被初始化（uninitialized）</li>
+</ul>
+<p>建议初始化每一个内置类型的变量：未被初始化的内置类型变量的值是未定义的，如果试图拷贝或以其他形式访问此类值将引发错误。</p>
+<hr>
+<h5 id="变量声明和定义的关系"><a href="#变量声明和定义的关系" class="headerlink" title="变量声明和定义的关系"></a>变量声明和定义的关系</h5><p>为了允许把程序拆分成多个逻辑部分来编写，C++语言支持<strong>分离式编译</strong>（separatecompilation）机制，该机制允许将程序分割为若干个文件，每个文件可被独立编译。</p>
+<p>为了支持分离式编译，C++语言将<strong>声明</strong>和<strong>定义</strong>区分开来。</p>
+<ul>
+<li>声明（declaration）使名字为程序所知，一个文件如果想使用别处定义的名字则必须包含对那个名字的声明。</li>
+<li>定义（definition）创建与名字关联的实体。</li>
+</ul>
+<p>只声明而不定义：就在变量名前添加关键字extern，如 <code>extern int i;</code>。但如果包含了初始值，就变成了定义：<code>extern double pi = 3.14;</code></p>
+<p>变量能且只能被定义一次，但是可以被多次声明。</p>
+<p>如果要在多个文件中使用同一个变量，就必须将声明和定义分离。此时，变量的定义必须出现在且只能出现在一个文件中，而其他用到该变量的文件必须对其进行声明，却绝对不能重复定义。</p>
+<hr>
+<h5 id="标识符"><a href="#标识符" class="headerlink" title="标识符"></a>标识符</h5><p>C++的标识符（identifier）由字母、数字和下画线组成，其中必须以字母或下画线开头。标识符的长度没有限制，但是对大小写字母敏感。</p>
+<p>用户自定义的标识符：</p>
+<ul>
+<li>不能连续出现两个下画线</li>
+<li>不能以下画线紧连大写字母开头</li>
+<li>定义在函数体外的标识符，不能以下画线开头。</li>
+</ul>
+<p>变量命名规范：</p>
+<ul>
+<li>标识符要能体现实际含义</li>
+<li>变量名一般用小写字母，如 index</li>
+<li>用户自定义的类名一般以大写字母开头，如 Sales_item</li>
+<li>如果标识符由多个单词组成，则单词间应有明显区分，如 student_loan 或 studentLoan，不要使用 studentloan</li>
+</ul>
+<hr>
+<h5 id="作用域"><a href="#作用域" class="headerlink" title="作用域"></a>作用域</h5><p>作用域（scope）是程序的一部分，在其中名字有其特定的含义。C++语言中大多数作用域都以花括号分隔。</p>
+<p>main 一般定义于所有花括号之外，它和其他大多数定义在函数体之外的名字一样拥有<strong>全局作用域</strong>（global scope）。一旦声明之后，全局作用域内的名字在整个程序的范围内都可使用。</p>
+<p>一般来说，在对象第一次被使用的地方附近定义它是一种好的选择，因为这样做有助于更容易地找到变量的定义。更重要的是，当变量的定义与它第一次被使用的地方很近时，我们也会赋给它一个比较合理的初始值。</p>
+<p>嵌套的作用域</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;iostream&gt;</span><br><span class="line"></span><br><span class="line">int global_var = 10;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int local_var = 1;</span><br><span class="line">    std::cout &lt;&lt; global_var &lt;&lt; &quot; &quot; &lt;&lt; local_var &lt;&lt; std::endl;</span><br><span class="line">    int global_var = 100;</span><br><span class="line">    std::cout &lt;&lt; global_var &lt;&lt; std::endl;</span><br><span class="line">    std::cout &lt;&lt; ::global_var &lt;&lt; &quot; &quot; &lt;&lt; local_var &lt;&lt; std::endl;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br><span class="line">// 10 1</span><br><span class="line">// 100</span><br><span class="line">// 10 1</span><br></pre></td></tr></table></figure>
+
+<p>作用域中一旦声明了某个名字，它所嵌套着的所有作用域中都能访问该名字。同时，允许在内层作用域中重新定义外层作用域已有的名字。</p>
+<hr>
+<h4 id="复合类型"><a href="#复合类型" class="headerlink" title="复合类型"></a>复合类型</h4><p>复合类型（compound type）是指基于其他类型定义的类型。</p>
+<h5 id="引用"><a href="#引用" class="headerlink" title="引用"></a>引用</h5><p>引用（reference）是另一个对象的别名，引用类型引用（refers to）另外一种类型。通过将声明符写成&amp;d的形式来定义引用类型，其中d是声明的变量名。例如 :</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int ivar = 1024;</span><br><span class="line">int &amp;refVar = ivar;  // refVar 指向 ivar（是ivar的另一个名字）</span><br></pre></td></tr></table></figure>
+
+<p>引用必须初始化。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">int &amp;refVar2;  // 报错</span><br></pre></td></tr></table></figure>
+
+<p>引用和它的初始值绑定（bind）在一起，而不是将初始值拷贝给引用。（一般在初始化变量时，初始值会被拷贝到新建的对象中。）</p>
+<p><strong>引用即别名</strong></p>
+<p>引用并非对象，相反的，它只是为一个已经存在的对象所起的另外一个名字。</p>
+<ul>
+<li>给<strong>引用</strong>赋值 &#x3D; 给<strong>引用绑定的对象</strong>赋值</li>
+<li><strong>引用</strong>的值 &#x3D; <strong>引用绑定的对象</strong>的值</li>
+<li><strong>引用</strong>作为初始值 &#x3D; <strong>引用绑定的对象</strong>作为初始值</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">int ivar = 1024;</span><br><span class="line">int &amp;refVar = ivar;  // refVar 指向 ivar（是ivar的另一个名字）</span><br><span class="line">std::cout &lt;&lt; ivar &lt;&lt; std::endl;  // 1024</span><br><span class="line">std::cout &lt;&lt; refVar &lt;&lt; std::endl;  // 1024</span><br><span class="line"></span><br><span class="line">refVar = 2; // 把2赋给 refVar 指向的对象，即赋给了 ivar</span><br><span class="line">std::cout &lt;&lt; ivar &lt;&lt; std::endl;  // 2</span><br><span class="line">std::cout &lt;&lt; refVar &lt;&lt; std::endl;  // 2</span><br></pre></td></tr></table></figure>
+
+<p>赋值：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int i2 = refVar; // 与 i2 = ivar 效果一致</span><br><span class="line">i2 = 10;</span><br><span class="line">std::cout &lt;&lt; i2 &lt;&lt; std::endl;  // 10</span><br><span class="line">std::cout &lt;&lt; ivar &lt;&lt; std::endl;  // 2</span><br><span class="line">std::cout &lt;&lt; refVar &lt;&lt; std::endl;  // 2</span><br></pre></td></tr></table></figure>
+
+<p>引用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int &amp;i2 = refVar;</span><br><span class="line">i2 = 10;</span><br><span class="line">std::cout &lt;&lt; i2 &lt;&lt; std::endl;  // 10</span><br><span class="line">std::cout &lt;&lt; ivar &lt;&lt; std::endl;  // 10</span><br><span class="line">std::cout &lt;&lt; refVar &lt;&lt; std::endl;  // 10</span><br></pre></td></tr></table></figure>
+
+<p>允许在一条语句中定义多个引用，其中每个引用标识符都必须以符号&amp;开头：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">int i1 = 1024, i2 = 2048; // i1和i2都是int</span><br><span class="line">int &amp;r1 = i1, r2 = i2; // r1是i1的引用且与i1绑定，r2是int</span><br><span class="line">int i3 = 1024, &amp;r3 = i3; // r3是int，r3是i3的引用且与i3绑定</span><br><span class="line">int &amp;r4 = i3, &amp;r5 = i2; // r4和r5都是引用</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="指针"><a href="#指针" class="headerlink" title="指针"></a>指针</h5><p>指针（pointer）是“指向（point to）”另外一种类型的复合类型。与引用类似，指针也实现了对其他对象的间接访问。</p>
+<p>与引用的不同：</p>
+<ul>
+<li>指针本身是一个对象，允许对指针赋值、拷贝，在指针的生命周期内可以先后指向几个不同的对象</li>
+<li>指针无须在定义时赋初值。和其他内置类型一样，在块作用域内定义的指针如果没有被初始化，也将拥有一个不确定的值。</li>
+</ul>
+<p>指针和引用的主要区别：</p>
+<ul>
+<li>引用是另一个对象的别名，而指针本身就是一个对象</li>
+<li>引用必须初始化，且定义了引用就无法再绑定到其他对象；指针无须定义时初始化，也可以重新赋值从而指向其他对象</li>
+</ul>
+<p><strong>定义</strong>指针类型： <code>int *ip1;</code>，<strong>从右向左读</strong>，<code>ip1</code>是指向<code>int</code>类型的指针。</p>
+<p><strong>获取对象的地址</strong></p>
+<p><strong>取地址符</strong>（操作符**&amp;**）获取指针存放某个对象的地址。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">int ivar = 10;</span><br><span class="line">int *p = &amp;ivar; // p 存放变量ivar的地址，或p是指向变量ivar的指针</span><br><span class="line">// int *pi = ivar;  // 非法，不能将int变量赋给指针</span><br></pre></td></tr></table></figure>
+
+<p>一般的，指针的类型都要和它所指向的对象严格匹配。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">double dvar;</span><br><span class="line">double *pd = &amp;dvar; // 初始值是double类型对象的地址</span><br><span class="line">double *pd2 = pd;  // 初始值是指向double对象的指针</span><br><span class="line"></span><br><span class="line">// int *pi = pd  错误，指针pi类型和pd类型不匹配</span><br><span class="line">// pi = &amp;dvar    错误，不能将一个指向int的指针指向double。</span><br></pre></td></tr></table></figure>
+
+<p>指针的值的四种状态：</p>
+<ol>
+<li>指向一个对象；</li>
+<li>指向紧邻对象的下一个位置；</li>
+<li>空指针；</li>
+<li>无效指针。</li>
+</ol>
+<p>指针通过<strong>解引用符</strong>（操作符**＊**）访问对象：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int ivar = 10;</span><br><span class="line">int *p = &amp;ivar;</span><br><span class="line">cout &lt;&lt; *p;    // 10</span><br><span class="line"></span><br><span class="line">// 为＊p赋值实际上是为p所指的对象赋值</span><br><span class="line">*p = 11;</span><br><span class="line">std::cout &lt;&lt; ivar &lt;&lt; std::endl;  // 11</span><br></pre></td></tr></table></figure>
+
+<p><strong>空指针</strong></p>
+<p>空指针（null pointer）不指向任何对象。</p>
+<p>几个生成空指针的方法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">int *p1 = nullptr;  // 字面值nullptr来初始化指针，C++11新标准引入的一种方法</span><br><span class="line">int *p2 = 0;</span><br><span class="line">int *p3 = NULL;  // 名为NULL的预处理变量，这个变量在头文件cstdlib中定义，它的值就是0，需要 #include cstdlib</span><br></pre></td></tr></table></figure>
+
+<p>建议：初始化所有指针。尽量等定义了对象之后再定义指向它的指针。如果实在不清楚指针应该指向何处，就把它初始化为 nullptr 或者0。</p>
+<p><strong>赋值和指针</strong></p>
+<p>指针和引用都能提供对其他对象的间接访问，具体实现细节上二者大不同：</p>
+<ul>
+<li><strong>引用本身并非一个对象</strong>。一旦定义了引用，就无法令其再绑定到另外的对象，之后每次使用这个引用都是访问它最初绑定的那个对象。</li>
+<li>给指针赋值就是令它存放一个新的地址，从而指向一个新的对象。</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">int i = 10;</span><br><span class="line">int *pi = 0;		// pi被初始化，但是没有指向任何对象，是一个空指针</span><br><span class="line">int *pi2 = &amp;i;  // pi2被初始化，指向对象i</span><br><span class="line">int *pi3;				// 若pi3定义与块内，则pi3的值无法确定</span><br><span class="line">pi3 = pi2;			// pi3和pi2指向同一个对象i</span><br><span class="line">pi2 = 0;				// pi2此时不指向任何对象</span><br></pre></td></tr></table></figure>
+
+<p>赋值永远改变的是等号左侧的对象：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pi = &amp;ivar;	// pi值被改变，pi指向ivar</span><br><span class="line">*pi = 0; 	// 指针pi指向的对象ivar的值被改变，指针pi并没有改变</span><br></pre></td></tr></table></figure>
+
+<p>只要指针拥有一个合法值，就能将它用在条件表达式中。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int ivar = 1024</span><br><span class="line">int *pi = 0</span><br><span class="line">int *pi2 = &amp;ivar</span><br><span class="line">if (pi)</span><br><span class="line">  // ... pi的值为0，因此条件的值是false</span><br><span class="line">if (pi2)</span><br><span class="line">  // ... pi2指向ivar，值不为0，条件的值为true</span><br></pre></td></tr></table></figure>
+
+<p>类型相同的<strong>合法指针</strong>，可用相等操作符（&#x3D;&#x3D;）或不相等操作符（！&#x3D;）来比较，结果是布尔类型。</p>
+<p><strong>给定指针 p，不能知道它是否指向了一个合法的对象</strong>，因为首先要确定这个指针是不是合法的，才能判断它所指向的对象是不是合法的。</p>
+<p><strong>void＊ 指针</strong></p>
+<p>void＊是一种特殊的指针类型，可用于存放任意对象的地址，指向任何类型的对象。一个 void＊ 指针也存放着一个地址。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">double obj = 3.14;</span><br><span class="line">*pd = &amp;obj;</span><br><span class="line">void *pv = &amp;obj;  // void * 可以是任意类型对象的地址</span><br><span class="line">pv = pd; //  void * 可以存放任意类型的指针</span><br></pre></td></tr></table></figure>
+
+<p><strong>理解复合类型的声明</strong></p>
+<p>一条定义语句可能定义出不同类型的变量：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int i = 1024, *p = &amp;i, &amp;r = i;</span><br><span class="line">// i是int型的数，p是一个int型指针，r是一个int型引用</span><br></pre></td></tr></table></figure>
+
+<p>定义多个变量</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int* p1, p2;  // p1是指向int的指针，p2是int</span><br><span class="line">// ＊仅仅是修饰了p1而已，对该声明语句中的其他变量，它并不产生任何作用</span><br></pre></td></tr></table></figure>
+
+<p>两种写法：</p>
+<ul>
+<li><p>修饰符和变量标识符写在一起</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">int *p1, *p2;</span><br></pre></td></tr></table></figure></li>
+<li><p>修饰符和类型名写在一起，并且每条语句只定义一个变量</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int* p3;</span><br><span class="line">int* p4;</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p><strong>指向指针的指针</strong></p>
+<p>指针是内存中的对象，像其他对象一样也有自己的地址，因此允许把指针的地址再存放到另一个指针当中。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">int i = 1024;</span><br><span class="line">int *pi = &amp;i;</span><br><span class="line">int **ppi = &amp;pi;</span><br><span class="line">std::cout &lt;&lt; i &lt;&lt; *pi &lt;&lt; **ppi &lt;&lt; std::endl;</span><br></pre></td></tr></table></figure>
+
+<p><strong>指向指针的引用</strong></p>
+<p>引用本身不是一个对象，因此不能定义指向引用的指针。但指针是对象，所以存在对指针的引用。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">int i = 1;</span><br><span class="line">int *p;</span><br><span class="line">int *&amp;r = p;	// r是一个对指针p的引用</span><br><span class="line"></span><br><span class="line">r = &amp;i;  // r引用了一个指针，因此给r赋值&amp;i就是令p指向i</span><br><span class="line">*r = 0;  // 解引用r得到i，也就是p指向的对象，将i的值改为0</span><br></pre></td></tr></table></figure>
+
+<p><strong>离变量名最近的符号</strong>（此例中是&amp;r的符号&amp;）<strong>对变量的类型有最直接的影响</strong>，因此r是一个引用。<strong>声明符的其余部分用以确定r引用的类型是什么</strong>，此例中的符号＊说明r引用的是一个指针。最后，声明的基本数据类型部分指出r引用的是一个int指针。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">int* ip, i, &amp;r = i; // ip是int型指针，i是int型，r是i的引用</span><br><span class="line">int i, *ip = 0;  // i是int型，ip是int型指针（空指针）</span><br><span class="line">int* ip, ip2;   // ip是int型指针，ip是int型</span><br></pre></td></tr></table></figure>
+
+<p>面对一条比较复杂的指针或引用的声明语句时，从右向左阅读有助于弄清楚它的真实含义。</p>
+<hr>
+<h4 id="const限定符"><a href="#const限定符" class="headerlink" title="const限定符"></a>const限定符</h4><p>目的：希望定义一些不能被改变值的变量。</p>
+<ul>
+<li>const对象<strong>必须初始化</strong>，且<strong>不能被改变</strong>。</li>
+<li>const变量默认不能被其他文件访问，非要访问，必须在指定 const 前加 extern 。</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">// file_1.cc 定义并初始化了一个常量，该常量能被其他文件访问</span><br><span class="line">extern const int bufsize = func();</span><br><span class="line">// file_1.h 头文件</span><br><span class="line">extern const int bufsize; // 与file_1.cc中定义的bufsize是同一个</span><br></pre></td></tr></table></figure>
+
+<p>file_1.cc 定义并初始化了 bufsize。因为这条语句包含了初始值，所以它（显然）是一次定义。又因为 bufsize是一个常量，必须用 extern 加以限定使其被其他文件使用。file_1.h 头文件中的声明也由 extern 做了限定，其作用是指明 bufsize 并非本文件所独有，它的定义将在别处出现。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">const int buf;      // 不合法, const 对象必须初始化</span><br><span class="line">int cnt = 0;        // 合法</span><br><span class="line">const int sz = cnt; // 合法</span><br><span class="line">++cnt; ++sz;        // 不合法, const 对象不能被改变</span><br></pre></td></tr></table></figure>
+
+<h5 id="const-的引用"><a href="#const-的引用" class="headerlink" title="const 的引用"></a>const 的引用</h5><p>对常量的引用：把引用绑定到 const 对象上。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">const int ci = 10;</span><br><span class="line">const int &amp;r1 = ci;  // 引用及其对应的对象都是常量</span><br><span class="line"></span><br><span class="line">r1 = 20;  // 错误，r1是对常量的引用</span><br><span class="line">int &amp;r2 = ci;  // 错误，非常量引用不能指向常量对象</span><br></pre></td></tr></table></figure>
+
+<p><strong>临时量</strong>（temporary）对象：当编译器需要一个空间来暂存表达式的求值结果时，临时创建的一个未命名的对象。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">double var = 3.14;</span><br><span class="line">const int &amp;rvar = var;</span><br><span class="line">std::cout &lt;&lt; rvar &lt;&lt; std::endl;  // 3</span><br></pre></td></tr></table></figure>
+
+<p>引用的类型必须与其所引用对象的类型一致，在初始化常量引用时：</p>
+<ul>
+<li>允许用任意表达式作为初始值，但表达式结果要能转换成引用的类型</li>
+<li>允许为一个常量引用绑定非常量的对象、字面值，甚至是个一般表达式</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int i = 10;</span><br><span class="line">const int &amp;r1 = i;</span><br><span class="line">const int &amp;r2 = 20;</span><br><span class="line">const int &amp;r3 = r1 * 2;</span><br><span class="line">// int &amp;r4 = r * 2;  错误，r4是一个非常量的引用</span><br></pre></td></tr></table></figure>
+
+<p>对 const 的引用可能引用一个并非 const 的对象。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int i = 10;</span><br><span class="line">int &amp;r1 = i;</span><br><span class="line">const int &amp;r2 = i;  // 合法，但是不允许通过r2修改i的值</span><br><span class="line">r1 = 11;</span><br><span class="line">std::cout &lt;&lt; r1 &lt;&lt; std::endl;   // 11</span><br><span class="line">std::cout &lt;&lt; r2 &lt;&lt; std::endl;   // 11</span><br><span class="line">// r2 = 12;  错误，r2是一个常量引用</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="指针和-const"><a href="#指针和-const" class="headerlink" title="指针和 const"></a>指针和 const</h5><p>指向常量的指针，不能用于改变其所指对象的值。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">const double pi = 3.14;</span><br><span class="line">// double *ptr = &amp;pi;  错误，ptr是一个普通的指针</span><br><span class="line">const double *cptr = &amp;pi;</span><br><span class="line">// *cptr = 2;  错误，不能给*cptr赋值</span><br></pre></td></tr></table></figure>
+
+<p>指针的类型必须与其所指对象的类型一致，也允许令一个指向常量的指针指向一个非常量对象。</p>
+<p>和常量引用一样，指向常量的指针也没有规定其所指的对象必须是一个常量。</p>
+<p>指向常量的指针仅要求<strong>不能通过该指针改变对象的值</strong>，而没有规定那个对象的值不能通过其他途径改变。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">const double pi = 3.14;</span><br><span class="line">const double *cptr = &amp;pi;</span><br><span class="line"></span><br><span class="line">double var = 3.66;  // var是一个双精度浮点数，值可变，但是不能通过cptr改变</span><br><span class="line">cptr = &amp;var;</span><br><span class="line">std::cout &lt;&lt; *cptr &lt;&lt; std::endl;  // 3.66</span><br></pre></td></tr></table></figure>
+
+<p>这样理解：所谓<strong>指向常量的指针或引用</strong>，不过是指针或引用“自以为是”罢了，它们觉得自己指向了常量，所以自觉地<strong>不去改变所指对象的值</strong>。</p>
+<hr>
+<h5 id="const-指针"><a href="#const-指针" class="headerlink" title="const 指针"></a>const 指针</h5><p>常量指针必须初始化，而且一旦初始化完成，则它的值（也就是存放在指针中的那个地址）就不能再改变了。</p>
+<p>把＊放在 const 关键字之前用以说明指针是一个常量，这样的书写形式隐含着一层意味，即<strong>不变的是指针本身的值</strong>而非指向的那个值：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">int num = 0;</span><br><span class="line">int *const cnum = &amp;num;   // cnum 将一直指向 num</span><br><span class="line">const double pi = 3.14;</span><br><span class="line">const double *const cpi = &amp;pi;  // cpi 是一个指向常量对象的常量指针</span><br></pre></td></tr></table></figure>
+
+<p>从右向左阅读：离 cnum 最近的符号是 const，意味着 cnum 本身是一个常量对象，对象的类型由声明符的其余部分确定，声明符中的下一个符号是＊，意思是 cnum 是一个常量指针，最后，该声明语句的基本数据类型部分确定了常量指针指向的是一个int对象。同样的，cpi 是一个常量指针，它指向的对象是一个双精度浮点型常量。</p>
+<p><strong>能否通过指针修改其所指对象的值，在于所指对象的类型</strong>。例如，cpi 是一个指向常量的常量指针，cpi 所指的对象值、自己存储的那个地址都不能改变，cnum 指向一个非常量整数，可用 cnum 去修改 num 的值。</p>
+<hr>
+<h5 id="顶层-const"><a href="#顶层-const" class="headerlink" title="顶层 const"></a>顶层 const</h5><p><strong>顶层 const</strong> 表示指针本身是个常量，<strong>底层 const</strong> 表示指针所指的对象是一个常量。</p>
+<p>更一般的，顶层 const 可以表示任意的对象是常量，这一点对任何数据类型都适用，如算术类型、类、指针等。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">int i = 0;</span><br><span class="line">int *const p1 = &amp;i;  // 不能改变p1的值，顶层const</span><br><span class="line">const int ci = 10;  // 不能改变ci的值，顶层const</span><br><span class="line">const int *p2 = &amp;ci;  // 允许改变p2的值，底层const</span><br><span class="line"></span><br><span class="line">const int *const p3 = p2;  // 第一个const底层const，第二个顶层const，所以p3既是顶层const又是底层const</span><br><span class="line">const int &amp;r = ci;  // 用于声明引用的const都是底层const</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">const int v2 = 0;  // v2顶层const</span><br><span class="line">int v1 = v2;</span><br><span class="line">int *p1 = &amp;v1, &amp;r1 = v1;</span><br><span class="line">const int *p2 = &amp;v2, *const p3 = &amp;i, &amp;r2 = v2;  // p2底层const，p3既是底层又是顶层const，r2底层const</span><br></pre></td></tr></table></figure>
+
+<h5 id="constexpr-和常量表达式"><a href="#constexpr-和常量表达式" class="headerlink" title="constexpr 和常量表达式"></a>constexpr 和常量表达式</h5><p>常量表达式是指值不会改变并且在编译过程就能得到计算结果的表达式。</p>
+<p>C++11新标准规定，允许将变量声明为 constexpr 类型以便由编译器来验证变量的值是否是一个常量表达式。</p>
+<p>一般来说，如果你认定变量是一个常量表达式，那就把它声明成 constexpr 类型。</p>
+<hr>
+<h4 id="处理类型"><a href="#处理类型" class="headerlink" title="处理类型"></a>处理类型</h4><h5 id="类型别名"><a href="#类型别名" class="headerlink" title="类型别名"></a>类型别名</h5><p>类型别名是某种类型的同义词，让复杂的类型名字变得简单明了、易于理解和使用，有助于程序员清楚地知道使用该类型的真实目的。</p>
+<p>传统别名：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">typedef double wages;  // wages是double的同义词</span><br><span class="line">typedef wagers base, *p;  // base是double同义词，p是double*的同义词</span><br></pre></td></tr></table></figure>
+
+<p>新标准别名声明（C++11）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">using SI = Sales_item;  // SI是Sales_item的同义词</span><br><span class="line">SI item;  // 等价于 Sales_item item</span><br></pre></td></tr></table></figure>
+
+<p><strong>指针、常量和类型别名</strong></p>
+<p>如果某个类型别名指代的是复合类型或常量，那么把它用到声明语句里就会产生意想不到的后果。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">typedef char *pstring;  // pstring等价于char*，pstring是指向char的指针</span><br><span class="line">const pstring cstr = 0;  // cstr是一个指向char的常量指针</span><br><span class="line">const pstring *ps;  // ps是一个指针，它的对象是指向char的常量指针</span><br></pre></td></tr></table></figure>
+
+<p>声明语句中用到 pstring 时，其基本数据类型是指针。用 char＊重写了声明语句后，数据类型就变成了char，＊成为了声明符的一部分。</p>
+<p>遇到一条使用了类型别名的声明语句时，人们往往会错误地尝试把类型别名替换成它本来的样子，以理解该语句的含义：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">const char *cstr = 0;  // 是对const pstring cstr = 0的错误理解</span><br></pre></td></tr></table></figure>
+
+<p>这样改写的结果是，const char 成了基本数据类型。前后两种声明含义截然不同，前者声明了一个指向 char 的常量指针，改写后的形式则声明了一个指向 const char 的指针。</p>
+<hr>
+<h5 id="auto-类型说明符"><a href="#auto-类型说明符" class="headerlink" title="auto 类型说明符"></a>auto 类型说明符</h5><p>auto 类型说明符，让编译器去分析表达式所属的类型。auto 定义的变量必须有初始值。</p>
+<p>使用 auto 也能在一条语句中声明多个变量。因为一条声明语句只能有一个基本数据类型，所以该语句中所有变量的初始基本数据类型都必须一样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">auto i = 0, *p = &amp;i;  // 正确，i整数，p是整型指针</span><br><span class="line">auto sz = 0, pi = 3.14;  // 错误，sz和pi类型不一致</span><br></pre></td></tr></table></figure>
+
+<p>编译器会适当地改变结果类型使其更符合初始化规则：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">int i = 0, &amp;r = i;</span><br><span class="line">auto a = r; // a是一个整数，因为r是i的别名，而i是一个整数</span><br></pre></td></tr></table></figure>
+
+<p>auto 一般会忽略掉顶层 const：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">const int ci = i, &amp;cr = ci;</span><br><span class="line">auto b = ci;  // b是一个整数（ci的顶层const特性被忽略）</span><br><span class="line">auto c = cr;  // c是一个整数（cr是ci的别名，ci本身是一个顶层const）</span><br><span class="line">auto d = &amp;i;  // d是一个整型指针（整数的地址就是指向整数的指针）</span><br><span class="line">auto e = &amp;ci;  // e是一个指向整数常量的指针（对常量对象取地址是一种底层const）</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h5 id="decltype类型指示符"><a href="#decltype类型指示符" class="headerlink" title="decltype类型指示符"></a>decltype类型指示符</h5><ul>
+<li>从表达式的类型推断出要定义的变量的类型。</li>
+<li><strong>decltype</strong>：选择并返回操作数的<strong>数据类型</strong>。</li>
+<li><code>decltype(f()) sum = x;</code> 推断<code>sum</code>的类型是函数<code>f</code>的返回类型。</li>
+<li>不会忽略<code>顶层const</code>。</li>
+</ul>
+<p>decltype 处理顶层 const 和引用的方式与 auto 有些许不同。如果 decltype 使用的表达式是一个变量，则 decltype 该变量的类型（包括顶层 const 和引用在内）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">const int ci = 0, &amp;cj = ci;</span><br><span class="line">decltype(ci) x = 0;  // x的类型是const int</span><br><span class="line">decltype(cj) y = x;  // y的类型是const int&amp;， y绑定到变量x</span><br><span class="line">// decltype(cj) z;  错误，z是一个应用，必须初始化</span><br></pre></td></tr></table></figure>
+
+<p>decltype（（variable））的结果永远是引用，而 decltype（variable）结果只有当 variable 本身就是一个引用时才是引用。</p>
+<hr>
+<h4 id="自定义数据结构"><a href="#自定义数据结构" class="headerlink" title="自定义数据结构"></a>自定义数据结构</h4><h5 id="struct"><a href="#struct" class="headerlink" title="struct"></a>struct</h5><ul>
+<li>类可以以关键字<code>struct</code>开始，紧跟类名和类体。</li>
+<li>类数据成员：类体定义类的成员。</li>
+<li><code>C++11</code>：可以为类数据成员提供一个<strong>类内初始值</strong>（in-class initializer）。</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">struct Sales_data &#123; /* ... */ &#125;;</span><br><span class="line">Sales_data accum, trans, *salesptr;</span><br><span class="line">// 等价于：</span><br><span class="line">struct Sales_data &#123; /* ... */ &#125; accum, trans, *salesptr;  // 不建议这样写</span><br></pre></td></tr></table></figure>
+
+<p>type(f()) sum &#x3D; x;<code>推断</code>sum<code>的类型是函数</code>f&#96;的返回类型。</p>
+<ul>
+<li>不会忽略<code>顶层const</code>。</li>
+</ul>
+<p>decltype 处理顶层 const 和引用的方式与 auto 有些许不同。如果 decltype 使用的表达式是一个变量，则 decltype 该变量的类型（包括顶层 const 和引用在内）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">const int ci = 0, &amp;cj = ci;</span><br><span class="line">decltype(ci) x = 0;  // x的类型是const int</span><br><span class="line">decltype(cj) y = x;  // y的类型是const int&amp;， y绑定到变量x</span><br><span class="line">// decltype(cj) z;  错误，z是一个应用，必须初始化</span><br></pre></td></tr></table></figure>
+
+<p>decltype（（variable））的结果永远是引用，而 decltype（variable）结果只有当 variable 本身就是一个引用时才是引用。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/notes/" rel="tag"># notes</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2021/01/30/9bbb8419/" rel="prev" title="《C++ Primer》(第5版) Chapter01-Getting Started">
+                  <i class="fa fa-angle-left"></i> 《C++ Primer》(第5版) Chapter01-Getting Started
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2021/05/01/4f95b6f1/" rel="next" title="《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays">
+                  《C++ Primer》(第5版) Chapter03-Strings,Vectors and Arrays <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

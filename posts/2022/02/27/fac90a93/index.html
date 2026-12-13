@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL必知必会05：正确设置主键">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/02/27/fac90a93/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-02-27T05:12:59.000Z">
+<meta property="article:modified_time" content="2022-02-27T05:12:59.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/02/27/fac90a93/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/02/27/fac90a93/","path":"posts/2022/02/27/fac90a93/","title":"MySQL必知必会05：正确设置主键"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL必知必会05：正确设置主键 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%9A%E5%8A%A1%E5%AD%97%E6%AE%B5%E5%81%9A%E4%B8%BB%E9%94%AE"><span class="nav-text">业务字段做主键</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%A2%9E%E5%AD%97%E6%AE%B5%E5%81%9A%E4%B8%BB%E9%94%AE"><span class="nav-text">使用自增字段做主键</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%8B%E5%8A%A8%E8%B5%8B%E5%80%BC%E5%AD%97%E6%AE%B5%E5%81%9A%E4%B8%BB%E9%94%AE"><span class="nav-text">手动赋值字段做主键</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-text">小结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/6a4048ad/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会06：外键和连接-关联查询
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/225c17c6/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会01：一个完整的存储过程
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2018/08/18/8674/" rel="bookmark">
+        <time class="popular-posts-time">2018-08-18</time>
+        <br>
+      本地远程连接云服务器的Mysql
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/01/25/b00a8316/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-25</time>
+        <br>
+      MySQL安装和图形化工具Workbench
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/492d9587/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会11：索引-提高查询速度
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/02/27/fac90a93/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL必知必会05：正确设置主键 | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL必知必会05：正确设置主键
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-02-27 13:12:59" itemprop="dateCreated datePublished" datetime="2022-02-27T13:12:59+08:00">2022-02-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>12k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>20 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<p> 在一个项目中，客户要进行会员营销，相应的，就需要处理会员信息。会员信息表（demo.membermaster）的设计大体如下，为了能够唯一地标识一个会员的信息，需要为会员信息表设置一个主键。怎么为这个表设置主键，才能达到理想的目标？</p>
+<table>
+<thead>
+<tr>
+<th>cardno （卡号）</th>
+<th>membername （名称）</th>
+<th>memberphone （电话）</th>
+<th>memberpid （身份证号）</th>
+<th>address （地址）</th>
+<th>sex （性别）</th>
+<th>birthday （生日）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10000001</td>
+<td>张三</td>
+<td>18758079160</td>
+<td>110123200001017890</td>
+<td>北京</td>
+<td>男</td>
+<td>2000-01-01 00:00:00</td>
+</tr>
+<tr>
+<td>10000002</td>
+<td>李四</td>
+<td>18758079161</td>
+<td>123123199001012356</td>
+<td>上海</td>
+<td>女</td>
+<td>1990-01-01 00:00:00</td>
+</tr>
+</tbody></table>
+<p>三种设置主键的思路：<strong>业务字段做主键</strong>、<strong>自增字段做主键</strong>和<strong>手动赋值字段做主键</strong>。</p>
+<h3 id="业务字段做主键"><a href="#业务字段做主键" class="headerlink" title="业务字段做主键"></a>业务字段做主键</h3><p>会员卡号（cardno）看起来比较合适，因为会员卡号不能为空，而且有唯一性，可以用来标识一条会员记录。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create table demo.membermaster</span><br><span class="line">    -&gt; (</span><br><span class="line">    -&gt; cardno char(8) primary key,</span><br><span class="line">    -&gt; membername text,</span><br><span class="line">    -&gt; memberphone text,</span><br><span class="line">    -&gt; memberpid text,</span><br><span class="line">    -&gt; memberaddress text,</span><br><span class="line">    -&gt; sex text,</span><br><span class="line">    -&gt; birthday datetime</span><br><span class="line">    -&gt; );</span><br><span class="line">Query OK, 0 rows affected (0.10 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; describe demo.membermaster;</span><br><span class="line">+---------------+----------+------+-----+---------+-------+</span><br><span class="line">| Field         | Type     | Null | Key | Default | Extra |</span><br><span class="line">+---------------+----------+------+-----+---------+-------+</span><br><span class="line">| cardno        | char(8)  | NO   | PRI | NULL    |       |</span><br><span class="line">| membername    | text     | YES  |     | NULL    |       |</span><br><span class="line">| memberphone   | text     | YES  |     | NULL    |       |</span><br><span class="line">| memberpid     | text     | YES  |     | NULL    |       |</span><br><span class="line">| memberaddress | text     | YES  |     | NULL    |       |</span><br><span class="line">| sex           | text     | YES  |     | NULL    |       |</span><br><span class="line">| birthday      | datetime | YES  |     | NULL    |       |</span><br><span class="line">+---------------+----------+------+-----+---------+-------+</span><br><span class="line">7 rows in set (0.02 sec)</span><br></pre></td></tr></table></figure>
+
+<p>会员卡号做主键有没有什么问题？插入 2 条数据来验证下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; insert into demo.membermaster</span><br><span class="line">    -&gt; (cardno, membername, memberphone, memberpid, memberaddress, sex, birthday)</span><br><span class="line">    -&gt; values</span><br><span class="line">    -&gt; (&#x27;10000001&#x27;, &#x27;张三&#x27;, &#x27;18758079160&#x27;, &#x27;110123200001017890&#x27;, &#x27;北京&#x27;, &#x27;男&#x27;, &#x27;2000-01-01&#x27;);</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; insert into demo.membermaster</span><br><span class="line">    -&gt; (cardno, membername, memberphone, memberpid, memberaddress, sex, birthday)</span><br><span class="line">    -&gt; values (&#x27;10000002&#x27;,&#x27;李四&#x27;,&#x27;18758079161&#x27;, &#x27;123123199001012356&#x27;, &#x27;上海&#x27;, &#x27;女&#x27;, &#x27;1990-01-01&#x27;);</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.membermaster;</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">| cardno   | membername | memberphone | memberpid          | memberaddress | sex  | birthday            |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">| 10000001 | 张三       | 18758079160 | 110123200001017890 | 北京          | 男   | 2000-01-01 00:00:00 |</span><br><span class="line">| 10000002 | 李四       | 18758079161 | 123123199001012356 | 上海          | 女   | 1990-01-01 00:00:00 |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>不同的会员卡号对应不同的会员，字段“cardno”唯一地标识某一个会员。</p>
+<p>实际情况是，存在“cardno”无法唯一识别某一个会员的问题。因为会员卡号存在重复使用的情况。比如，张三不再到商家的门店消费了（退还了会员卡），于是张三就不再是这个商家门店的会员了。商家不想让这个会员卡空着，就把卡号是“10000001”的会员卡发给了王五。</p>
+<p>从系统设计的角度看，这个变化只是修改了会员信息表中的卡号是“10000001”这个会员信息，并不会影响到数据一致性。也就是说，修改会员卡号是“10000001”的会员信息，系统的各个模块，都会获取到修改后的会员信息，不会出现“有的模块获取到修改之前的会员信息，有的模块获取到修改后的会员信息，而导致系统内部数据不一致”的情况。因此，从信息系统层面上看是没问题的。但是从使用系统的业务层面来看，就有很大的问题了，会对商家造成影响。</p>
+<p>比如有一个销售流水表，记录了所有的销售流水明细。2020 年 12 月 01 日，张三在门店购买了一本书，消费了 89 元。那么，系统中就有了张三买书的流水记录，如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>transactionno （流水单号）</th>
+<th>itemnumber （商品编号）</th>
+<th>quantity （销售数量）</th>
+<th>price （价格）</th>
+<th>salesvalue （销售金额）</th>
+<th>cardno （会员卡号）</th>
+<th>transdate 2020-12-01</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>89</td>
+<td>89</td>
+<td>10000001</td>
+<td>2020-12-01</td>
+</tr>
+</tbody></table>
+<p>创建销售流水表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create table demo.trans</span><br><span class="line">    -&gt; (</span><br><span class="line">    -&gt; transactionno int, itemnumber int, quantity decimal(10,3), price decimal(10,2), salesvalue decimal(10,2), cardno char(8), transdate datetime</span><br><span class="line">    -&gt; );</span><br><span class="line">Query OK, 0 rows affected (0.05 sec)</span><br></pre></td></tr></table></figure>
+
+<p>插入一条销售流水：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; insert into demo.trans</span><br><span class="line">    -&gt; (transactionno, itemnumber, quantity, price, salesvalue, cardno, transdate)</span><br><span class="line">    -&gt; values</span><br><span class="line">    -&gt; (1, 1, 1, 89, 89, &#x27;10000001&#x27;, &#x27;2020-12-01&#x27;);</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+<p>查询一下 2020 年 12 月 01 日的会员销售记录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select b.membername, c.goodname, a.quantity, a.salesvalue, a.transdate</span><br><span class="line">    -&gt; from demo.trans as a</span><br><span class="line">    -&gt; join demo.membermaster as b</span><br><span class="line">    -&gt; join demo.goodsmaster as c</span><br><span class="line">    -&gt; on (a.cardno = b.cardno and a.itemnumber = c.itemnumber);</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| membername | goodname | quantity | salesvalue | transdate           |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| 张三       | book     |    1.000 |      89.00 | 2020-12-01 00:00:00 |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br></pre></td></tr></table></figure>
+
+<p>假设会员卡 10000001 又发给了王五，需要更改会员信息表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; update demo.membermaster</span><br><span class="line">    -&gt; set membername = &#x27;王五&#x27;,</span><br><span class="line">    -&gt; memberphone = &#x27;13698765432&#x27;,</span><br><span class="line">    -&gt; memberpid = &#x27;475145197001012356&#x27;,</span><br><span class="line">    -&gt; memberaddress = &#x27;天津&#x27;,</span><br><span class="line">    -&gt; sex = &#x27;女&#x27;,</span><br><span class="line">    -&gt; birthday = &#x27;1970-01-01&#x27;</span><br><span class="line">    -&gt; where cardno = &#x27;10000001&#x27;;</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line">Rows matched: 1  Changed: 1  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; select * from demo.membermaster;</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">| cardno   | membername | memberphone | memberpid          | memberaddress | sex  | birthday            |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">| 10000001 | 王五       | 13698765432 | 475145197001012356 | 天津          | 女   | 1970-01-01 00:00:00 |</span><br><span class="line">| 10000002 | 李四       | 18758079161 | 123123199001012356 | 上海          | 女   | 1990-01-01 00:00:00 |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+</span><br><span class="line">2 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>再次运行之前的会员消费流水查询：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select b.membername, c.goodname, a.quantity, a.salesvalue, a.transdate</span><br><span class="line">    -&gt; from demo.trans as a</span><br><span class="line">    -&gt; join demo.membermaster as b</span><br><span class="line">    -&gt; join demo.goodsmaster as c</span><br><span class="line">    -&gt; on (a.cardno = b.cardno and a.itemnumber = c.itemnumber);</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| membername | goodname | quantity | salesvalue | transdate           |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| 王五       | book     |    1.000 |      89.00 | 2020-12-01 00:00:00 |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>很明显，这个结果把张三的消费行为放到王五身上去了，肯定是不对的。这里的原因就是，我们把会员卡号是“10000001”的会员信息改了，而会员卡号是主键，会员消费查询通过会员卡号关联到会员信息，得到了完全错误的结果。</p>
+<p>所以，千万不能把会员卡号当做主键。实际情况下，不管是会员电话号码、身份证号都不适合作为主键。</p>
+<p>**尽量不要用业务字段，也就是跟业务有关的字段做主键。**毕竟，作为项目设计的技术人员，谁也无法预测在项目的整个生命周期中，哪个业务字段会因为项目的业务需求而有重复，或者重用之类的情况出现。</p>
+<hr>
+<h3 id="使用自增字段做主键"><a href="#使用自增字段做主键" class="headerlink" title="使用自增字段做主键"></a>使用自增字段做主键</h3><p>给会员信息表添加一个字段，比如叫 id，给这个字段定义自增约束，这样就有了一个具备唯一性的，而且不为空的字段来做主键了。</p>
+<p>修改一下会员信息表的结构，添加一个自增字段做主键。</p>
+<p>第一步，修改会员信息表，删除表的主键约束，这样，原来的主键字段，就不再是主键了。<br> 不过需要注意的是，删除主键约束，并不会删除字段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.membermaster</span><br><span class="line">    -&gt; drop primary key;</span><br><span class="line">Query OK, 2 rows affected (0.15 sec)</span><br><span class="line">Records: 2  Duplicates: 0  Warnings: 0</span><br></pre></td></tr></table></figure>
+
+<p>第二步，修改会员信息表，添加字段“id”为主键，并且给它定义自增约束：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.membermaster</span><br><span class="line">    -&gt; add id int primary key auto_increment;</span><br><span class="line">Query OK, 0 rows affected (0.09 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br></pre></td></tr></table></figure>
+
+<p>第三步，修改销售流水表，添加新的字段 memberid，对应会员信息表中的主键：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; alter table demo.trans</span><br><span class="line">    -&gt; add memberid int;</span><br><span class="line">Query OK, 0 rows affected (0.03 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br></pre></td></tr></table></figure>
+
+<p>第四步，更新一下销售流水表，给新添加的字段 memberid 赋值，让它指向对应的会员信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; update demo.trans as a, demo.membermaster as b</span><br><span class="line">    -&gt; set a.memberid = b.id</span><br><span class="line">    -&gt; where a.transactionno &gt; 0;</span><br><span class="line">    -- &gt; AND a.cardno = b.cardno; -- 这样操作可以不用删除trans的内容，在实际工作中更适合</span><br><span class="line">Query OK, 1 row affected (0.01 sec)</span><br><span class="line">Rows matched: 1  Changed: 1  Warnings: 0</span><br></pre></td></tr></table></figure>
+
+<p>demo.membermaster 和 demo.trans 的结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; describe demo.membermaster;</span><br><span class="line">+---------------+----------+------+-----+---------+----------------+</span><br><span class="line">| Field         | Type     | Null | Key | Default | Extra          |</span><br><span class="line">+---------------+----------+------+-----+---------+----------------+</span><br><span class="line">| cardno        | char(8)  | NO   |     | NULL    |                |</span><br><span class="line">| membername    | text     | YES  |     | NULL    |                |</span><br><span class="line">| memberphone   | text     | YES  |     | NULL    |                |</span><br><span class="line">| memberpid     | text     | YES  |     | NULL    |                |</span><br><span class="line">| memberaddress | text     | YES  |     | NULL    |                |</span><br><span class="line">| sex           | text     | YES  |     | NULL    |                |</span><br><span class="line">| birthday      | datetime | YES  |     | NULL    |                |</span><br><span class="line">| id            | int      | NO   | PRI | NULL    | auto_increment |</span><br><span class="line">+---------------+----------+------+-----+---------+----------------+</span><br><span class="line">8 rows in set (0.01 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; describe demo.trans;</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field         | Type          | Null | Key | Default | Extra |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">| transactionno | int           | YES  |     | NULL    |       |</span><br><span class="line">| itemnumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| quantity      | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| price         | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| salesvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| cardno        | char(8)       | YES  |     | NULL    |       |</span><br><span class="line">| transdate     | datetime      | YES  |     | NULL    |       |</span><br><span class="line">| memberid      | int           | YES  |     | NULL    |       |</span><br><span class="line">+---------------+---------------+------+-----+---------+-------+</span><br><span class="line">8 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>验证前，先将表中的 cardno 为 10000001 的用户改回张三：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.membermaster;</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br><span class="line">| cardno   | membername | memberphone | memberpid          | memberaddress | sex  | birthday            | id |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br><span class="line">| 10000001 | 张三       | 18758079160 | 110123200001017890 | 北京          | 男   | 2000-01-01 00:00:00 |  1 |</span><br><span class="line">| 10000002 | 李四       | 18758079161 | 123123199001012356 | 上海          | 女   | 1990-01-01 00:00:00 |  2 |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br></pre></td></tr></table></figure>
+
+<p>如果张三的会员卡 10000001 不再使用，发给了王五，就在会员信息表里面增加一条记录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; insert into demo.membermaster</span><br><span class="line">    -&gt; (cardno, membername, memberphone, memberpid, memberaddress, sex, birthday)</span><br><span class="line">    -&gt; values</span><br><span class="line">    -&gt; (&#x27;10000001&#x27;, &#x27;王五&#x27;, &#x27;13698765432&#x27;, &#x27;475145197001012356&#x27;, &#x27;南京&#x27;, &#x27;男&#x27;, &#x27;1992-02-02&#x27;);</span><br><span class="line">Query OK, 1 row affected (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>查看所有会员信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select * from demo.membermaster;</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br><span class="line">| cardno   | membername | memberphone | memberpid          | memberaddress | sex  | birthday            | id |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br><span class="line">| 10000001 | 张三       | 18758079160 | 110123200001017890 | 北京          | 男   | 2000-01-01 00:00:00 |  1 |</span><br><span class="line">| 10000002 | 李四       | 18758079161 | 123123199001012356 | 上海          | 女   | 1990-01-01 00:00:00 |  2 |</span><br><span class="line">| 10000001 | 王五       | 13698765432 | 475145197001012356 | 南京          | 男   | 1992-02-02 00:00:00 |  3 |</span><br><span class="line">+----------+------------+-------------+--------------------+---------------+------+---------------------+----+</span><br><span class="line">3 rows in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<p>由于字段 cardno 不再是主键，可以允许重复，因此，我们可以在保留会员“李四”信息的同时，添加使用同一会员卡号的“赵六”的信息。</p>
+<p>现在再来查会员消费，就不会出问题了：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; select b.membername, c.goodname, a.quantity, a.salesvalue, a.transdate</span><br><span class="line">    -&gt; from demo.trans as a</span><br><span class="line">    -&gt; join demo.membermaster as b</span><br><span class="line">    -&gt; join demo.goodsmaster as c</span><br><span class="line">    -&gt; on (a.memberid = b.id and a.itemnumber = c.itemnumber);</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| membername | goodname | quantity | salesvalue | transdate           |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">| 张三       | book     |    1.000 |      89.00 | 2020-12-01 00:00:00 |</span><br><span class="line">+------------+----------+----------+------------+---------------------+</span><br><span class="line">1 row in set (0.00 sec)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="手动赋值字段做主键"><a href="#手动赋值字段做主键" class="headerlink" title="手动赋值字段做主键"></a>手动赋值字段做主键</h3><p>为了解决这个问题，想了一个办法：取消字段“id”的自增属性，改成信息系统在添加会员的时候对“id”进行赋值。</p>
+<p>具体的操作是这样的：在总部 MySQL 数据库中，有一个管理信息表，里面的信息包括成本核算策略，支付方式等，还有总部的系统参数，可以在这个表中添加一个字段，专门用来记录当前会员编号的最大值。</p>
+<p>门店在添加会员的时候，先到总部 MySQL 数据库中获取这个最大值，在这个基础上加 1，然后用这个值作为新会员的“id”，同时，更新总部 MySQL 数据库管理信息表中的当前会员编号的最大值。这样一来，各个门店添加会员的时候，都对同一个总部 MySQL 数据库中的数据表字段进行操作，就解决了各门店添加会员时会员编号冲突的问题，同时也避免了使用业务字段导致数据错误的问题。</p>
+<hr>
+<h3 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h3><ul>
+<li>用<strong>业务字段</strong>做主键，看起来很简单，但是应该尽量避免这样做。因为无法预测未来会不会因为业务需要，而出现业务字段重复或者重用的情况。</li>
+<li><strong>自增字段</strong>做主键，对于单机系统来说是没问题的。但是，如果有多台服务器，各自都可以录入数据，那就不一定适用了。因为如果每台机器各自产生的数据需要合并，就可能会出现主键重复的问题。</li>
+<li>采用<strong>手动赋值</strong>的办法，通过一定的逻辑，确保字段值在全系统的唯一性，这样就可以规避主键重复的问题了。</li>
+</ul>
+<p>刚开始使用 MySQL 时，很多人都很容易犯的错误是喜欢用业务字段做主键，想当然地认为了解业务需求，但实际情况往往出乎意料，而更改主键设置的成本非常高。所以，如果系统比较复杂，尽量给表加一个字段做主键，采用手动赋值的办法，虽然系统开发的时候麻烦一点，却可以避免后面出大问题。</p>
+<hr>
+<p>给已有的字段增加主键：</p>
+<p><code>alter table demo.importhead modify listnumber int primary key;</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; describe demo.importhead;</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field          | Type          | Null | Key | Default | Extra |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber     | int           | YES  |     | NULL    |       |</span><br><span class="line">| supplierid     | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype     | int           | YES  |     | 1       |       |</span><br><span class="line">| importquantity | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder       | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate  | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">8 rows in set (0.00 sec)</span><br><span class="line"></span><br><span class="line">mysql&gt; alter table demo.importhead modify listnumber int primary key;</span><br><span class="line">Query OK, 0 rows affected (0.15 sec)</span><br><span class="line">Records: 0  Duplicates: 0  Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; describe demo.importhead;</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| Field          | Type          | Null | Key | Default | Extra |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">| listnumber     | int           | NO   | PRI | NULL    |       |</span><br><span class="line">| supplierid     | int           | YES  |     | NULL    |       |</span><br><span class="line">| stocknumber    | int           | YES  |     | NULL    |       |</span><br><span class="line">| importtype     | int           | YES  |     | 1       |       |</span><br><span class="line">| importquantity | decimal(10,3) | YES  |     | NULL    |       |</span><br><span class="line">| importvalue    | decimal(10,2) | YES  |     | NULL    |       |</span><br><span class="line">| recorder       | int           | YES  |     | NULL    |       |</span><br><span class="line">| recordingdate  | datetime      | YES  |     | NULL    |       |</span><br><span class="line">+----------------+---------------+------+-----+---------+-------+</span><br><span class="line">8 rows in set (0.01 sec)</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/b14f43c8/" rel="prev" title="MySQL必知必会04：操作表中的数据">
+                  <i class="fa fa-angle-left"></i> MySQL必知必会04：操作表中的数据
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/6a4048ad/" rel="next" title="MySQL必知必会06：外键和连接-关联查询">
+                  MySQL必知必会06：外键和连接-关联查询 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

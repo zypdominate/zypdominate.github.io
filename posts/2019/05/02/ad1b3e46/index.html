@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="针对安防视频监控方面的基础知识UDP: 用户数据报协议( 无连接, 封装实时性强的网络音频数据)TCP: 传输控制协议( 面向连接, 传输实时性强的音频流)HTTP: 超文本传输协议, 网络摄像机通过HTTP提供web访问功能, 将音频数据">
+<meta property="og:type" content="article">
+<meta property="og:title" content="安防监控基础知识">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2019/05/02/ad1b3e46/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="针对安防视频监控方面的基础知识UDP: 用户数据报协议( 无连接, 封装实时性强的网络音频数据)TCP: 传输控制协议( 面向连接, 传输实时性强的音频流)HTTP: 超文本传输协议, 网络摄像机通过HTTP提供web访问功能, 将音频数据">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2019-05-02T02:18:50.000Z">
+<meta property="article:modified_time" content="2019-05-02T02:18:50.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="notes">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2019/05/02/ad1b3e46/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2019/05/02/ad1b3e46/","path":"posts/2019/05/02/ad1b3e46/","title":"安防监控基础知识"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>安防监控基础知识 | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/07/28/75440503/" rel="bookmark">
+        <time class="popular-posts-time">2022-07-28</time>
+        <br>
+      C++ pointer from beginner to advanced
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2019/05/02/ad1b3e46/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="安防监控基础知识 | Magnolia's Blog">
+      <meta itemprop="description" content="针对安防视频监控方面的基础知识UDP: 用户数据报协议( 无连接, 封装实时性强的网络音频数据)TCP: 传输控制协议( 面向连接, 传输实时性强的音频流)HTTP: 超文本传输协议, 网络摄像机通过HTTP提供web访问功能, 将音频数据">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          安防监控基础知识
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2019-05-02 10:18:50" itemprop="dateCreated datePublished" datetime="2019-05-02T10:18:50+08:00">2019-05-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">针对安防视频监控方面的基础知识UDP: 用户数据报协议( 无连接, 封装实时性强的网络音频数据)TCP: 传输控制协议( 面向连接, 传输实时性强的音频流)HTTP: 超文本传输协议, 网络摄像机通过HTTP提供web访问功能, 将音频数据</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>针对安防视频监控方面的基础知识</p>
+<p>UDP: 用户数据报协议( 无连接, 封装实时性强的网络音频数据)<br>TCP: 传输控制协议( 面向连接, 传输实时性强的音频流)<br>HTTP: 超文本传输协议, 网络摄像机通过HTTP提供web访问功能, 将音频数据经过复杂网络传输.</p>
+<p>RTP: 实时传输协议, 提供时间信息流和实现流同步(本身不提供可靠的传输机制和流量控制)<br>RTCP: 实时传输控制协议, 提供可靠的传输机制和流量控制.<br>RTSP: 实时流协议(streaming)<br>RSVP: 资源预定协议, 路由上预留一定带宽, 为流媒体传输提高质量.</p>
+<p>PPP(Point to Point Protocol): 对TCP&#x2F;IP的扩展, 可通过串行链路来传送TCP&#x2F;IP通信包<br>PPPOE(PPP over Ethernet): 以太网端对端协议<br>HTML( Hyper Text Markup Language) 超文本标记语言</p>
+<p>VM( Video Management Server) 视频管理服务器<br>fireware (计算机的)固件, 稳件<br>edge storage 边缘存储<br>DHCP (Dynamic Host Configuration Protocol) 动态主机配置协议<br>DDNS (Dynamic domain name server&#x2F;service) 动态域名解析</p>
+<p>VCA( video content Analysis) 视频内容分析<br>VMD( video motion detection) 视频移动探测<br>VCA 将视频图像中的背景和前景(目标) 进行分离, 保持背景自动更新, 对目标探测\跟踪\分类\识别. 参考摄像机场景预设的报警触发规则, 将目标与规则比较.<br>VMD 使用相邻帧之间进行比较, 实现移动目标的探测.</p>
+<p>EC编码器: 采用MPEG4, H264数字压缩技术, 集音视频编码压缩和数据传输为一体的网络视频监控终端.<br>NVR网络硬盘录像机: 通过网络接收IPC设备传输的数字视频码流, 并进行存储管理压缩编码, 实现网络化带来的分布式架构的优势.</p>
+<p>prefix 前缀<br>MTU ( Maximum Transmission Unit) 最大传输单元<br>Sync 同步<br>OSD (on screen display) 在屏显示<br>overlay 覆盖物<br>preferred 首选的</p>
+<p>snopshot 拍快照<br>saturation 饱和度<br>brightness 亮度<br>sharpness 锐度<br>rotation 旋转<br>noise reduction 减噪<br>shutter 遮光器, 百叶窗, 快门<br>compensation 补偿, 修正<br>meter 计量, 测量<br>illumination 照明<br>defog 去雾<br>intensity 强度, 强烈<br>infrared 红外线(的)<br>watermark 水印</p>
+<p>监控的进化史:<br>模拟监控 —&gt; 数字监控 —&gt; 网络监控 —&gt; IP智能监控</p>
+<p>数字监控的问题:</p>
+<ul>
+<li>系统扩容升级困难</li>
+<li>异构系统结构复杂, 工程实施复杂, 难以有效管理</li>
+<li>海量媒体转发和存储存在性瓶颈, 可靠性低</li>
+<li>需求大量DVR, 存储空间无法统一管理, 检索效率低</li>
+<li>标准化差, 难以与行业应用集成, 业务升级复杂</li>
+<li>缺乏全系统自动定位, 维护复杂</li>
+</ul>
+<p>视音频流的传输:<br>视音频 –RTP封装–&gt; RTP数据 –UDP封装–&gt; UDP数据 –IP封装–&gt; IP数据</p>
+<p>IPC核心技术:</p>
+<ul>
+<li>软件:<ul>
+<li>视频编码压缩算法</li>
+<li>视频分析算法</li>
+<li>应用软件</li>
+</ul>
+</li>
+<li>硬件:<ul>
+<li>光学器件: CCD, CMOS</li>
+<li>感光成像器件</li>
+<li>IC芯片</li>
+<li>电路板</li>
+</ul>
+</li>
+</ul>
+<p>视频编码算法: MJPEG, MPEG-4,<br>主流算法: H.264和H.265:</p>
+<ul>
+<li>良好的图形质量</li>
+<li>编码效率高(码流小)</li>
+<li>网络适应能力强</li>
+</ul>
+<p>编码压缩芯片: IPC设备的核心: 视频的编码压缩 —对象—&gt; 编码芯片<br>早期: ASIC芯片, DSP芯片<br>目前: SOC单片芯片</p>
+<p>视频分析技术:<br>对视频内容自动分析提取, 过滤无用视频信息;<br>自动触发事件改编分辨率和帧率;<br>节省网络资源&#x2F;存储资源;</p>
+<p>早期视频分析技术是放在后端, 对服务器占用大,压力大, 不利于大规模&#x2F;分布式部署;<br>目前将视频分析技术放在IPC中(也就是前端), 将视频分析嵌入IPC, 不用将信息传到后端分析, 利用IPC的芯片进行视频分析算法, 实现分布式智能监控, 可以降低成本, 减小网络带宽开销, 不用人盯着监控屏了.</p>
+<p>功能: 人数统计, 人脸识别, 车辆逆行, 入侵探测, 丢包检测</p>
+<p>IPC的亮点功能:</p>
+<ul>
+<li>3&#x2F;4G功能: 网络的带宽优势 —&gt; 无线视频监控</li>
+<li>PoE (Power over Ethernet): 通过以太网为网络设备提供电力的技术(在不降低网络数据通信性能的基础上)</li>
+<li>本地缓存: 减少对网络的依赖性, 临时存储应对网络故障不能实时传输</li>
+<li>DDNS支持: 捕获用户动态IP, 与其域名对应</li>
+<li>IPC通信安全: 采用数字化网络架构<ul>
+<li>IP过滤</li>
+<li>用户名和密码</li>
+<li>数据加密</li>
+</ul>
+</li>
+<li>报警改变帧率技术</li>
+<li>IPC的多码流技术: 同一视频资源, 不同帧率&#x2F;分辨率&#x2F;图像质量的码流(采用不同的编码压缩方式)</li>
+<li>视频质量控制QoS: 优化网络带宽应用</li>
+<li>视频移动探测</li>
+</ul>
+<p>IPC &#x3D; 图像传感器 + DSP + 编码板<br>视频的采集.处理. 编码压缩和传输<br>视频采集, 信号处理, 编码压缩, 智能分析, 缓冲存储, 网络传输</p>
+<p>帧: 1秒内传输的图片的张数&#x2F; 图形处理器每秒能刷新几次. fps: Frame Per Second.</p>
+<p>NVR网络硬盘录像机: 通过网络接收IPC设备传输的数字视频码流, 并进行存储管理压缩编码, 实现网络化带来的分布式架构的优势.</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/notes/" rel="tag"># notes</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2019/03/21/61141/" rel="prev" title="python多进程，多线程，协程">
+                  <i class="fa fa-angle-left"></i> python多进程，多线程，协程
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2019/05/12/79593b45/" rel="next" title="从杯子测试用例的设计中学习">
+                  从杯子测试用例的设计中学习 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

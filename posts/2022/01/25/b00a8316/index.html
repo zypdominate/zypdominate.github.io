@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zypdominate.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="阅读整理自《极客时间》的课程《MySQL 必知必会》- 朱晓峰">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL安装和图形化工具Workbench">
+<meta property="og:url" content="https://zypdominate.github.io/posts/2022/01/25/b00a8316/index.html">
+<meta property="og:site_name" content="Magnolia&#39;s Blog">
+<meta property="og:description" content="阅读整理自《极客时间》的课程《MySQL 必知必会》- 朱晓峰">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8d360eff72cc3d4a8ba247d77412b470.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4fdcb5eaf06ad4b4529249ba4dba5311.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0d6535f1a84ff57be2834fd7594a1061.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f298f680ee84226274958d716375a309.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2194511090b30d5d874c42c93830a16a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/802a07a9dde5546abc0a217f7d1202d7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b259f0555e4d70909059bc0747413ba2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0f79073bdadbdf613b500a4268cfb254.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0f7c76cae43df402386bf62cc05680b3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c03309267686e4cb8d1eff50068b59eb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f4e7d2b4e21957a2596c5c25835f4bd3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b9c65e5754b85554d079bbb55fc1a69a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ee13bca6b26e2d3d57e15b2b70abad66.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d46e0df1790aaae94b2e7ef7b484394e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fbc7c950eaba3d99a69e871f86762579.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/08a57ab2bb60354ff20308b82c2418ea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d5aa395082f793343229c555d60ecb1e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/75769945d8f5618d422e6f04c67deb96.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b89a5ab3000efd16e5de7b546db71a4a.png">
+<meta property="article:published_time" content="2022-01-25T10:50:41.000Z">
+<meta property="article:modified_time" content="2022-01-25T10:50:41.000Z">
+<meta property="article:author" content="Magnolia">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="database">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/8d360eff72cc3d4a8ba247d77412b470.png">
+
+
+<link rel="canonical" href="https://zypdominate.github.io/posts/2022/01/25/b00a8316/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zypdominate.github.io/posts/2022/01/25/b00a8316/","path":"posts/2022/01/25/b00a8316/","title":"MySQL安装和图形化工具Workbench"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MySQL安装和图形化工具Workbench | Magnolia's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"default"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="https://vercount.one/js"></script>
+
+
+
+
+
+<script>
+(function () {
+  try {
+    var key = 'next-theme';
+    var saved = localStorage.getItem(key);
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Magnolia's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Magnolia's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">持续提升</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE"><span class="nav-text">安装与配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1-%E9%80%89%E6%8B%A9%E5%AE%89%E8%A3%85%E7%B1%BB%E5%9E%8B"><span class="nav-text">1.选择安装类型</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-%E5%AE%89%E8%A3%85%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8F%8A%E7%9B%B8%E5%85%B3%E7%BB%84%E4%BB%B6"><span class="nav-text">2.安装服务器及相关组件</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3-%E9%85%8D%E7%BD%AE%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-text">3.配置服务器</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4-%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81"><span class="nav-text">4.身份验证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#5-%E8%AE%BE%E7%BD%AE%E5%AF%86%E7%A0%81%E5%92%8C%E7%94%A8%E6%88%B7%E6%9D%83%E9%99%90"><span class="nav-text">5.设置密码和用户权限</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6-%E9%85%8D%E7%BD%AE-Windows-%E6%9C%8D%E5%8A%A1"><span class="nav-text">6.配置 Windows 服务</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%BE%E5%BD%A2%E5%8C%96%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7-Workbench"><span class="nav-text">图形化管理工具 Workbench</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E6%95%B0%E6%8D%AE%E8%A1%A8"><span class="nav-text">创建数据表</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%BD%95%E5%85%A5-Excel-%E6%95%B0%E6%8D%AE"><span class="nav-text">录入 Excel 数据</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%BC%96%E7%A0%81%E8%BD%AC%E6%8D%A2"><span class="nav-text">编码转换</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%85%A5"><span class="nav-text">数据导入</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2"><span class="nav-text">数据查询</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Magnolia"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Magnolia</p>
+  <div class="site-description" itemprop="description">Python/测试开发</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">206</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">60</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://blog.csdn.net/qq_31362767?type=blog" title="CSDN → https:&#x2F;&#x2F;blog.csdn.net&#x2F;qq_31362767?type&#x3D;blog" rel="noopener me" target="_blank"><i class="fab fa-csdn fa-fw"></i>CSDN</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://gitee.com/zypdominate" title="Gitee → https:&#x2F;&#x2F;gitee.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-gitee fa-fw"></i>Gitee</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/zypdominate" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zypdominate" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zypdominate@gmail.com" title="E-Mail → mailto:zypdominate@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2025/06/14/f0c172ab/" rel="bookmark">
+        <time class="popular-posts-time">2025-06-14</time>
+        <br>
+      Flask 埋点测试系统操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/02/27/225c17c6/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-27</time>
+        <br>
+      MySQL必知必会01：一个完整的存储过程
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2023/06/10/5abca77a/" rel="bookmark">
+        <time class="popular-posts-time">2023-06-10</time>
+        <br>
+      使用 Pycharm 远程调试代码
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2018/08/18/8674/" rel="bookmark">
+        <time class="popular-posts-time">2018-08-18</time>
+        <br>
+      本地远程连接云服务器的Mysql
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2022/03/19/f0650d90/" rel="bookmark">
+        <time class="popular-posts-time">2022-03-19</time>
+        <br>
+      MySQL必知必会08：聚合函数-分组统计
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://zypdominate.github.io/posts/2022/01/25/b00a8316/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Magnolia">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Magnolia's Blog">
+      <meta itemprop="description" content="Python/测试开发">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MySQL安装和图形化工具Workbench | Magnolia's Blog">
+      <meta itemprop="description" content="阅读整理自《极客时间》的课程《MySQL 必知必会》- 朱晓峰">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MySQL安装和图形化工具Workbench
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2022-01-25 18:50:41" itemprop="dateCreated datePublished" datetime="2022-01-25T18:50:41+08:00">2022-01-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/MySQL/" itemprop="url" rel="index"><span itemprop="name">MySQL</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">阅读整理自《极客时间》的课程《MySQL 必知必会》- 朱晓峰</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>阅读整理自<a target="_blank" rel="noopener" href="http://gk.link/a/116mI">《MySQL 必知必会》- 朱晓峰</a>，详细内容请登录 <a target="_blank" rel="noopener" href="http://gk.link/a/116mI">极客时间</a> 官网购买专栏。</p>
+<h3 id="安装与配置"><a href="#安装与配置" class="headerlink" title="安装与配置"></a>安装与配置</h3><p>下载 MySQL 的安装包：<a target="_blank" rel="noopener" href="https://dev.mysql.com/">https://dev.mysql.com</a>，</p>
+<p>进入 MySQL 的开发者专区进行下载：<a target="_blank" rel="noopener" href="https://dev.mysql.com/downloads/mysql/8.0.html">https://dev.mysql.com/downloads/mysql/8.0.html</a>，</p>
+<p>这边选择的是在 Windows 平台下载安装：<a target="_blank" rel="noopener" href="https://dev.mysql.com/downloads/windows/installer/8.0.html">https://dev.mysql.com/downloads/windows/installer/8.0.html</a>。</p>
+<p>安装步骤</p>
+<h4 id="1-选择安装类型"><a href="#1-选择安装类型" class="headerlink" title="1.选择安装类型"></a>1.选择安装类型</h4><p>选择默认的类型<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/8d360eff72cc3d4a8ba247d77412b470.png" alt="请添加图片描述"></p>
+<h4 id="2-安装服务器及相关组件"><a href="#2-安装服务器及相关组件" class="headerlink" title="2.安装服务器及相关组件"></a>2.安装服务器及相关组件</h4><p>检查环境，安装依赖<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/4fdcb5eaf06ad4b4529249ba4dba5311.png" alt="请添加图片描述"><img data-src="https://i-blog.csdnimg.cn/blog_migrate/0d6535f1a84ff57be2834fd7594a1061.png" alt="请添加图片描述"><br> 安装组件<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/f298f680ee84226274958d716375a309.png" alt="请添加图片描述"></p>
+<p>关键组件：</p>
+<ul>
+<li>MySQL Server：是 MySQL 数据库服务器，这是 MySQL 的核心组件</li>
+<li>MySQL Workbench：是一个管理 MySQL 的图形工具</li>
+<li>MySQL Shell：是一个命令行工具，除了支持 SQL 语句，它还支持 JavaScript 和 Python 脚本，并且支持调用 MySQL API 接口</li>
+<li>MySQL Router：是一个轻量级的插件，可以在应用和数据库服务器之间，起到路由和负载均衡的作用。听起来有点复杂，我们来想象一个场景：假设你有多个 MySQL 数据库服务器，而前端的应用同时产生了很多数据库访问请求，这时，MySQL Router 就可以对这些请求进行调度，把访问均衡地分配给每个数据库服务器，而不是集中在一个或几个数据库服务器上</li>
+<li>Connector&#x2F;ODBC：是 MySQL 数据库的 ODBC 驱动程序。ODBC 是微软的一套数据库连接标准，微软的产品（比如 Excel）就可以通过 ODBC 驱动与 MySQL 数据库连接</li>
+</ul>
+<h4 id="3-配置服务器"><a href="#3-配置服务器" class="headerlink" title="3.配置服务器"></a>3.配置服务器</h4><p>主要有 2 个部分需要配置，分别是<strong>服务器类别</strong>和<strong>服务器连接</strong>。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/2194511090b30d5d874c42c93830a16a.png" alt="请添加图片描述"></p>
+<p>先说服务器类别配置。有 3 个选项，分别是开发计算机（Development Computer）、服务器计算机（Sever Computer）和专属计算机（Dedicated Computer）。它们的区别在于，MySQL 数据库服务器会占用多大的内存。</p>
+<ul>
+<li>如果选择开发计算机，MySQL 数据库服务会占用所需最小的内存，以便其他应用可以正常运行</li>
+<li>服务器计算机是假设在这台计算机上有多个 MySQL 数据库服务器实例在运行，因此会占用中等程度的内存</li>
+<li>专属计算机则会占用计算机的全部内存资源</li>
+</ul>
+<p>这里我选择配置成”开发计算机”，因为安装 MySQL 是为了学习它，因此，只需要 MySQL 占有运行所必需的最小资源就可以了。如果要把它作为项目中的数据库服务器使用，就应该配置成服务器计算机或者专属计算机。</p>
+<p>MySQL 数据库的连接方式配置。有 3 个选项：网络通讯协议（TCP&#x2F;IP）、命名管道（Named Pipe）和共享内存（Shared Memory）。命名管道和共享内存的优势是速度很快，但是，它们都有一个局限，那就是只能从本机访问 MySQL 数据库服务器。所以，这里选择默认的网络通讯协议方式，这样 MySQL 数据库服务就可以通过网络进行访问了。</p>
+<p>MySQL 默认的 TCP&#x2F;IP 协议访问端口是 3306，后面的 X 协议端口默认是 33060，这里我们都不做修改。MySQL 的 X 插件会用到 X 协议，主要是用来实现类似 MongoDB 的文件存储服务。高级配置（Show Advanced）和日志配置（Logging Options），这里不用勾选，系统会按照默认值进行配置。</p>
+<h4 id="4-身份验证"><a href="#4-身份验证" class="headerlink" title="4.身份验证"></a>4.身份验证</h4><p>关于 MySQL 的身份验证的方式，选择系统推荐的基于 SHA256 的新加密算法 caching_sha2_password。因为跟老版本的加密算法相比，新的加密算法具有相同的密码也不会生成相同的加密结果的特点，因此更加安全。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/802a07a9dde5546abc0a217f7d1202d7.png" alt="请添加图片描述"></p>
+<h4 id="5-设置密码和用户权限"><a href="#5-设置密码和用户权限" class="headerlink" title="5.设置密码和用户权限"></a>5.设置密码和用户权限</h4><p>设置 Root 用户的密码。Root 是 MySQL 的超级用户，拥有 MySQL 数据库访问的最高权限。这个密码很重要，一定要牢记。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/b259f0555e4d70909059bc0747413ba2.png" alt="请添加图片描述"></p>
+<h4 id="6-配置-Windows-服务"><a href="#6-配置-Windows-服务" class="headerlink" title="6.配置 Windows 服务"></a>6.配置 Windows 服务</h4><p>最后，要把 MySQL 服务器配置成 Windows 服务。Windows 服务的好处在于，可以让 MySQL 数据库服务器一直在 Windows 环境中运行。而且，我们可以让 MySQL 数据库服务器随着 Windows 系统的启动而自动启动。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/0f79073bdadbdf613b500a4268cfb254.png" alt="请添加图片描述"><br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/0f7c76cae43df402386bf62cc05680b3.png" alt="请添加图片描述"><br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/c03309267686e4cb8d1eff50068b59eb.png" alt="请添加图片描述"><br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/f4e7d2b4e21957a2596c5c25835f4bd3.png" alt="请添加图片描述"></p>
+<hr>
+<h3 id="图形化管理工具-Workbench"><a href="#图形化管理工具-Workbench" class="headerlink" title="图形化管理工具 Workbench"></a>图形化管理工具 Workbench</h3><p>MySQL 自带的图形化管理工具 Workbench。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/b9c65e5754b85554d079bbb55fc1a69a.png" alt="请添加图片描述"><br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/ee13bca6b26e2d3d57e15b2b70abad66.png" alt="请添加图片描述"><br> 这是一个图形化的界面：</p>
+<ul>
+<li>上方是菜单。左上方是导航栏，这里可以看到 MySQL 数据库服务器里面的数据库，包括数据表、视图、存储过程和函数；左下方是信息栏，可以显示上方选中的数据库、数据表等对象的信息</li>
+<li>中间上方是工作区，你可以在这里写 SQL 语句，点击上方菜单栏左边的第三个运行按钮，就可以执行工作区的 SQL 语句了</li>
+<li>中间下方是输出区，用来显示 SQL 语句的运行情况，包括什么时间开始运行的、运行的内容、运行的输出，以及所花费的时长等信息</li>
+</ul>
+<p>简单的测试：用 Workbench 实际创建一个数据库，并且导入一个 Excel 数据文件，来生成一个数据表。</p>
+<hr>
+<p><strong>数据表是存储数据的载体，有了数据表以后，就能对数据进行操作了。</strong></p>
+<h4 id="创建数据表"><a href="#创建数据表" class="headerlink" title="创建数据表"></a>创建数据表</h4><h5 id="录入-Excel-数据"><a href="#录入-Excel-数据" class="headerlink" title="录入 Excel 数据"></a>录入 Excel 数据</h5><p>打开 Excel，在工作簿里面录入数据。我们这个工作表包括 3 列，分别是 barcode、goodsname、price，代表商品条码、商品名称和售价。然后，再录入 2 条数据：</p>
+<table>
+<thead>
+<tr>
+<th>barcode</th>
+<th>goodsname</th>
+<th>price</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>book</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>pen</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p>录入完成之后，保存文件，名称是 test，格式采用”CSVUTF-8（逗号分隔）”，得到一个文件 test.csv。</p>
+<h5 id="编码转换"><a href="#编码转换" class="headerlink" title="编码转换"></a>编码转换</h5><p>用记事本打开文件，再用 UTF-8 格式保存一次，这是为了让 Workbench 能够识别文件的编码。</p>
+<p><img data-src="https://i-blog.csdnimg.cn/blog_migrate/d46e0df1790aaae94b2e7ef7b484394e.png" alt="请添加图片描述"></p>
+<h5 id="数据导入"><a href="#数据导入" class="headerlink" title="数据导入"></a>数据导入</h5><ul>
+<li>回到 Workbench，在工作区录入命令：<code>create database demo;</code>，在工作区的上方，有一排按钮，找到闪电标识的运行按钮，点击运行。这时，下方的输出区域的运行结果会提示“OK”，表示运行成功。此时，把光标放到左边的导航区，点击鼠标右键，刷新全部，新创建的数据库“demo”就出现了。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/fbc7c950eaba3d99a69e871f86762579.png" alt="请添加图片描述"></li>
+<li>点击数据库 demo 左边的向右箭头，就可以看到数据库下面的数据表、视图、存储过程和函数。当然，现在都是空的。光标选中数据表，鼠标右键，选择“Table Data Import Wizard”，这时会弹出数据文件选择界面。选中刚才准备的 test.csv 文件，点击下一步，Workbench 会提示导入目标数据表，我们现在什么表也没有，所以要选择创建新表“test”。点击下一步，Workbench 会提示配置表的字段，其实它已经按照数据的类别帮我们配置好了。<img data-src="https://i-blog.csdnimg.cn/blog_migrate/08a57ab2bb60354ff20308b82c2418ea.png" alt="请添加图片描述"></li>
+<li>再次点击下一步，点击运行，完成数据表导入。光标放到左边的导航区，选中我们刚刚创建的数据库“demo”中的数据表，鼠标右键，点击刷新全部，刚刚导入的数据表“test”就显示出来了。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/d5aa395082f793343229c555d60ecb1e.png" alt="请添加图片描述"></li>
+</ul>
+<hr>
+<h4 id="数据查询"><a href="#数据查询" class="headerlink" title="数据查询"></a>数据查询</h4><p>在工作区，录入<code>SELECT * FROM demo.test;</code>（这里的 demo 是数据库名称，test 是数据表名称，* 表示全部字段）。</p>
+<p>用鼠标选中这行查询命令，点击运行。工作区的下半部分，会显示查询的结果。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/75769945d8f5618d422e6f04c67deb96.png" alt="请添加图片描述"></p>
+<p>再尝试插入一条语句：<code>INSERT INTO demo.test VALUES (&#39;0003&#39;,&#39;rubber&#39;,1);</code>鼠标选中这条语句，点击运行，输出区提示“OK”，运行成功了。现在回过头来选中上面那条查询语句 <code>SELECT * FROM demo.test;</code> ，点击运行，刚才我们插入的那条记录也查询出来了。<br> <img data-src="https://i-blog.csdnimg.cn/blog_migrate/b89a5ab3000efd16e5de7b546db71a4a.png" alt="请添加图片描述"></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><script src="https://giscus.app/client.js"
+        data-repo="zypdominate/zypdominate.github.io"
+        data-repo-id="R_kgDOM5cC4w"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOM5cC484C0EW3"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+          <div class="post-tags">
+              <a href="/tags/tips/" rel="tag"># tips</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2021/12/25/ffa5cbd1/" rel="prev" title="工作法：综合运用">
+                  <i class="fa fa-angle-left"></i> 工作法：综合运用
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/2022/02/27/225c17c6/" rel="next" title="MySQL必知必会01：一个完整的存储过程">
+                  MySQL必知必会01：一个完整的存储过程 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Magnolia</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">1.2m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">32:46</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换白天/黑夜阅读模式" title="切换阅读模式">
+  <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">☾</span>
+  <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">☀</span>
+</button>
+<script>
+(function () {
+  var KEY = 'next-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncGiscus(theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('data-theme', theme);
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    btn.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 无手动偏好时跟随系统变化
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
