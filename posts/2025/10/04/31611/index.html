@@ -238,6 +238,13 @@
   </div>
   <ul class="popular-posts">
     <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2026/01/14/75e8d592/" rel="bookmark">
+        <time class="popular-posts-time">2026-01-14</time>
+        <br>
+      MySQL 数据备份流程化
+      </a>
+    </li>
+    <li class="popular-posts-item">
       <a class="popular-posts-link" href="/posts/2022/05/26/3f5cf514/" rel="bookmark">
         <time class="popular-posts-time">2022-05-26</time>
         <br>
@@ -249,13 +256,6 @@
         <time class="popular-posts-time">2025-10-19</time>
         <br>
       systemd 管理 Flask 服务实践
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/posts/2026/01/14/75e8d592/" rel="bookmark">
-        <time class="popular-posts-time">2026-01-14</time>
-        <br>
-      MySQL 数据备份流程化
       </a>
     </li>
     <li class="popular-posts-item">
@@ -352,14 +352,14 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>12k</span>
+      <span>13k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>20 分钟</span>
+      <span>21 分钟</span>
     </span>
 </div>
 
@@ -382,8 +382,8 @@
 <li>开机自启（<code>WantedBy=multi-user.target</code>）</li>
 <li>自动重启崩溃的服务（<code>Restart=always</code>）</li>
 <li>日志集成：通过 journalctl 统一查看日志</li>
-<li>依赖控制（<code>After=</code>、<code>Requires=</code>）：可以定义服务启动顺序</li>
-<li>资源限制: 可以限制 CPU、内存等资源</li>
+<li>依赖控制（<code>After=</code>、<code>Requires=</code>、<code>Wants=</code>）：定义启动顺序与依赖关系。<code>Requires=</code> 是强依赖，依赖服务被停止或重启时会连带停止本服务；<code>Wants=</code> 是弱依赖，依赖服务异常或重启不影响本服务</li>
+<li>资源限制：可以限制 CPU、内存等资源（如用 <code>Nice=</code>、<code>IOSchedulingClass=</code> 调整调度优先级，详见 Timer 章节）</li>
 </ul>
 <h2 id="常用实践"><a href="#常用实践" class="headerlink" title="常用实践"></a>常用实践</h2><h3 id="查看服务日志"><a href="#查看服务日志" class="headerlink" title="查看服务日志"></a>查看服务日志</h3><p><code>systemctl status</code> 为了控制输出长度，可能会截断日志行。排查问题时，可以用 <code>journalctl</code> 按服务名查询完整日志：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看指定时间段内的完整日志；-l 显示完整行，--no-pager 直接输出到终端</span></span><br><span class="line">journalctl -u mysql-backup.service --since <span class="string">&quot;2026-11-19 00:50&quot;</span> --<span class="keyword">until</span> <span class="string">&quot;2026-11-19 01:10&quot;</span> --no-pager -l</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看该服务最近 200 条历史日志</span></span><br><span class="line">journalctl -u mysql-backup.service --no-pager -l | <span class="built_in">tail</span> -200</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实时跟踪服务日志</span></span><br><span class="line">journalctl -u mysql-backup.service -f</span><br></pre></td></tr></table></figure>
@@ -440,7 +440,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">sudo</span> vi cleanup-tmp.service</span><br><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">cat</span> cleanup-tmp.service</span><br><span class="line">[Unit]</span><br><span class="line">Description=清理临时文件</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line">Type=oneshot</span><br><span class="line">ExecStart=/home/magnolia/tools/systemd_tasks/cleanup-tmp.sh</span><br></pre></td></tr></table></figure>
 
 <p>step3：创建 Timer 文件（定义什么时候执行）</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">sudo</span> vi cleanup-tmp.timer</span><br><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">cat</span> cleanup-tmp.timer</span><br><span class="line">[Unit]</span><br><span class="line">Description=每天凌晨2点清理临时文件</span><br><span class="line"></span><br><span class="line">[Timer]</span><br><span class="line">OnCalendar=*-*-* 02:00:00</span><br><span class="line">Persistent=<span class="literal">true</span>  <span class="comment"># 如果错过了执行时间（比如关机了），开机后会立即执行一次</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=timers.target</span><br><span class="line"></span><br><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">ls</span> -l</span><br><span class="line">total 12</span><br><span class="line">-rw-r--r-- 1 root root 103 Oct  8 10:37 cleanup-tmp.service</span><br><span class="line">-rwxr-xr-x 1 root root 166 Oct  8 10:31 cleanup-tmp.sh</span><br><span class="line">-rw-r--r-- 1 root root 139 Oct  8 10:40 cleanup-tmp.timer</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">sudo</span> vi cleanup-tmp.timer</span><br><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">cat</span> cleanup-tmp.timer</span><br><span class="line">[Unit]</span><br><span class="line">Description=每天凌晨2点清理临时文件</span><br><span class="line"></span><br><span class="line">[Timer]</span><br><span class="line">OnCalendar=*-*-* 02:00:00</span><br><span class="line"><span class="comment"># 如果错过了执行时间（比如关机了），开机后会立即执行一次</span></span><br><span class="line"><span class="comment"># 注意：systemd 不支持行内注释，注释必须单独成行，否则会被当成值的一部分导致解析失败</span></span><br><span class="line">Persistent=<span class="literal">true</span></span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=timers.target</span><br><span class="line"></span><br><span class="line">(base) magnolia@Magnolia:~/tools/systemd_tasks$ <span class="built_in">ls</span> -l</span><br><span class="line">total 12</span><br><span class="line">-rw-r--r-- 1 root root 103 Oct  8 10:37 cleanup-tmp.service</span><br><span class="line">-rwxr-xr-x 1 root root 166 Oct  8 10:31 cleanup-tmp.sh</span><br><span class="line">-rw-r--r-- 1 root root 139 Oct  8 10:40 cleanup-tmp.timer</span><br></pre></td></tr></table></figure>
 
 <p>step4：软连接到 <code>/etc/systemd/system/</code></p>
 <p>在用户目录集中管理自定义配置，便于维护，systemd 通过软连接获取</p>
@@ -449,10 +449,23 @@
 <p>step5：启用和管理 Timer</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ <span class="built_in">sudo</span> systemctl daemon-reload</span><br><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ <span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> cleanup-tmp.timer</span><br><span class="line">Created symlink /etc/systemd/system/timers.target.wants/cleanup-tmp.timer → /home/magnolia/tools/systemd_tasks/cleanup-tmp.timer.</span><br><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ <span class="built_in">sudo</span> systemctl start cleanup-tmp.timer</span><br><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ <span class="built_in">sudo</span> systemctl status cleanup-tmp.timer</span><br><span class="line">● cleanup-tmp.timer - 每天凌晨2点清理临时文件</span><br><span class="line">     Loaded: loaded (/etc/systemd/system/cleanup-tmp.timer; enabled; preset: enabled)</span><br><span class="line">     Active: active (waiting) since Wed 2025-10-08 10:57:27 CST; 4s ago</span><br><span class="line">    Trigger: Thu 2025-10-09 02:00:00 CST; 15h left</span><br><span class="line">   Triggers: ● cleanup-tmp.service</span><br><span class="line"></span><br><span class="line">Oct 08 10:57:27 Magnolia systemd[1]: Started cleanup-tmp.timer - 每天凌晨2点清理临时文件.</span><br><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ systemctl list-timers</span><br><span class="line">NEXT                            LEFT LAST                              PASSED UNIT                         ACTIVATES</span><br><span class="line">Wed 2025-10-08 15:26:32 CST 4h 28min Wed 2025-10-08 02:40:01 CST 1h 12min ago motd-news.timer              motd-news.service</span><br><span class="line">Wed 2025-10-08 16:23:34 CST 5h 25min Fri 2025-10-03 10:54:44 CST      18h ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service</span><br><span class="line">Thu 2025-10-09 00:00:00 CST      13h Wed 2025-10-08 00:00:07 CST 1h 19min ago dpkg-db-backup.timer         dpkg-db-backup.service</span><br><span class="line">Thu 2025-10-09 00:00:00 CST      13h Wed 2025-10-08 00:00:07 CST 1h 19min ago logrotate.timer              logrotate.service</span><br><span class="line">Thu 2025-10-09 01:59:50 CST      15h Wed 2025-10-08 08:38:33 CST 1h 11min ago apt-daily.timer              apt-daily.service</span><br><span class="line">Thu 2025-10-09 02:00:00 CST      15h -                                      - cleanup-tmp.timer            cleanup-tmp.service</span><br><span class="line">Thu 2025-10-09 06:47:26 CST      19h Wed 2025-10-08 07:07:45 CST 1h 11min ago apt-daily-upgrade.timer      apt-daily-upgrade.service</span><br><span class="line">Thu 2025-10-09 07:51:38 CST      20h Wed 2025-10-08 02:38:48 CST 1h 13min ago man-db.timer                 man-db.service</span><br><span class="line">Sun 2025-10-12 03:10:17 CST   3 days Sun 2025-10-05 03:25:10 CST      11h ago e2scrub_all.timer            e2scrub_all.service</span><br><span class="line"></span><br><span class="line">9 timers listed.</span><br><span class="line">Pass --all to see loaded but inactive timers, too.</span><br><span class="line">(base) magnolia@Magnolia:/etc/systemd/system$ <span class="built_in">sudo</span> journalctl -u cleanup-tmp.timer -f</span><br><span class="line">Oct 08 10:57:27 Magnolia systemd[1]: Started cleanup-tmp.timer - 每天凌晨2点清理临时文件.</span><br></pre></td></tr></table></figure>
 
+<p><strong>几个容易踩的点：</strong></p>
+<ul>
+<li><code>Persistent=true</code> 已经负责“错过则补跑”，**不要再叠加 <code>OnBootSec=</code>**。两者同时存在时，每次开机都会额外触发一次，与是否错过无关，可能导致重复执行；而且开机时依赖服务（如数据库）未必就绪。</li>
+<li><code>[Install]</code> 只写在 <code>.timer</code> 里，<code>.service</code> 不需要。启用时只 <code>enable</code> timer 即可，不要 <code>enable</code> service，否则开机时 service 会被额外拉起一次。</li>
+<li><code>RandomizedDelaySec=</code> 可以加一个随机延迟（如 <code>300</code> 秒），单机单任务场景下作用不大但也无害；多台机器向同一存储写数据时才更能体现价值。</li>
+<li>配置改完后先用 <code>systemd-analyze verify</code> 做语法检查，再手动 <code>start</code> 一次 service 看日志，比等到触发时间才发现异常更稳妥：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">systemd-analyze verify /etc/systemd/system/cleanup-tmp.&#123;service,timer&#125;</span><br><span class="line"><span class="built_in">sudo</span> systemctl daemon-reload</span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> --now cleanup-tmp.timer</span><br><span class="line">systemctl list-timers cleanup-tmp.timer</span><br><span class="line"><span class="comment"># 手动立即执行一次，验证脚本本身是否正常</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl start cleanup-tmp.service &amp;&amp; journalctl -u cleanup-tmp -n 50 --no-pager -l</span><br></pre></td></tr></table></figure>
 
+<p><strong>关于降低定时任务对业务的影响（<code>Nice=</code> &#x2F; <code>IOSchedulingClass=</code>）：</strong></p>
+<p>在 <code>[Service]</code> 段可以加下面两项，对该服务启动的所有子进程生效：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[Service]</span></span><br><span class="line"><span class="attr">Nice</span>=<span class="number">10</span></span><br><span class="line"><span class="attr">IOSchedulingClass</span>=idle</span><br></pre></td></tr></table></figure>
 
-
-
+<ul>
+<li><code>Nice=10</code>：设置 CPU 调度优先级，范围 -20 到 19，默认 0，数值越大优先级越低。只在 CPU 争抢时才起作用，对脚本里的 <code>gzip</code>&#x2F;<code>zstd</code> 压缩这类吃 CPU 的步骤效果明显。</li>
+<li><code>IOSchedulingClass=idle</code>：等同于 <code>ionice -c3</code>，只有在其他进程一段时间内没有 IO 请求时才分配磁盘带宽，备份&#x2F;清理只用“剩余”的 IO，不和业务抢。</li>
+</ul>
 
     </div>
 
@@ -529,7 +542,7 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">32:46</span>
+    <span title="站点阅读时长">32:49</span>
   </span>
 </div>
 <div class="busuanzi-count">
