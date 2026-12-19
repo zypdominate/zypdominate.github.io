@@ -6,7 +6,7 @@
   <link href="https://zypdominate.github.io/atom.xml" rel="self"/>
   
   <link href="https://zypdominate.github.io/"/>
-  <updated>2026-11-22T10:00:00.000Z</updated>
+  <updated>2026-12-19T03:51:30.000Z</updated>
   <id>https://zypdominate.github.io/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>AI 不是护城河，持续迭代才是</title>
+    <link href="https://zypdominate.github.io/posts/2026/12/19/641abd4c/"/>
+    <id>https://zypdominate.github.io/posts/2026/12/19/641abd4c/</id>
+    <published>2026-12-19T03:51:30.000Z</published>
+    <updated>2026-12-19T03:51:30.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>自从有了大语言模型（也就是大家常说的 AI），只要讨论关于 AI 和人的发展，就离不开一些通俗浅显的论调。我一直对这些持有不同的看法：当前的 AI 只是一种工具，人用工具可以在一定程度上省时省力。</p><p>AI 无法替代人，更无法替代产品。我理解的产品，应该是很多人使用、被人认可的，肯定不是自己随手搭建的泥巴房子、积木玩具，也不是没法给别人使用的东西。</p><p>产品是需要迭代的，是需要人维护的。试想如果有人做了一款产品，非常厉害、一开始用的人很多，但如果后期不维护、用户反馈也没人处理，那么用户绝对会流失。</p><p>而且会有很多人变着法的抄袭，后来者大概率还能做的更好，在开源时代，即使没有 AI 都已经是这样了。</p><p>一个人能做成的，别人也可以，而且对方可能更卷，你做不了的、没时间做的、自以为有独特理解和审美，不愿意听用户反馈的、不愿意优化的，有人愿意，不差钱的公司也愿意，结果可想而知，这世界就是这样。</p><p>想起来之前火起来的“一人公司”，一人公司一开始可以做，但是做着做着就容易卷起来。这世界没有什么是某个人能做、其他人不能做的事情，一旦一人公司可以赚钱，那么直接抄袭，另一个人直接搞一套相同的配置，恶性竞争可能把利润降低到宁愿躺平也不愿意继续做。</p><p>AI 难构成护城河。传统生产要素（人、地）的本质是<strong>排他性</strong>——一个人被雇佣、一块地被占用，别人就无法使用；而 AI 作为工具的本质是<strong>非排他性与可复用性</strong>，它可以近乎零边际成本地同时服务于每一个人和每一家公司，它像水电一样随取随用的基础设施。</p><p>因此，不管有没有 AI，要做成一个产品，绝对是要投入大量的人和钱，市场最终会筛选出少数真正的竞争者，最后看谁更懂得如何把 AI 用在自己的独特场景、私有数据、审美判断和对未来的预判上。</p><hr><p>世界上有价值的商品一般都具有稀缺性，物以稀为贵。如果人人都能用 AI 即刻生成软件，那么这种软件就会贬值。事实上，AI 生成的东西，如果要面向用户，要考虑的东西实在是太多了，根本无法在短时间内面对这瞬息万变的世界。</p><p>有些需求其实是伪需求，是人刻意创造的。在电影《华尔街之狼》（<em>The Wolf of Wall Street</em>）中，“<strong>把这支笔卖给我</strong>”（Sell me this pen）是全片最经典的桥段之一。布拉德对乔丹说：“帮个忙，把你的名字写在那张餐巾纸上”，这就是制造需求（你现在必须得有一支笔）。</p><p>当前很多 AI 厂商、公司也是在创造需求，在微信朋友圈看到一条广告：“用Seedance 2.5，小白也能生成高质量AI视频！”回想一下，大部分人平时连拍照、录视频都没需求的人，他应该不会无缘无故想要用 AI 来生成高质量视频。生成了做什么呢，能带来什么收益回报嘛，能在朋友圈、网络上收获一堆点赞嘛？如果手脚麻利点，后者也许能实现，得赶在很多人生成雷同视频之前做，不然全是一堆大同小异、毫无独特审美的垃圾，刷多了都想立马划走。</p><hr><p>结合自己的工作说说，做的项目需要对接其他部门的用户，虽然有AI，但是依然要很多时间排查定位问题，特别是与其他部门平台业务相互耦合的方面。最需要谨慎的是，一旦修改某块代码、新增某个功能，就要考虑是否会影响其他模块业务，这需要我自己去考虑，AI无法了解全局，AI 只知道看代码无法知道具体会产生什么影响。</p><p>如果像某些人说的完全靠 AI 修改和 review，出了问题，很多人同时找过来，紧张刺激程度可以想象，一堆人都等着你解决问题，业务流程全部卡在自己这，多次尝试还解决不了，这段时间就非常难熬了，更别提有好事者捅到领导那了。</p><p>当前虽然有 AI，但是大家的节奏都加快了，用户对于开发者解决问题的速度和效率都有了要求，以前一个 bug 也许能留出一两天，现在是上午发现问题，就要求你下午能解决，以前一个需求可能要设计开发一个月，现在一周就要结果，工作强度密度变大了。</p><hr><p>流传的一句话“人生是一场马拉松”，一个产品也是，在竞争日益激烈的当下，做起来也变得容易，难的是持续迭代，一直对产品负责、对用户负责，永无止境。</p><p>创造只是入场券，持续负责才是护城河。</p>]]></content>
+    
+    
+    <summary type="html">关于 AI 与产品的一些随想：AI 只是工具，真正稀缺的是持续迭代、对用户负责的能力。</summary>
+    
+    
+    
+    <category term="感悟" scheme="https://zypdominate.github.io/categories/%E6%84%9F%E6%82%9F/"/>
+    
+    
+    <category term="reflection" scheme="https://zypdominate.github.io/tags/reflection/"/>
+    
+    <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
+    
+  </entry>
   
   <entry>
     <title>游泳的第一个100公里</title>
@@ -289,11 +312,11 @@
     
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
     
-    <category term="Jenkins" scheme="https://zypdominate.github.io/tags/Jenkins/"/>
-    
     <category term="systemd" scheme="https://zypdominate.github.io/tags/systemd/"/>
     
     <category term="ops" scheme="https://zypdominate.github.io/tags/ops/"/>
+    
+    <category term="Jenkins" scheme="https://zypdominate.github.io/tags/Jenkins/"/>
     
   </entry>
   
@@ -678,11 +701,11 @@
     
     <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
     
+    <category term="Flask" scheme="https://zypdominate.github.io/tags/Flask/"/>
+    
     <category term="systemd" scheme="https://zypdominate.github.io/tags/systemd/"/>
     
     <category term="ops" scheme="https://zypdominate.github.io/tags/ops/"/>
-    
-    <category term="Flask" scheme="https://zypdominate.github.io/tags/Flask/"/>
     
   </entry>
   
@@ -842,9 +865,9 @@
     
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
-    <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
-    
     <category term="Docker" scheme="https://zypdominate.github.io/tags/Docker/"/>
+    
+    <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
     <category term="Linux" scheme="https://zypdominate.github.io/tags/Linux/"/>
     
@@ -875,9 +898,9 @@
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
-    <category term="diagram" scheme="https://zypdominate.github.io/tags/diagram/"/>
-    
     <category term="AI" scheme="https://zypdominate.github.io/tags/AI/"/>
+    
+    <category term="diagram" scheme="https://zypdominate.github.io/tags/diagram/"/>
     
   </entry>
   
@@ -925,11 +948,11 @@
     <category term="pytest" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/pytest/"/>
     
     
+    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
+    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
     
     <category term="OOP" scheme="https://zypdominate.github.io/tags/OOP/"/>
-    
-    <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
     
   </entry>
   
@@ -1191,17 +1214,17 @@
     <category term="工具" scheme="https://zypdominate.github.io/categories/%E7%94%9F%E4%BA%A7%E5%8A%9B/%E5%B7%A5%E5%85%B7/"/>
     
     
-    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
-    
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
+    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
+    
     <category term="GitLab" scheme="https://zypdominate.github.io/tags/GitLab/"/>
     
-    <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
-    
     <category term="static-site" scheme="https://zypdominate.github.io/tags/static-site/"/>
+    
+    <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
     
   </entry>
   
@@ -1272,9 +1295,9 @@
     
     <category term="tips" scheme="https://zypdominate.github.io/tags/tips/"/>
     
-    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
-    
     <category term="Windows" scheme="https://zypdominate.github.io/tags/Windows/"/>
+    
+    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
     
     <category term="backup" scheme="https://zypdominate.github.io/tags/backup/"/>
     
@@ -1299,9 +1322,9 @@
     <category term="pytest" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/pytest/"/>
     
     
-    <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
-    
     <category term="Python" scheme="https://zypdominate.github.io/tags/Python/"/>
+    
+    <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
     
   </entry>
   
@@ -1395,11 +1418,11 @@
     <category term="工具" scheme="https://zypdominate.github.io/categories/%E7%94%9F%E4%BA%A7%E5%8A%9B/%E5%B7%A5%E5%85%B7/"/>
     
     
+    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
+    
     <category term="productivity" scheme="https://zypdominate.github.io/tags/productivity/"/>
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
-    
-    <category term="web" scheme="https://zypdominate.github.io/tags/web/"/>
     
     <category term="docs" scheme="https://zypdominate.github.io/tags/docs/"/>
     
@@ -1561,9 +1584,9 @@
     
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
     
-    <category term="hexo" scheme="https://zypdominate.github.io/tags/hexo/"/>
-    
     <category term="blogging" scheme="https://zypdominate.github.io/tags/blogging/"/>
+    
+    <category term="hexo" scheme="https://zypdominate.github.io/tags/hexo/"/>
     
   </entry>
   
@@ -1615,9 +1638,9 @@
     
     <category term="automation" scheme="https://zypdominate.github.io/tags/automation/"/>
     
-    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
-    
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
+    
+    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
     
     <category term="iOS" scheme="https://zypdominate.github.io/tags/iOS/"/>
     
@@ -1944,9 +1967,9 @@
     <category term="GitLab" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/GitLab/"/>
     
     
-    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
-    
     <category term="tooling" scheme="https://zypdominate.github.io/tags/tooling/"/>
+    
+    <category term="CI-CD" scheme="https://zypdominate.github.io/tags/CI-CD/"/>
     
   </entry>
   
@@ -2564,29 +2587,6 @@
     <category term="notes" scheme="https://zypdominate.github.io/tags/notes/"/>
     
     <category term="testing" scheme="https://zypdominate.github.io/tags/testing/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>《C++ Primer》(第5版) Chapter04-Expressions</title>
-    <link href="https://zypdominate.github.io/posts/2021/05/03/253e1df0/"/>
-    <id>https://zypdominate.github.io/posts/2021/05/03/253e1df0/</id>
-    <published>2021-05-03T02:28:52.000Z</published>
-    <updated>2021-05-03T02:28:52.000Z</updated>
-    
-    <content type="html"><![CDATA[<h4 id="表达式基础"><a href="#表达式基础" class="headerlink" title="表达式基础"></a>表达式基础</h4><ul><li><p><strong>重载运算符</strong>：当运算符作用在类类型的运算对象时，用户可以自行定义其含义。</p><p>使用重载运算符时，其包括运算对象的类型和返回值的类型，都是由该运算符定义的；<br> 但是运算对象的个数、运算符的优先级和结合律都是无法改变的。</p></li><li><p>左值和右值</p><ul><li>C中原意：左值<strong>可以</strong>在表达式左边，右值不能。</li><li><code>C++</code><ul><li>当一个对象被用作<strong>右值</strong>的时候，用的是对象的<strong>值</strong>（内容）；</li><li>被用做<strong>左值</strong>时，用的是对象的<strong>身份</strong>（在内存中的位置）。</li></ul></li></ul></li><li><p>建议：</p><ul><li>不确定时，最好用括号来强制让表达式的组合关系符合程序逻辑的要求。</li><li>如果改变了某个运算对象的值，在表达式的其他地方不要再使用这个运算对象。</li></ul></li></ul><hr><h4 id="算术运算符"><a href="#算术运算符" class="headerlink" title="算术运算符"></a>算术运算符</h4><p>一元运算符的优先级最高，接下来是乘法和除法，优先级最低的是加法和减法。</p><p>算术表达式有可能产生未定义的结果：</p><ul><li><p>一部分原因是数学性质本身：例如除数是0的情况；</p></li><li><p>另外一部分则源于计算机的特点：例如<strong>溢出</strong>，当计算的结果超出该类型所能表示的范围时就会产生溢出。</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">short svalue = 32767; ++svalue; // -32768</span><br><span class="line">unsigned uivalue = 0; --uivalue;  // 4294967295</span><br><span class="line">unsigned short usvalue = 65535; ++usvalue;  // 0</span><br></pre></td></tr></table></figure></li></ul><hr><h4 id="逻辑和关系运算符"><a href="#逻辑和关系运算符" class="headerlink" title="逻辑和关系运算符"></a>逻辑和关系运算符</h4><p>短路求值：逻辑与运算符、逻辑或运算符都是先求左侧运算对象的值再求右侧运算对象的值，当且仅当左侧运算对象无法确定表达式的结果时才会计算右侧运算对象的值。</p><ul><li>逻辑与运算符，当且仅当左侧运算对象为真时才对右侧运算对象求值</li><li>逻辑或运算符，当且仅当左侧运算对象为假时才对右侧运算对象求值</li></ul><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    vector&lt;string&gt; vs&#123;&quot;zero.&quot;, &quot;two&quot;, &quot;three&quot;, &quot;&quot;, &quot;four&quot;&#125;;</span><br><span class="line">    for (const auto &amp;s:vs) &#123;</span><br><span class="line">        cout &lt;&lt; s;</span><br><span class="line">        if (s.empty() || s[s.size() - 1] == &#x27;.&#x27;) &#123;</span><br><span class="line">            cout &lt;&lt; endl;</span><br><span class="line">        &#125; else &#123;</span><br><span class="line">            cout &lt;&lt; &quot; &quot;;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>表达式<code>i != j &lt; k</code>的含义：<br> 等于<code>i != (j &lt; k)</code>。首先得到<code>j &lt; k</code>的结果为<code>true</code>或<code>false</code>，转换为整数值是<code>1</code>或<code>0</code>，然后判断<code>i</code>不等于<code>1</code>或<code>0</code> ，最终的结果为<code>bool</code>值。</p><hr><h4 id="赋值运算符"><a href="#赋值运算符" class="headerlink" title="赋值运算符"></a>赋值运算符</h4><ul><li>如果赋值运算的左右侧运算对象类型不同，则右侧运算对象将转换成左侧运算对象的类型。</li><li>赋值运算符满足右结合律，这点和其他二元运算符不一样。 <code>ival = jval = 0;</code>等价于<code>ival = (jval = 0);</code><br> 多重赋值语句中的每一个对象，它的类型与右边对象的类型相同（或者通过类型转换得到）。</li><li>赋值运算优先级比较低。</li></ul><hr><h4 id="递增和递减运算符"><a href="#递增和递减运算符" class="headerlink" title="递增和递减运算符"></a>递增和递减运算符</h4><p>递增和递减运算符有两种形式：前置版本和后置版本。</p><ul><li>前置版本，这种形式的运算符首先将运算对象加1（或减1），然后将改变后的对象作为求值结果；</li><li>后置版本，也会将运算对象加1（或减1），但是求值结果是运算对象改变之前那个值的副本；</li></ul><p>建议：用递增递减运算符的前置版本。</p><p>后置版本也有用武之地，举例：使用后置的递增运算符来控制循环输出一个 vector 对象内容直至遇到（但不包括）第一个负值为止</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    vector&lt;int&gt; v&#123;1, 2, 3, 0, 4, -1, 5&#125;;</span><br><span class="line">    auto pbeg = v.begin();</span><br><span class="line">    while (pbeg != v.end() &amp;&amp; *pbeg &gt;= 0) &#123;</span><br><span class="line">        cout &lt;&lt; *pbeg++ &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p><strong>后置递增运算符的优先级高于解引用运算符</strong>，因此<code>*pbeg++</code> 等价于<code>*(pbeg++)</code>。<code>pbeg++</code>把 pbeg 的值加1，然后返回 pbeg 的初始值的副本作为其求值结果，此时解引用运算符的运算对象是 pbeg 未增加之前的值。最终，这条语句输出 pbeg 开始时指向的那个元素，并将指针向前移动一个位置。</p><p>大多数运算符都没有规定运算对象的求值顺序，这在一般情况下不会有什么影响。然而，如果一条子表达式改变了某个运算对象的值，另一条子表达式又要使用该值的话，运算对象的求值顺序就很关键了。举例：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str&#123;&quot;ab&quot;&#125;;</span><br><span class="line">    for (auto s = str.begin(); s != str.end() &amp;&amp; !isspace(*s); ++s) &#123;</span><br><span class="line">        *s = toupper(*s);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">  // 改用while循环实现</span><br><span class="line">    auto s = str.begin();</span><br><span class="line">    while (s != str.end() &amp;&amp; !isspace(*s)) &#123;</span><br><span class="line">      // *s = tolower(*s++); 赋值语句未定义，赋值运算符左右两侧运算对象都用到了s，并且右侧的运算对象还改变了s的值</span><br><span class="line">        *s = tolower(*s);</span><br><span class="line">        s++;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    for (auto s_ :str) &#123;</span><br><span class="line">        cout &lt;&lt; s_;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>对于使用 while 循环中注释的代码，编译器可能按照下面的任意一种思路处理该表达式：</p><ul><li><code>*s = tolower(*s);</code></li><li><code>*(s + 1) = tolower(*s);</code></li></ul><p>测试题：</p><p>假设<code>ptr</code>的类型是指向<code>int</code>的指针、<code>vec</code>的类型是<code>vector</code>、<code>ival</code>的类型是<code>int</code>，说明下面的表达式是何含义？如果有表达式不正确，为什么？应该如何修改？</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">(a) ptr != 0 &amp;&amp; *ptr++</span><br><span class="line">(b) ival++ &amp;&amp; ival</span><br><span class="line">(c) vec[ival++] &lt;= vec[ival]</span><br></pre></td></tr></table></figure><ul><li>(a) 判断<code>ptr</code>不是一个空指针，并且<code>ptr</code>当前指向的元素的值也为真，然后将<code>ptr</code>指向下一个元素</li><li>(b) 判断<code>ival</code>的值为真，并且<code>(ival + 1)</code>的值也为真</li><li>© 表达式有误。C++并没有规定<code>&lt;=</code>运算符两边的求值顺序，应该改为<code>vec[ival] &lt;= vec[ival+1]</code></li></ul><hr><h4 id="成员访问运算符"><a href="#成员访问运算符" class="headerlink" title="成员访问运算符"></a>成员访问运算符</h4><p>点运算符 和 箭头运算符 都可用于访问成员</p><ul><li><p>点运算符获取类对象的一个成员；</p></li><li><p>箭头运算符与点运算符有关，表达式 <code>ptr-&gt;mem</code> 等价于<code>(*ptr).mem</code>：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">int main() &#123;</span><br><span class="line">    string str = &quot;a string&quot;;</span><br><span class="line">    string *pstr = &amp;str;</span><br><span class="line"></span><br><span class="line">    auto n = str.size();  // 运行string对象str的size成员</span><br><span class="line"></span><br><span class="line">    n = (*pstr).size();  // 运行pstr所指对象的size成员</span><br><span class="line"></span><br><span class="line">    n = pstr-&gt;size();// 等价于上一句代码</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>因为解引用运算符的优先级低于点运算符，所以执行解引用运算的子表达式两端必须加上括号。</p></li></ul><p>假设<code>iter</code>的类型是<code>vector::iterator</code>, 说明下面的表达式是否合法：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">*iter++;// 合法。返回迭代器所指向的元素，然后迭代器递增。等价于 *(iter++);</span><br><span class="line">(*iter)++;// 不合法。因为vector元素类型是string，没有++操作。</span><br><span class="line">*iter.empty();// 不合法。这里应该加括号:  (*iter).empty()</span><br><span class="line">iter-&gt;empty();// 合法。判断迭代器当前的元素是否为空。</span><br><span class="line">++*iter;// 不合法。string类型没有++操作。</span><br><span class="line">iter++-&gt;empty();// 合法。判断迭代器当前元素是否为空，然后迭代器递增。</span><br></pre></td></tr></table></figure><hr><h4 id="条件运算符"><a href="#条件运算符" class="headerlink" title="条件运算符"></a>条件运算符</h4><p>条件运算符（<code>?:</code>）允许我们把简单的<code>if-else</code>逻辑嵌入到单个表达式中去，按照如下形式：<code>cond? expr1: expr2</code></p><p>条件运算符的优先级非常低，因此当一条长表达式中嵌套了条件运算子表达式时，通常需要在它两端加上括号。</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">string s = &quot;word&quot;;</span><br><span class="line">string str = s + (s[s.size() - 1] == &#x27;s&#x27; ? &quot;&quot; : &quot;s&quot;);</span><br><span class="line">cout &lt;&lt; str &lt;&lt; endl;</span><br></pre></td></tr></table></figure><hr><h4 id="位运算符"><a href="#位运算符" class="headerlink" title="位运算符"></a>位运算符</h4><ul><li>位运算符是作用于<strong>整数类型</strong>的运算对象。</li><li>二进制位向左移（<code>&lt;&lt;</code>）或者向右移（<code>&gt;&gt;</code>），移出边界外的位就被舍弃掉了。</li><li>位取反（<code>~</code>）、与（<code>&amp;</code>）、或（<code>|</code>）、异或（<code>^</code>）</li></ul><p>移位运算符的优先级不高不低，介于中间：比算术运算符的优先级低，但比关系运算符、赋值运算符和条件运算符的优先级高。</p><hr><h4 id="sizeof-运算符"><a href="#sizeof-运算符" class="headerlink" title="sizeof 运算符"></a>sizeof 运算符</h4><ul><li>返回一条表达式或一个类型名字所占的<strong>字节数</strong>。返回的类型是 <code>size_t</code>。</li><li>两种形式： <code>sizeof (type)</code>和 <code>sizeof expr</code>s</li></ul><p>因为 sizeof 的返回值是一个常量表达式，所以可用用来声明数组的维度。</p><p>sizeof 不会实际求运算对象的值，所以对于 <code>sizeof p;</code> 即使p是一个无效（即未初始化）的指针也不会有什么影响。在 sizeof 的运算对象中解引用一个无效指针仍然是一种安全的行为，因为指针实际上并没有被真正使用。sizeof 不需要真的解引用指针也能知道它所指对象的类型。</p><p>sizeof 运算符的结果部分地依赖于其作用的类型：</p><ul><li><p>对 char 或者类型为 char 的表达式执行 sizeof 运算，结果得1</p></li><li><p>对引用类型执行 sizeof 运算得到被引用对象所占空间的大小</p></li><li><p>对指针执行 sizeof 运算得到指针本身所占空间的大小</p></li><li><p>对解引用指针执行 sizeof 运算得到指针指向的对象所占空间的大小，指针不需有效</p></li><li><p>对数组执行 sizeof 运算得到整个数组所占空间的大小，等价于对数组中所有的元素各执行一次 sizeof 运算并将所得结果求和（可以用来获取数组中元素的个数）。注意，sizeof 运算不会把数组转换成指针来处理</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">int x[10];</span><br><span class="line">int *p = x;</span><br><span class="line">cout &lt;&lt; sizeof(x) / sizeof(*x) &lt;&lt; endl;  // 10</span><br></pre></td></tr></table></figure></li><li><p>对 string 对象或 vector 对象执行 sizeof 运算只返回该类型固定部分的大小，不会计算对象中的元素占用了多少空间</p></li></ul><hr><h4 id="逗号运算符"><a href="#逗号运算符" class="headerlink" title="逗号运算符"></a>逗号运算符</h4><p>逗号运算符（comma operator）含有两个运算对象，按照从左向右的顺序依次求值。</p><p>逗号表达式的优先级是最低的。</p><p>测试：<code>someValue ? ++x, ++y : --x, --y</code> 等价于 <code>(someValue ? ++x, ++y : --x), --y</code>，</p><ul><li>如果<code>someValue</code>的值为真，<code>x</code> 和 <code>y</code> 的值都自增并返回 <code>y</code> 值，然后丢弃<code>y</code>值，<code>y</code>递减并返回<code>y</code>值</li><li>如果<code>someValue</code>的值为假，<code>x</code> 递减并返回<code>x</code> 值，然后丢弃<code>x</code>值，<code>y</code>递减并返回<code>y</code>值</li></ul><hr><h4 id="类型转换"><a href="#类型转换" class="headerlink" title="类型转换"></a>类型转换</h4><p>隐式类型转换</p><ul><li>比 <code>int</code>类型小的整数值先提升为较大的整数类型。</li><li>条件中，非布尔转换成布尔。</li><li>初始化中，初始值转换成变量的类型。</li><li>算术运算或者关系运算的运算对象有多种类型，要转换成同一种类型。</li><li>函数调用时。</li></ul><p>显式类型转换（尽量避免）</p><ul><li><strong>static_cast</strong>：任何明确定义的类型转换，只要不包含底层const，都可以使用。 <code>double slope = static_cast&lt;double&gt;(j);</code></li><li><strong>dynamic_cast</strong>：支持运行时类型识别。</li><li><strong>const_cast</strong>：只能改变运算对象的底层const，一般可用于去除const性质。 <code>const char *pc; char *p = const_cast&lt;char*&gt;(pc)</code></li><li><strong>reinterpret_cast</strong>：通常为运算对象的位模式提供低层次上的重新解释。</li></ul>]]></content>
-    
-    
-    <summary type="html">表达式语句</summary>
-    
-    
-    
-    <category term="技术" scheme="https://zypdominate.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
-    
-    
-    <category term="tips" scheme="https://zypdominate.github.io/tags/tips/"/>
-    
-    <category term="notes" scheme="https://zypdominate.github.io/tags/notes/"/>
     
   </entry>
   
